@@ -1,0 +1,156 @@
+{
+ "voice": "hi-IN-MadhurNeural",
+ "bed": true,
+ "sfx": [
+  {
+   "at": 12.02,
+   "type": "tick"
+  },
+  {
+   "at": 17.82,
+   "type": "thud"
+  },
+  {
+   "at": 20.11,
+   "type": "ring"
+  }
+ ],
+ "lines": [
+  {
+   "at": 0.05,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+22%",
+   "pitch": "+10Hz",
+   "gain": 0,
+   "text": "भैया, रेट?"
+  },
+  {
+   "at": 1.05,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+25%",
+   "pitch": "+14Hz",
+   "gain": 0,
+   "text": "स्टॉक है क्या?!"
+  },
+  {
+   "at": 1.84,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+18%",
+   "pitch": "+6Hz",
+   "gain": 2,
+   "text": "मिलिए पिंकू भैया से!"
+  },
+  {
+   "at": 3.23,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+4%",
+   "pitch": "-6Hz",
+   "gain": 0,
+   "text": "ना ऐप, ना सिस्टम!"
+  },
+  {
+   "at": 4.83,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+22%",
+   "pitch": "+6Hz",
+   "gain": 0,
+   "text": "रेट? भैया!"
+  },
+  {
+   "at": 6.26,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+25%",
+   "pitch": "+10Hz",
+   "gain": 0,
+   "text": "स्टॉक? भैया!"
+  },
+  {
+   "at": 7.74,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+28%",
+   "pitch": "+14Hz",
+   "gain": 1,
+   "text": "उधार? भैया!"
+  },
+  {
+   "at": 9.32,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+4%",
+   "pitch": "-8Hz",
+   "gain": 0,
+   "text": "पासवर्ड? वो भी भैया।"
+  },
+  {
+   "at": 11.87,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-10%",
+   "pitch": "-10Hz",
+   "gain": 0,
+   "text": "फिर एक दिन..."
+  },
+  {
+   "at": 13.01,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+2%",
+   "pitch": "-8Hz",
+   "gain": 2,
+   "text": "भैया ने छुट्टी ले ली।"
+  },
+  {
+   "at": 14.72,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+24%",
+   "pitch": "+16Hz",
+   "gain": 2,
+   "text": "पिंकू?! पिंकू कहाँ है?!"
+  },
+  {
+   "at": 16.67,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+32%",
+   "pitch": "+16Hz",
+   "gain": 2,
+   "text": "चाबी कहाँ है?!"
+  },
+  {
+   "at": 17.63,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-4%",
+   "pitch": "-12Hz",
+   "gain": 0,
+   "text": "पूरी दुकान... जम गई।"
+  },
+  {
+   "at": 20.26,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+4%",
+   "pitch": "-5Hz",
+   "gain": 0,
+   "text": "अरे यार, शादी में हूँ!"
+  },
+  {
+   "at": 21.68,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+18%",
+   "pitch": "+14Hz",
+   "gain": 0,
+   "text": "भैया, वाई-फ़ाई?"
+  },
+  {
+   "at": 23.18,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-2%",
+   "pitch": "-12Hz",
+   "gain": 2,
+   "text": "बेटा... गाड़ी की चाबी?"
+  },
+  {
+   "at": 26.04,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+10%",
+   "pitch": "+6Hz",
+   "gain": 2,
+   "text": "सच बताओ, आपका पिंकू कौन है?"
+  }
+ ]
+}

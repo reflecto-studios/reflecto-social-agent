@@ -1,0 +1,120 @@
+{
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+0%",
+ "bed": true,
+ "lines": [
+  {
+   "at": 0.1,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+8%",
+   "pitch": "+0Hz",
+   "gain": 0,
+   "gap": 0.1,
+   "text": "एक चार्जर, पाँच लोग!"
+  },
+  {
+   "at": 1.78,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+20%",
+   "pitch": "+10Hz",
+   "gain": 0,
+   "gap": 0.2,
+   "text": "मेरा दो परसेंट!"
+  },
+  {
+   "at": 2.85,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+22%",
+   "pitch": "+12Hz",
+   "gain": 0,
+   "gap": 0.05,
+   "text": "पहले मैं!"
+  },
+  {
+   "at": 3.32,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+25%",
+   "pitch": "+14Hz",
+   "gain": 1,
+   "gap": 0.05,
+   "text": "छोड़ो ना, कॉल है!"
+  },
+  {
+   "at": 4.82,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+0%",
+   "pitch": "-4Hz",
+   "gain": 0,
+   "gap": 0.3,
+   "text": "पर इस पर और कौन लगा है?"
+  },
+  {
+   "at": 6.88,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-8%",
+   "pitch": "-10Hz",
+   "gain": 1,
+   "gap": 0.3,
+   "text": "दुकान का... सर्वर।"
+  },
+  {
+   "at": 9.87,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+16%",
+   "pitch": "+12Hz",
+   "gain": 2,
+   "gap": 0.5,
+   "text": "अरे! निकल गया!"
+  },
+  {
+   "at": 12.01,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-6%",
+   "pitch": "-8Hz",
+   "gain": 0,
+   "gap": 0.4,
+   "text": "पूरी दुकान ऑफ़लाइन।"
+  },
+  {
+   "at": 13.64,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+16%",
+   "pitch": "+4Hz",
+   "gain": 0,
+   "gap": 0.2,
+   "text": "हेलो? ऐप बंद है?"
+  },
+  {
+   "at": 15.76,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-6%",
+   "pitch": "-10Hz",
+   "gain": 0,
+   "gap": 0.25,
+   "text": "नहीं मैम, चार्ज हो रही है।"
+  },
+  {
+   "at": 18.09,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+10%",
+   "pitch": "+4Hz",
+   "gain": 1,
+   "gap": 0.4,
+   "text": "आपके चार्जर पर क्या चल रहा है?"
+  }
+ ],
+ "sfx": [
+  {
+   "at": 4.05,
+   "type": "ring"
+  },
+  {
+   "at": 10.85,
+   "type": "thud"
+  },
+  {
+   "at": 13.45,
+   "type": "tick"
+  }
+ ]
+}

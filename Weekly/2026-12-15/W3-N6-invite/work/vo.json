@@ -1,0 +1,88 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+0%",
+ "bed": true,
+ "lines": [
+  {
+   "at": 0.05,
+   "voice": "en-US-AvaNeural",
+   "rate": "+18%",
+   "pitch": "+14Hz",
+   "text": "Aaah! Get this thing off me!"
+  },
+  {
+   "at": 1.75,
+   "voice": "en-US-AndrewNeural",
+   "rate": "-8%",
+   "pitch": "-8Hz",
+   "text": "Ten seconds earlier... peace."
+  },
+  {
+   "at": 4.1,
+   "voice": "en-IN-NeerjaExpressiveNeural",
+   "rate": "+8%",
+   "pitch": "+4Hz",
+   "text": "Name? Full name, of course!"
+  },
+  {
+   "at": 7.05,
+   "voice": "en-IN-NeerjaExpressiveNeural",
+   "rate": "+14%",
+   "pitch": "+2Hz",
+   "text": "Behind the sweet shop... left of the big tree..."
+  },
+  {
+   "at": 9.65,
+   "voice": "en-IN-NeerjaExpressiveNeural",
+   "rate": "+12%",
+   "pitch": "+10Hz",
+   "text": "And you must come to the wedding!"
+  },
+  {
+   "at": 11.2,
+   "voice": "en-US-AvaNeural",
+   "rate": "-4%",
+   "pitch": "+8Hz",
+   "text": "That's it. I'm leaving."
+  },
+  {
+   "at": 13.5,
+   "voice": "en-US-AvaNeural",
+   "rate": "+4%",
+   "pitch": "+12Hz",
+   "text": "Hello? Developer?"
+  },
+  {
+   "at": 15.2,
+   "voice": "en-IN-PrabhatNeural",
+   "rate": "-10%",
+   "pitch": "-12Hz",
+   "text": "Madam... it is two a.m."
+  },
+  {
+   "at": 17.1,
+   "voice": "en-US-AndrewNeural",
+   "rate": "+4%",
+   "pitch": "-4Hz",
+   "text": "Test your form with a real address."
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0.9,
+   "type": "thud"
+  },
+  {
+   "at": 10.45,
+   "type": "thud"
+  },
+  {
+   "at": 12.75,
+   "type": "thud"
+  },
+  {
+   "at": 13.0,
+   "type": "ring"
+  }
+ ]
+}

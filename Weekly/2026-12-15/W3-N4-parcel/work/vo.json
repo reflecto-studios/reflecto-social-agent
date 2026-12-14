@@ -1,0 +1,132 @@
+{
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+0%",
+ "bed": true,
+ "lines": [
+  {
+   "at": 0.15,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-2%",
+   "pitch": "-8Hz",
+   "gain": 1,
+   "gap": 0.15,
+   "text": "मैं, तीसरी बार नागपुर जा रहा हूँ।"
+  },
+  {
+   "at": 2.69,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+22%",
+   "pitch": "+12Hz",
+   "gain": 0,
+   "gap": 0.3,
+   "text": "मेरा कुर्ता!"
+  },
+  {
+   "at": 3.81,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+12%",
+   "pitch": "+14Hz",
+   "gain": 1,
+   "gap": 0.45,
+   "text": "ये तो तंबू है!"
+  },
+  {
+   "at": 4.97,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-10%",
+   "pitch": "-10Hz",
+   "gain": 0,
+   "gap": 0.2,
+   "text": "और मैं वापस।"
+  },
+  {
+   "at": 6.29,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+16%",
+   "pitch": "+6Hz",
+   "gain": 0,
+   "gap": 0.35,
+   "text": "दूसरी बार। ठक ठक! कोई है?"
+  },
+  {
+   "at": 9.87,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-14%",
+   "pitch": "-12Hz",
+   "gain": 0,
+   "gap": 0.3,
+   "text": "ताला।"
+  },
+  {
+   "at": 10.78,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+4%",
+   "pitch": "+2Hz",
+   "gain": 0,
+   "gap": 0.5,
+   "text": "ऑर्डर कन्फ़र्म करें?"
+  },
+  {
+   "at": 12.12,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+20%",
+   "pitch": "+12Hz",
+   "gain": 1,
+   "gap": 0.3,
+   "text": "मैंने ऑर्डर ही नहीं किया!"
+  },
+  {
+   "at": 13.51,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+18%",
+   "pitch": "+12Hz",
+   "gain": 1,
+   "gap": 0.15,
+   "text": "तो रोको मुझे!"
+  },
+  {
+   "at": 14.74,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-8%",
+   "pitch": "-8Hz",
+   "gain": 0,
+   "gap": 0.5,
+   "text": "अच्छा हुआ, घर ही ठीक है।"
+  },
+  {
+   "at": 17.13,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+6%",
+   "pitch": "+4Hz",
+   "gain": 0,
+   "gap": 0.3,
+   "text": "भेजने से पहले, पूछ लो।"
+  }
+ ],
+ "sfx": [
+  {
+   "at": 1.1,
+   "type": "thud"
+  },
+  {
+   "at": 5.35,
+   "type": "thud"
+  },
+  {
+   "at": 7.75,
+   "type": "tick"
+  },
+  {
+   "at": 7.95,
+   "type": "tick"
+  },
+  {
+   "at": 9.75,
+   "type": "thud"
+  },
+  {
+   "at": 13.6,
+   "type": "thud"
+  }
+ ]
+}

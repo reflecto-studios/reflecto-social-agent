@@ -1,0 +1,141 @@
+{
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+0%",
+ "bed": true,
+ "lines": [
+  {
+   "at": 0.1,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+14%",
+   "pitch": "+6Hz",
+   "gain": 1,
+   "gap": 0.1,
+   "text": "दरार? ग्राउट भर देंगे!"
+  },
+  {
+   "at": 2.43,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+14%",
+   "pitch": "+8Hz",
+   "gain": 0,
+   "gap": 0.2,
+   "text": "सर, हो गया?"
+  },
+  {
+   "at": 3.64,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+8%",
+   "pitch": "+4Hz",
+   "gain": 0,
+   "gap": 0.1,
+   "text": "बिल्कुल!"
+  },
+  {
+   "at": 4.43,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+14%",
+   "pitch": "+6Hz",
+   "gain": 0,
+   "gap": 0.3,
+   "text": "सर, अब पेमेंट में!"
+  },
+  {
+   "at": 5.89,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+18%",
+   "pitch": "+8Hz",
+   "gain": 1,
+   "gap": 0.1,
+   "text": "वहाँ भी भरो!"
+  },
+  {
+   "at": 6.92,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+22%",
+   "pitch": "+14Hz",
+   "gain": 1,
+   "gap": 0.3,
+   "text": "इन्वेंटरी भी!"
+  },
+  {
+   "at": 7.79,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+22%",
+   "pitch": "+12Hz",
+   "gain": 2,
+   "gap": 0.1,
+   "text": "जल्दी! और जल्दी!"
+  },
+  {
+   "at": 9.96,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-4%",
+   "pitch": "-4Hz",
+   "gain": 0,
+   "gap": 0.35,
+   "text": "हो गया। सब ठीक।"
+  },
+  {
+   "at": 12.6,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+22%",
+   "pitch": "+14Hz",
+   "gain": 2,
+   "gap": 0.5,
+   "text": "अरे नहीं नहीं!"
+  },
+  {
+   "at": 13.56,
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+16%",
+   "pitch": "+8Hz",
+   "gain": 1,
+   "gap": 0.3,
+   "text": "पैसे कट गए! ऑर्डर कहाँ है?"
+  },
+  {
+   "at": 16.35,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "-8%",
+   "pitch": "-10Hz",
+   "gain": 0,
+   "gap": 0.35,
+   "text": "इस पर ग्राउट नहीं लगता।"
+  },
+  {
+   "at": 18.41,
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+4%",
+   "pitch": "-2Hz",
+   "gain": 0,
+   "gap": 0.4,
+   "text": "कुछ दरारें भरते नहीं, दोबारा बनाते हैं।"
+  }
+ ],
+ "sfx": [
+  {
+   "at": 5.2,
+   "type": "thud"
+  },
+  {
+   "at": 6.85,
+   "type": "thud"
+  },
+  {
+   "at": 12.6,
+   "type": "thud"
+  },
+  {
+   "at": 13.55,
+   "type": "tick"
+  },
+  {
+   "at": 15.15,
+   "type": "tick"
+  },
+  {
+   "at": 19.9,
+   "type": "thud"
+  }
+ ]
+}

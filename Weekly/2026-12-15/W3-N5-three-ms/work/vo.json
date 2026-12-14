@@ -1,0 +1,89 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+0%",
+ "bed": true,
+ "lines": [
+  {
+   "at": 0.05,
+   "voice": "en-IN-NeerjaExpressiveNeural",
+   "rate": "+14%",
+   "pitch": "+10Hz",
+   "text": "Hello?! I ordered a medium!"
+  },
+  {
+   "at": 2.35,
+   "voice": "en-US-AndrewNeural",
+   "rate": "-6%",
+   "pitch": "-6Hz",
+   "text": "Darling... that's a tent."
+  },
+  {
+   "at": 3.85,
+   "voice": "en-IN-PrabhatNeural",
+   "rate": "+18%",
+   "pitch": "+6Hz",
+   "text": "No problem! We have three mediums!"
+  },
+  {
+   "at": 6.6,
+   "voice": "en-IN-NeerjaExpressiveNeural",
+   "rate": "+10%",
+   "pitch": "+8Hz",
+   "text": "Why are they all different?"
+  },
+  {
+   "at": 8.1,
+   "voice": "en-US-AndrewNeural",
+   "rate": "-4%",
+   "pitch": "-4Hz",
+   "text": "And this one... is for a doll."
+  },
+  {
+   "at": 10.15,
+   "voice": "en-IN-NeerjaExpressiveNeural",
+   "rate": "+16%",
+   "pitch": "+14Hz",
+   "text": "Oh! It actually fits!"
+  },
+  {
+   "at": 12.9,
+   "voice": "en-US-AndrewNeural",
+   "rate": "-12%",
+   "pitch": "-10Hz",
+   "text": "Read the tag..."
+  },
+  {
+   "at": 14.5,
+   "voice": "en-IN-NeerjaExpressiveNeural",
+   "rate": "-4%",
+   "pitch": "+12Hz",
+   "text": "Extra large?!",
+   "gain": 2
+  },
+  {
+   "at": 16.0,
+   "voice": "en-US-AndrewNeural",
+   "rate": "+2%",
+   "pitch": "-2Hz",
+   "text": "Stores, please. Print the inches."
+  }
+ ],
+ "sfx": [
+  {
+   "at": 3.75,
+   "type": "tick"
+  },
+  {
+   "at": 3.98,
+   "type": "tick"
+  },
+  {
+   "at": 4.21,
+   "type": "tick"
+  },
+  {
+   "at": 14.3,
+   "type": "thud"
+  }
+ ]
+}
