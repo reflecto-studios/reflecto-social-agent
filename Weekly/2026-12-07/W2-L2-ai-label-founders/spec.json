@@ -1,0 +1,13 @@
+{
+  "format": "carousel",
+  "theme": "signature",
+  "name": "ai-label-founders",
+  "slides": [
+    {"layout": "cover", "eyebrow": "This week in AI, for founders · Ep 1", "title": "Meta changed the AI-label rule on *2 December*.", "sub": "What it means for your startup's page."},
+    {"layout": "statement", "text": "That AI product shot on your page is no longer *recommended* to people who do not follow you,", "sub": "unless it carries the AI label."},
+    {"layout": "list", "eyebrow": "What counts", "title": "Anything a person could mistake for a *real* photo, video or voice that was made or changed with AI.", "numbered": false, "items": ["Product shots", "Team photos", "Generated voiceovers"]},
+    {"layout": "statement", "eyebrow": "What does not", "text": "Small edits (crop, brightness) and clearly *stylised* work like cartoons and illustrations."},
+    {"layout": "statement", "eyebrow": "What to do", "text": "Add the *AI label* when you post.", "sub": "The label does not lower reach on its own. Unlabelled realistic content is what gets cut from recommendations, and repeat cases can take a whole page out of them."},
+    {"layout": "cta", "eyebrow": "Before Friday", "title": "Open *last month's posts* and check every AI product shot and generated voiceover the same way.", "url": "reflect-o.studio"}
+  ]
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- W2-I4 Dear Santa, I'm a size: wit skit, 9 s, no voiceover. Built from design-system/templates/video/ (pure function of time: window.__setTime). -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:#d7ff3a; }
+body { font-family:'Geist',sans-serif; color:#0a0b0c; }
+#stage { position:absolute; inset:0; background:#d7ff3a; overflow:hidden; }
+.dots { position:absolute; inset:-60px; background-image:radial-gradient(rgba(10,11,12,.13) 2.5px, transparent 3px); background-size:44px 44px; }
+.D { font-family:'Bricolage Grotesque'; font-weight:800; letter-spacing:-0.04em; line-height:.98; }
+.S { font-family:'Instrument Serif'; font-style:italic; font-weight:400; letter-spacing:-0.01em; }
+.M { font-family:'Geist Mono'; }
+/* the letter */
+#card { position:absolute; left:90px; top:290px; width:900px; height:830px; background:#fffdf6; border:3px solid #0a0b0c; border-radius:30px;
+  box-shadow:10px 10px 0 #0a0b0c; transform-origin:50% 0; overflow:hidden;
+  background-image:repeating-linear-gradient(#fffdf6 0 92px, rgba(10,11,12,.08) 92px 94px); background-position:0 40px; }
+.page { position:absolute; inset:0; padding:46px 64px; display:none; }
+.wr { display:inline-block; white-space:nowrap; }
+#l1 { font-size:132px; line-height:1; }
+#l2 { font-size:104px; margin-top:6px; }
+#q { font-size:100px; margin-top:44px; line-height:1.02; }
+#q .w { display:inline-block; opacity:0; }
+.hl { background:linear-gradient(transparent 58%, #d7ff3a 58%, #d7ff3a 92%, transparent 92%); }
+#ps { font-size:104px; line-height:1; }
+#pst { margin:0 0 40px; color:#55575c; font-family:'Geist'; }
+.it { display:flex; align-items:center; gap:28px; height:112px; }
+.bx { width:56px; height:56px; flex:none; border:4px solid #0a0b0c; border-radius:14px; position:relative; background:#fff; }
+.bx b { position:absolute; inset:-4px; border-radius:14px; background:#d7ff3a; border:4px solid #0a0b0c; transform:scale(0); }
+.bx b:after { content:""; position:absolute; left:15px; top:4px; width:14px; height:28px; border:solid #0a0b0c; border-width:0 7px 7px 0; transform:rotate(45deg); }
+.it .wr { font-size:58px; font-weight:600; letter-spacing:-0.02em; }
+#lv { font-size:132px; line-height:1; }
+#sg { font-size:100px; margin-top:20px; line-height:1.02; white-space:normal; }
+#sgw { display:block; }
+/* pencil */
+#pen { position:absolute; left:0; top:0; width:30px; height:210px; transform-origin:15px 210px; z-index:5; pointer-events:none; }
+#pen .body { position:absolute; left:0; top:0; width:30px; height:170px; background:#0a0b0c; border-radius:8px 8px 2px 2px; }
+#pen .band { position:absolute; left:0; top:22px; width:30px; height:16px; background:#d7ff3a; }
+#pen .tip { position:absolute; left:0; top:170px; width:0; height:0; border-left:15px solid transparent; border-right:15px solid transparent; border-top:40px solid #e8d9b5; }
+#pen .lead { position:absolute; left:10px; top:196px; width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:14px solid #0a0b0c; }
+/* the owner's phone */
+#phone { position:absolute; left:160px; width:760px; top:1170px; height:900px; background:#1c1c1e; border:4px solid #0a0b0c; border-radius:64px; box-shadow:0 18px 0 rgba(10,11,12,.85); overflow:hidden; }
+#clock { position:absolute; left:0; right:0; top:34px; text-align:center; color:#f4f4f5; font-family:'Geist'; font-weight:600; font-size:40px; letter-spacing:-.01em; opacity:.9; }
+#notif { position:absolute; left:34px; right:34px; top:110px; height:150px; background:#2c2c2e; border-radius:34px; padding:24px 28px; display:flex; gap:24px; align-items:center; }
+#notif .ic { width:84px; height:84px; flex:none; border-radius:22px; background:#d7ff3a; position:relative; }
+#notif .ic:after { content:""; position:absolute; left:20px; top:22px; width:44px; height:34px; background:#0a0b0c; border-radius:14px 14px 14px 4px; }
+#notif .who { font-family:'Geist Mono'; font-size:26px; color:#a1a1aa; }
+#notif .msg { font-size:44px; font-weight:600; color:#fff; letter-spacing:-.02em; white-space:nowrap; }
+#cnt { position:absolute; left:34px; top:286px; font-family:'Geist Mono'; font-size:30px; color:#d7ff3a; background:rgba(215,255,58,.12); border-radius:999px; padding:10px 24px; }
+.buzz { position:absolute; width:16px; height:90px; border:5px solid #0a0b0c; border-left:none; border-top:none; border-bottom:none; border-radius:0 60px 60px 0; }
+#bzL { left:110px; top:1250px; transform:scaleX(-1); } #bzL2 { left:84px; top:1230px; height:130px; transform:scaleX(-1); }
+#bzR { left:950px; top:1250px; } #bzR2 { left:976px; top:1230px; height:130px; }
+/* sign-off */
+#end { position:absolute; left:90px; right:90px; top:1250px; display:none; align-items:center; gap:34px; }
+#endm { width:150px; height:150px; flex:none; background:#0a0b0c; border-radius:38px; padding:28px; box-shadow:8px 8px 0 rgba(10,11,12,.3); }
+#endm svg path { fill:#d7ff3a; }
+#endn { font-size:66px; }
+#endu { font-family:'Geist Mono'; font-size:36px; margin-top:12px; }
+</style></head><body>
+<div id="stage"><div class="dots" id="dots"></div>
+ <i class="buzz" id="bzL"></i><i class="buzz" id="bzL2"></i><i class="buzz" id="bzR"></i><i class="buzz" id="bzR2"></i>
+ <div id="phone">
+  <div id="clock">6:12</div>
+  <div id="notif"><div class="ic"></div><div><div class="who">customer · now</div><div class="msg" id="msg">timings?</div></div></div>
+  <div id="cnt">1 new message</div>
+ </div>
+ <div id="card">
+  <div class="page" id="p1">
+   <div><span class="wr S" id="l1">dear santa,</span></div>
+   <div><span class="wr D" id="l2">i'm a size:</span></div>
+   <div class="D" id="q"></div>
+  </div>
+  <div class="page" id="p2">
+   <div><span class="wr S" id="ps">p.s. the list</span></div>
+   <div id="pst"></div>
+   <div id="items"></div>
+  </div>
+  <div class="page" id="p3">
+   <div><span class="wr S" id="lv">love,</span></div>
+   <div class="D" id="sg"><span class="wr" id="sg1">every shop owner</span><br><span class="wr" id="sg2">in december</span></div>
+  </div>
+ </div>
+ <div id="end"><div id="endm"><!--MARK_BIG--></div><div><div class="D" id="endn">reflecto studios</div><div id="endu">reflect-o.studio</div></div></div>
+ <div id="pen"><div class="body"></div><div class="band"></div><div class="tip"></div><div class="lead"></div></div>
+</div>
+<script>
+// Scene times (seconds)
+const P2 = 3.25, P3 = 6.45, END = 9.5;
+const QS = ["what are your timings?", "where exactly is the shop?", "price?", "is it available?", "do you deliver?"];
+const QT = [3.45, 4.0, 4.55, 4.95, 5.4];           // each question starts being written
+const QW = [0.42, 0.45, 0.22, 0.32, 0.36];          // writing time
+const PHONE = [ [-1, "timings?", "1 new message"], [1.7, "timings??", "2 new messages"], [2.6, "hello?? timings", "4 new messages"] ];
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+$("items").innerHTML = QS.map((q, i) => `<div class="it" id="it${i}"><div class="bx"><b id="bx${i}"></b></div><span class="wr" id="q${i}">${q}</span></div>`).join("");
+$("q").innerHTML = ["“a", "website", "that", "answers", "the", "same", "<span class='hl'>5</span>", "<span class='hl'>questions”</span>"].map(w => `<span class="w">${w}</span>`).join(" ");
+let pen = null;  // {x, y} of the writing point this frame
+function write(el, t0, t1, t) {
+  const p = clamp((t - t0) / (t1 - t0));
+  el.style.clipPath = `inset(-30px ${(1 - p) * 100}% -40px -10px)`;
+  if (p > 0 && p < 1) {
+    const r = el.getBoundingClientRect();
+    pen = { x: r.left + r.width * p, y: r.top + r.height * 0.78 };
+  }
+  return p;
+}
+function page(id) { for (const s of ["p1","p2","p3"]) $(s).style.display = s === id ? "block" : "none"; }
+window.__setTime = function (t) {
+  pen = null;
+  $("dots").style.transform = `translateY(${-(t * 16) % 44}px)`;
+  // ---------- the letter card
+  let flip = 0;
+  if (t < P2) {
+    page("p1");
+    write($("l1"), -0.35, 0.55, t);
+    write($("l2"), 0.58, 1.08, t);
+    const ws = $("q").querySelectorAll(".w"), n = ws.length;
+    ws.forEach((w, i) => { const s = 1.12 + 0.12 * i; const k = back((t - s) / 0.22);
+      w.style.opacity = clamp((t - s) / 0.08); w.style.transform = `translateY(${(1 - k) * 40}px) scale(${0.7 + 0.3 * k})`; });
+  } else if (t < P3) {
+    page("p2"); flip = P2;
+    write($("ps"), P2 + 0.0, P2 + 0.3, t);
+    $("pst").style.opacity = ease((t - P2 - 0.1) / 0.25);
+    QS.forEach((_, i) => {
+      $(`it${i}`).style.opacity = t >= QT[i] - 0.15 ? 1 : 0;
+      write($(`q${i}`), QT[i], QT[i] + QW[i], t);
+      const k = back((t - QT[i] - QW[i] - 0.05) / 0.25);
+      $(`bx${i}`).style.transform = `scale(${k})`;
+    });
+  } else {
+    page("p3"); flip = P3;
+    write($("lv"), P3 + 0.05, P3 + 0.4, t);
+    write($("sg1"), P3 + 0.45, P3 + 1.1, t);
+    write($("sg2"), P3 + 1.12, P3 + 1.55, t);
+  }
+  // page turn: the card swings in from the right at each new page
+  const ft = flip ? ease((t - flip) / 0.32) : 1;
+  const idle = Math.sin(t * 1.4) * 0.6;
+  $("card").style.transform = `translateX(${(1 - ft) * 260}px) rotate(${-2 + (1 - ft) * 6 + idle}deg)`;
+  // ---------- the phone (owner's world), buzzing
+  let k = 0; PHONE.forEach((p, i) => { if (t >= p[0]) k = i; });
+  if (t >= P2) { k = -1; QT.forEach((q, i) => { if (t >= q - 0.2) k = i; }); }
+  if (k >= 0 && t >= P2) { $("msg").textContent = QS[k]; $("cnt").textContent = `${[6, 9, 13, 18, 24][k]} new messages`; }
+  else if (t < P2) { $("msg").textContent = PHONE[k][1]; $("cnt").textContent = PHONE[k][2]; }
+  const lastArrive = t >= P2 ? (k >= 0 ? QT[k] - 0.2 : P2) : Math.max(PHONE[k][0], -0.2);
+  const la = t - lastArrive;
+  const buzzing = la >= 0 && la < 0.6;
+  const shake = buzzing ? Math.sin(t * 95) * 2.2 * (1 - la / 0.6) : 0;
+  const nIn = back((la + 0.0) / 0.3);
+  $("notif").style.transform = `translateY(${(1 - nIn) * -40}px) scale(${0.94 + 0.06 * nIn})`;
+  const out = t >= P3 ? ease((t - P3) / 0.45) : 0;
+  const rise = ease((t + 0.4) / 0.6);
+  $("phone").style.transform = `translateY(${(1 - rise) * 80 + out * 900}px) rotate(${shake}deg)`;
+  for (const b of ["bzL","bzL2","bzR","bzR2"]) $(b).style.opacity = buzzing && !out ? (Math.floor(t * 14) % 2 ? 1 : 0.35) : 0;
+  // ---------- sign-off
+  $("end").style.display = t >= P3 + 0.3 ? "flex" : "none";
+  const e = back((t - P3 - 1.6) / 0.4);
+  $("end").style.opacity = clamp((t - P3 - 1.6) / 0.2);
+  $("end").style.transform = `translateY(${(1 - e) * 60}px)`;
+  $("endm").style.transform = `rotate(${-6 * ease((t - P3 - 1.7) / 0.5)}deg)`;
+  // ---------- pencil follows the writing point; parks beside the card otherwise
+  const pe = $("pen");
+  if (pen) { pe.style.opacity = 1; pe.style.transform = `translate(${pen.x - 15}px, ${pen.y - 210}px) rotate(${28 + Math.sin(t * 40) * 4}deg)`; }
+  else pe.style.opacity = 0;
+};
+window.__setTime(0);
+</script></body></html>

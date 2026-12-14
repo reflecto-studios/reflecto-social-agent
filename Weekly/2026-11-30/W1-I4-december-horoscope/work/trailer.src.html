@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:#d7ff3a; }
+body { font-family:'Geist',sans-serif; color:#0a0b0c; }
+#stage { position:absolute; inset:0; background:#d7ff3a; overflow:hidden; }
+.dots { position:absolute; inset:-40px; background-image:radial-gradient(rgba(10,11,12,.13) 2.5px, transparent 3px); background-size:44px 44px; }
+.scene { position:absolute; inset:0; display:none; }
+.D { font-family:'Bricolage Grotesque'; font-weight:800; letter-spacing:-0.045em; line-height:.92; text-transform:lowercase; }
+.M { font-family:'Geist Mono'; }
+.pill { display:inline-block; background:#0a0b0c; color:#d7ff3a; font-family:'Geist Mono'; font-size:34px; padding:14px 30px; border-radius:999px; letter-spacing:.04em; }
+/* scene 0: the owner's phone */
+#phone { position:absolute; left:80px; right:80px; top:700px; height:900px; background:#1c1c1e; border-radius:56px; border:4px solid #0a0b0c; box-shadow:0 22px 0 rgba(10,11,12,.9); overflow:hidden; }
+#phone .bar { height:120px; background:#2c2c2e; display:flex; align-items:center; gap:26px; padding:0 40px; color:#fff; }
+#phone .av { width:72px; height:72px; border-radius:50%; background:#d7ff3a; }
+#phone .nm { font-size:38px; font-weight:600; } #phone .st { font-size:26px; color:#8e8e93; font-family:'Geist Mono'; }
+.bub { position:absolute; left:44px; max-width:640px; background:#fff; color:#0a0b0c; font-size:64px; padding:26px 38px; border-radius:36px; border-bottom-left-radius:10px; }
+.bub small { display:block; font-family:'Geist Mono'; font-size:24px; color:#8e8e93; margin-top:8px; text-align:right; }
+#h0 { position:absolute; left:90px; right:90px; top:350px; font-size:140px; }
+#h0s { position:absolute; left:90px; top:270px; }
+#h0e { position:absolute; left:90px; top:690px; font-size:40px; font-family:'Geist Mono'; }
+/* sign scenes */
+.sg { position:absolute; left:90px; right:90px; top:300px; }
+.glyph { width:360px; height:360px; border-radius:50%; background:#0a0b0c; color:#d7ff3a; display:flex; align-items:center; justify-content:center; font-size:230px; font-family:'Segoe UI Symbol','Noto Sans Symbols',sans-serif; box-shadow:0 16px 0 rgba(10,11,12,.35); }
+.sname { font-size:230px; margin-top:70px; }
+.line { font-size:92px; line-height:1.1; font-weight:600; margin-top:56px; letter-spacing:-0.025em; min-height:420px; }
+.line .w { opacity:0; display:inline-block; transform:translateY(24px); }
+.mood { margin-top:40px; }
+.prog { position:absolute; left:90px; right:90px; bottom:300px; display:flex; gap:14px; }
+.prog i { flex:1; height:12px; border-radius:99px; background:rgba(10,11,12,.15); }
+.prog i.on { background:#0a0b0c; }
+/* end */
+#end1 { position:absolute; left:90px; top:560px; }
+#end2 { position:absolute; left:90px; right:90px; top:680px; font-size:160px; }
+#endm { position:absolute; left:90px; top:1260px; width:200px; background:#0a0b0c; border-radius:44px; padding:36px; }
+#endm svg path { fill:#d7ff3a; }
+#endu { position:absolute; left:340px; top:1335px; font-family:'Geist Mono'; font-size:44px; }
+#foot { position:absolute; left:90px; bottom:150px; font-family:'Geist Mono'; font-size:28px; opacity:.7; }
+</style></head><body>
+<div id="stage"><div class="dots" id="dots"></div>
+ <div class="scene" id="s0">
+  <div id="h0s" class="pill">business owner edition</div>
+  <div id="h0" class="D"></div>
+  <div id="phone"><div class="bar"><div class="av"></div><div><div class="nm">New customer</div><div class="st">online</div></div></div>
+   <div class="bub" id="b0">hi<small>6:12 pm</small></div>
+  </div>
+ </div>
+ <div class="scene" id="ss"><div class="sg">
+  <div class="glyph" id="gl"></div>
+  <div class="sname D" id="sn"></div>
+  <div class="line" id="ln"></div>
+  <div class="pill mood" id="md"></div>
+ </div><div class="prog" id="pg"></div></div>
+ <div class="scene" id="s7">
+  <div id="end1" class="pill">every sign</div>
+  <div id="end2" class="D"></div>
+  <div id="endm"><!--MARK_BIG--></div>
+  <div id="endu">reflect-o.studio</div>
+ </div>
+ <div id="foot">reflecto studios · december horoscope</div>
+</div>
+<script>
+const VO = [0.15, 2.95, 7.65, 12.9, 17.45, 22.15, 28.05, 32.9];
+const DUR = [2.43, 4.32, 4.88, 4.16, 4.31, 5.51, 4.43, 2.71];
+const SIGNS = [
+ {g:"♈︎", n:"aries", l:"You will say I will send it tonight. Tonight moves to Monday.", m:"mood: optimistic"},
+ {g:"♊︎", n:"gemini", l:"Two customers will ask the same question. Same day. Again.", m:"mood: déjà vu"},
+ {g:"♌︎", n:"leo", l:"You will redesign the logo instead of replying to the enquiry.", m:"mood: creative"},
+ {g:"♎︎", n:"libra", l:"Someone will ask who replied to this customer. Nobody did.", m:"mood: suspicious"},
+ {g:"♑︎", n:"capricorn", l:"You will finally write down what the job includes before saying yes. Growth.", m:"mood: proud"},
+ {g:"♓︎", n:"pisces", l:"A customer will message hi. Just hi. You will wait.", m:"mood: patient"}
+];
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function words(el, text, t0, t1, t) {
+  if (el.dataset.txt !== text) { el.innerHTML = text.split(" ").map(w => `<span class="w">${w}</span>`).join(" "); el.dataset.txt = text; }
+  const ws = el.querySelectorAll(".w"), n = ws.length;
+  ws.forEach((w, i) => { const s = t0 + (t1 - t0) * i / n; const p = ease((t - s) / 0.18); w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 24}px)`; });
+}
+function show(id) { for (const s of ["s0","ss","s7"]) $(s).style.display = s === id ? "block" : "none"; }
+window.__setTime = function (t) {
+  $("dots").style.transform = `translateY(${-(t * 14) % 44}px)`;
+  if (t < 2.85) {
+    show("s0");
+    // bubble already moving at frame 0, lands by 0.45 s
+    const p = back((t + 0.12) / 0.55);
+    $("b0").style.top = (520 - 380 * p) + "px"; $("b0").style.opacity = clamp((t + 0.2) / 0.25);
+    $("phone").style.transform = `translateY(${(1 - ease((t + 0.3) / 0.6)) * 120}px) rotate(${-2 + 2 * ease(t / 0.8)}deg)`;
+    words($("h0"), "your december horoscope", 0.2, 1.3, t);
+    $("h0s").style.opacity = ease((t - 0.1) / 0.3);
+  } else if (t < 32.75) {
+    show("ss");
+    let k = 0; for (let i = 1; i <= 6; i++) if (t >= VO[i] - 0.15) k = i - 1;
+    const s = SIGNS[k], st = VO[k + 1] - 0.15, lt = t - st;
+    $("gl").textContent = s.g; $("sn").textContent = s.n; $("md").textContent = s.m;
+    const pin = back(lt / 0.45);
+    $("gl").style.transform = `scale(${0.4 + 0.6 * pin}) rotate(${(1 - ease(lt / 0.6)) * -90 + Math.sin(t * 1.3) * 4}deg)`;
+    $("sn").style.transform = `translateX(${(1 - ease((lt - 0.05) / 0.4)) * -80}px)`; $("sn").style.opacity = ease((lt - 0.05) / 0.3);
+    const lineStart = VO[k + 1] + 0.55, lineEnd = VO[k + 1] + DUR[k + 1] * 0.88;
+    words($("ln"), s.l, lineStart, lineEnd, t);
+    $("md").style.opacity = ease((t - (VO[k + 1] + DUR[k + 1] - 0.3)) / 0.3);
+    $("md").style.transform = `scale(${0.8 + 0.2 * back((t - (VO[k + 1] + DUR[k + 1] - 0.3)) / 0.35)}) rotate(-3deg)`;
+    $("pg").innerHTML = SIGNS.map((_, i) => `<i class="${i <= k ? "on" : ""}"></i>`).join("");
+    // slide in from the right on each sign change
+    const sw = 1 - ease(lt / 0.3); document.querySelector("#ss .sg").style.transform = `translateX(${sw * 140}px)`;
+  } else {
+    show("s7");
+    const lt = t - 32.75;
+    $("end1").style.opacity = ease(lt / 0.3);
+    words($("end2"), "we reply within one working day.", 33.05, 34.9, t);
+    $("endm").style.opacity = ease((lt - 2.3) / 0.4); $("endu").style.opacity = ease((lt - 2.5) / 0.4);
+    $("endm").style.transform = `rotate(${-6 * ease((lt - 2.3) / 0.5)}deg)`;
+  }
+};
+window.__setTime(0);
+</script></body></html>

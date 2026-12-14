@@ -1,0 +1,48 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "note": "W2-L4 model retirement LinkedIn video. Natural male voice, calm.",
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Your AI feature has a retirement date.",
+   "rate": "+0%",
+   "dur": 1.957
+  },
+  {
+   "id": "L02",
+   "text": "Several GPT-5 and o3 API snapshots shut down on December eleventh.",
+   "rate": "+4%",
+   "dur": 5.065
+  },
+  {
+   "id": "L03",
+   "text": "One. Know which model each feature calls.",
+   "rate": "+0%",
+   "dur": 2.321
+  },
+  {
+   "id": "L04",
+   "text": "Two. Read the provider's changelog every month.",
+   "rate": "+0%",
+   "dur": 2.699
+  },
+  {
+   "id": "L05",
+   "text": "Three. Test on the replacement, weeks before the date.",
+   "rate": "+0%",
+   "dur": 3.096
+  },
+  {
+   "id": "L06",
+   "text": "Four. Keep a fixed fallback for when the model fails.",
+   "rate": "+0%",
+   "dur": 2.887
+  },
+  {
+   "id": "L07",
+   "text": "This week in AI, for founders. Episode two.",
+   "rate": "+0%",
+   "dur": 3.215
+  }
+ ]
+}

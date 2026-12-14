@@ -1,0 +1,7 @@
+Before one of our AI agents messages all your customers, it stops and asks a person first.
+
+A person sees the exact draft and says yes, edits it or says no. Risky steps wait for a person to sign off. That is Rule 2 of the limits we write before we build any AI agent for a business.
+
+The Rules, 2 of 5.
+
+#aiautomation #aiagent #aiforbusiness #smallbusinessindia #jaipurbusiness

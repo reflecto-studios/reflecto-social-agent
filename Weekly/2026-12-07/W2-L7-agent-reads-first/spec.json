@@ -1,0 +1,8 @@
+{
+  "format": "square",
+  "theme": "signature",
+  "name": "agent-reads-first",
+  "slides": [
+    {"layout": "statement", "text": "Your website's next reader may be an *agent*, not a person.", "sub": "Plain facts, on clear pages, read right by both."}
+  ]
+}

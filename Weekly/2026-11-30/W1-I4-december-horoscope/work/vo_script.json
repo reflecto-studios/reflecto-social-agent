@@ -1,0 +1,70 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "note": "W1-I4 December horoscope Reel. Natural male voice, light and dry.",
+ "lines": [
+  {
+   "id": "L00",
+   "text": "Business owners. Your December horoscope.",
+   "rate": "-2%",
+   "gain": 0,
+   "verb": 0.06,
+   "dur": 2.428
+  },
+  {
+   "id": "L01",
+   "text": "Aries. You will say, I will send it tonight. Tonight moves to Monday.",
+   "rate": "+0%",
+   "gain": 0,
+   "verb": 0.06,
+   "dur": 4.322
+  },
+  {
+   "id": "L02",
+   "text": "Gemini. Two customers will ask the same question. On the same day. Again.",
+   "rate": "+0%",
+   "gain": 0,
+   "verb": 0.06,
+   "dur": 4.884
+  },
+  {
+   "id": "L03",
+   "text": "Leo. You will redesign the logo, instead of replying to the enquiry.",
+   "rate": "+0%",
+   "gain": 0,
+   "verb": 0.06,
+   "dur": 4.162
+  },
+  {
+   "id": "L04",
+   "text": "Libra. Someone will ask, who replied to this customer? Nobody did.",
+   "rate": "+0%",
+   "gain": 0,
+   "verb": 0.06,
+   "dur": 4.307
+  },
+  {
+   "id": "L05",
+   "text": "Capricorn. You will finally write down what the job includes, before saying yes. Growth.",
+   "rate": "+0%",
+   "gain": 0,
+   "verb": 0.06,
+   "dur": 5.506
+  },
+  {
+   "id": "L06",
+   "text": "Pisces. A customer will message, hi. Just hi. You will wait.",
+   "rate": "+0%",
+   "gain": 0,
+   "verb": 0.06,
+   "dur": 4.435
+  },
+  {
+   "id": "L07",
+   "text": "Every sign. We reply within one working day.",
+   "rate": "-4%",
+   "gain": 0,
+   "verb": 0.06,
+   "dur": 2.707
+  }
+ ]
+}

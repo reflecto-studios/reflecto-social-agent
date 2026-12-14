@@ -1,0 +1,50 @@
+{
+  "format": "carousel",
+  "theme": "signature",
+  "name": "what-we-built",
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "Before 2026 ends: *five things* we have built.",
+      "sub": "One replaced WhatsApp screenshots and spreadsheets."
+    },
+    {
+      "layout": "statement",
+      "text": "A booking site, an AI assistant that cites its sources, an events platform and two automations,",
+      "sub": "each told by _what it does._"
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "A safari booking site",
+      "text": "Every pre-booking question (zones, ticket details, timings) answered on *one site*",
+      "sub": "that ends in a booking form or WhatsApp."
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "An AI assistant that answers from a company's own knowledge",
+      "text": "Every answer comes with a *citation*,",
+      "sub": "and it never gives anyone context they are not cleared for."
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "A community events platform",
+      "text": "*One registration*, UPI payment check and check-in flow instead of WhatsApp screenshots and spreadsheets.",
+      "sub": "3+ events, 500+ community members, 12+ partner organisations."
+    },
+    {
+      "layout": "list",
+      "title": "Two *quiet* automations",
+      "numbered": false,
+      "items": [
+        "Due invoices become follow-up tasks every morning, never twice;",
+        "drivers confirm trips on WhatsApp and the trip sheet updates itself."
+      ]
+    },
+    {
+      "layout": "cta",
+      "title": "We build MVPs, AI agents and business websites for early-stage startups and growing businesses.",
+      "sub": "An independent studio in Jaipur, *two projects at a time*.",
+      "url": "reflect-o.studio"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+ "format": "carousel",
+ "theme": "signature",
+ "name": "website-check-christmas-list",
+ "source_text": "W3-I4, Thu 17 Dec 2026. The website check (Facts_Bank B): send us your website and we reply with five fixes in writing within two working days, free, no call needed, at most 3 a week. The five wishes are five things a real check looks at: menu links that go somewhere, a phone number you can tap, a returns line in plain words, a page that loads fast on a phone, and a price you can see. One ask only: comment CHECK; the DM asks for the site link.",
+ "slides": [
+  {
+   "layout": "cover",
+   "eyebrow": "The website check",
+   "title": "Your website's *Christmas list*",
+   "sub": "Five fixes it has been patient about.",
+   "swipe": true
+  },
+  {
+   "layout": "notes",
+   "title": "Dear owner,",
+   "sub": "This year I would like:",
+   "items": [
+    "A menu with no dead links",
+    "A phone number I can tap",
+    "A returns line in plain words",
+    "A page that loads fast on a phone",
+    "A price I can see"
+   ]
+  },
+  {
+   "layout": "statement",
+   "eyebrow": "The catch",
+   "text": "You know your site *too well* to see what is on its list.",
+   "sub": "A new visitor does not know where things should be."
+  },
+  {
+   "layout": "steps",
+   "theme": "paper",
+   "eyebrow": "How it works",
+   "title": "Three steps, no call",
+   "steps": [
+    {
+     "title": "Comment CHECK",
+     "text": "We reply here and DM you."
+    },
+    {
+     "title": "Send your site",
+     "text": "Share the link in the DM."
+    },
+    {
+     "title": "Get five fixes",
+     "text": "In writing, within two working days."
+    }
+   ]
+  },
+  {
+   "layout": "data",
+   "eyebrow": "What you get",
+   "value": "5",
+   "label": "fixes, in writing, within two working days",
+   "note": "No call needed.",
+   "source": "Reflecto Studios website check"
+  },
+  {
+   "layout": "list",
+   "eyebrow": "The small print",
+   "title": "Plainly, before you ask",
+   "items": [
+    "Free, and no call needed",
+    "At most three checks a week",
+    "Later requests get a date, not silence"
+   ]
+  },
+  {
+   "layout": "cta",
+   "eyebrow": "The website check",
+   "title": "Comment CHECK and we will DM you",
+   "action": "Comment CHECK",
+   "sub": "How to send your site, by DM."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "note": "W2-I6 Google calls your shop Reel. Natural male voice, short and calm.",
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Google can already call your shop.",
+   "rate": "-2%",
+   "dur": 1.572
+  },
+  {
+   "id": "L02",
+   "text": "To ask about prices and availability, for a customer.",
+   "rate": "-2%",
+   "dur": 2.868
+  },
+  {
+   "id": "L03",
+   "text": "It started in the US. Each call says it is automated.",
+   "rate": "-2%",
+   "dur": 3.165
+  },
+  {
+   "id": "L04",
+   "text": "Reports say Google wants Search to do more of this. It is not confirmed.",
+   "rate": "-2%",
+   "dur": 4.036
+  },
+  {
+   "id": "L05",
+   "text": "Before anyone calls, check your listing.",
+   "rate": "-2%",
+   "dur": 1.923
+  },
+  {
+   "id": "L06",
+   "text": "Sunday hours. A number that rings. What you stock. Your prices.",
+   "rate": "+0%",
+   "dur": 4.428
+  },
+  {
+   "id": "L07",
+   "text": "AI news for shop owners, episode two. Episode three next week.",
+   "rate": "+0%",
+   "dur": 4.251
+  }
+ ]
+}

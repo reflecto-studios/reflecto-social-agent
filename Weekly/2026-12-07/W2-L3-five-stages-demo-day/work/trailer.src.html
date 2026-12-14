@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- W2-L3 5 stages of a founder's first demo day: wit skit, 16.5 s, no voiceover. Built from design-system/templates/video/
+     (pure function of time: window.__setTime). Everything sits between y 300 and 1530 so the 4:5 LinkedIn cut (crop 1080:1350:0:285) keeps it.
+     The app on the laptop is a placeholder ("yourapp"). -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:#d7ff3a; }
+body { font-family:'Geist',sans-serif; color:#0a0b0c; }
+#stage { position:absolute; inset:0; background:#d7ff3a; overflow:hidden; }
+.dots { position:absolute; inset:-60px; background-image:radial-gradient(rgba(10,11,12,.13) 2.5px, transparent 3px); background-size:44px 44px; }
+.D { font-family:'Bricolage Grotesque'; font-weight:800; letter-spacing:-0.04em; line-height:.96; }
+.S { font-family:'Instrument Serif'; font-style:italic; font-weight:400; letter-spacing:0; }
+.w { display:inline-block; opacity:0; }
+.pill { display:inline-block; background:#0a0b0c; color:#d7ff3a; font-family:'Geist Mono'; font-size:30px; padding:12px 26px; border-radius:999px; letter-spacing:.02em; }
+#title { position:absolute; left:90px; right:90px; top:330px; font-size:104px; }
+#hdr { position:absolute; left:90px; top:316px; z-index:8; }
+#lab { position:absolute; left:90px; right:90px; top:400px; height:300px; z-index:8; }
+#labp { margin-bottom:18px; font-size:28px; background:#fff; color:#0a0b0c; border:3px solid #0a0b0c; }
+#labt { font-size:84px; }
+/* laptop */
+#lap { position:absolute; left:130px; top:770px; width:820px; transform-origin:410px 560px; }
+#persp { perspective:1600px; }
+#lid { transform-origin:50% 100%; background:#1c1c1e; border:4px solid #0a0b0c; border-radius:28px 28px 6px 6px; padding:18px 18px 22px; }
+#scr { position:relative; width:776px; height:470px; background:#f6f7f9; border-radius:8px; overflow:hidden; font-family:'Geist'; color:#111827; }
+#base { margin:0 -46px; height:38px; background:#2c2c2e; border:4px solid #0a0b0c; border-radius:0 0 38px 38px; position:relative; }
+#base:after { content:""; position:absolute; left:50%; top:0; width:150px; margin-left:-75px; height:13px; background:#1c1c1e; border-radius:0 0 12px 12px; }
+.view { position:absolute; inset:0; display:none; }
+/* login */
+#login { display:flex; align-items:center; justify-content:center; }
+.lbox { width:430px; background:#fff; border-radius:18px; box-shadow:0 6px 24px rgba(0,0,0,.08); padding:30px 34px; }
+.lbox h3 { font-family:'Bricolage Grotesque'; font-weight:800; font-size:40px; letter-spacing:-.03em; margin-bottom:18px; }
+.fld { height:58px; border:2px solid #e5e7eb; border-radius:12px; margin-bottom:14px; display:flex; align-items:center; padding:0 16px; font-size:26px; color:#4b5563; }
+.btn { height:60px; border-radius:12px; background:#111827; color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; }
+/* app shell */
+.side { position:absolute; left:0; top:0; bottom:0; width:220px; background:#111827; color:#d1d5db; padding:22px 16px; }
+.side .lg { font-family:'Bricolage Grotesque'; font-weight:800; font-size:32px; color:#fff; margin:0 0 22px 10px; letter-spacing:-.03em; }
+.nav { font-size:26px; padding:12px 14px; border-radius:10px; margin-bottom:6px; }
+.nav.on { background:#374151; color:#fff; }
+.main { position:absolute; left:220px; right:0; top:0; bottom:0; padding:28px 32px; }
+.main h4 { font-family:'Bricolage Grotesque'; font-weight:800; font-size:40px; letter-spacing:-.03em; margin-bottom:18px; }
+.sk { background:#e5e7eb; border-radius:12px; margin-bottom:16px; }
+#toast { position:absolute; right:22px; top:22px; background:#dcfce7; color:#166534; border-radius:12px; padding:10px 18px; font-size:26px; font-weight:600; }
+/* finished screen */
+.row { display:flex; justify-content:space-between; font-size:26px; padding:13px 0; border-bottom:2px solid #eef0f3; }
+.row b { font-weight:600; }
+#exp { position:absolute; right:32px; bottom:30px; background:#d7ff3a; color:#0a0b0c; border:3px solid #0a0b0c; border-radius:14px; padding:12px 26px; font-size:28px; font-weight:700; }
+#ring { position:absolute; right:14px; bottom:14px; width:230px; height:100px; border:6px solid #dc2626; border-radius:50%; transform:rotate(-6deg); }
+/* cursor */
+#cur { position:absolute; left:0; top:0; width:0; height:0; z-index:5; }
+#cur:before { content:""; position:absolute; left:0; top:0; border-left:22px solid #0a0b0c; border-bottom:22px solid transparent; border-top:0; transform:scaleY(1.45) rotate(0deg); filter:drop-shadow(0 0 0 #fff); }
+#cur i { position:absolute; left:-30px; top:-30px; width:60px; height:60px; border-radius:50%; border:4px solid #0a0b0c; opacity:0; }
+/* the spinner */
+#spin { position:absolute; left:540px; top:960px; width:0; height:0; z-index:6; }
+#spinr { position:absolute; left:-50px; top:-50px; width:100px; height:100px; border-radius:50%; border:14px solid rgba(10,11,12,.15); border-top-color:#0a0b0c; }
+#spint { position:absolute; left:-200px; width:400px; text-align:center; font-family:'Geist Mono'; font-size:34px; }
+#spinbg { position:absolute; left:0; top:0; width:1080px; height:1920px; background:#d7ff3a; opacity:0; z-index:6; }
+.dotsb { position:absolute; inset:-60px; background-image:radial-gradient(rgba(10,11,12,.13) 2.5px, transparent 3px); background-size:44px 44px; }
+/* stage counter + chat */
+#num { position:absolute; left:770px; top:690px; width:170px; height:170px; border-radius:50%; background:#fff; border:4px solid #0a0b0c; box-shadow:9px 9px 0 #0a0b0c; z-index:8;
+  display:flex; align-items:center; justify-content:center; font-family:'Bricolage Grotesque'; font-weight:800; font-size:104px; letter-spacing:-.05em; }
+#num small { font-family:'Geist Mono'; font-size:28px; font-weight:500; margin:44px 0 0 4px; letter-spacing:0; }
+#chat { position:absolute; left:560px; top:1250px; background:#fff; border:3px solid #0a0b0c; box-shadow:8px 8px 0 #0a0b0c; border-radius:30px 30px 30px 8px; padding:16px 24px; z-index:7; display:flex; align-items:center; gap:16px; }
+#chat .n { font-family:'Geist Mono'; font-size:26px; color:#55575c; }
+#chat .e { font-size:64px; line-height:1; font-family:'Segoe UI Emoji','Noto Color Emoji',sans-serif; }
+#prog { position:absolute; left:130px; width:820px; top:1418px; display:flex; gap:14px; z-index:8; }
+#prog i { flex:1; height:14px; border-radius:99px; background:rgba(10,11,12,.15); }
+#prog i.on { background:#0a0b0c; }
+/* end */
+#end { position:absolute; left:90px; right:90px; top:400px; display:none; }
+#endt { font-size:116px; }
+#endb { position:absolute; left:90px; top:1150px; display:none; align-items:center; gap:32px; }
+#endm { width:150px; height:150px; flex:none; background:#0a0b0c; border-radius:38px; padding:28px; box-shadow:8px 8px 0 rgba(10,11,12,.3); }
+#endm svg path { fill:#d7ff3a; }
+#endn { font-size:66px; }
+#endu { font-family:'Geist Mono'; font-size:36px; margin-top:12px; }
+</style></head><body>
+<div id="stage"><div class="dots" id="dots"></div>
+ <div id="title" class="D"></div>
+ <div id="hdr" class="pill">5 stages of a founder's first demo day</div>
+ <div id="lab"><div id="labp" class="pill"></div><div id="labt" class="D"></div></div>
+ <div id="lap"><div id="persp"><div id="lid"><div id="scr">
+  <div class="view" id="login"><div class="lbox"><h3>log in to yourapp</h3>
+    <div class="fld">demo@yourapp.co</div><div class="fld" id="pw">••••••••</div><div class="btn" id="lbtn">log in</div></div></div>
+  <div class="view" id="app">
+   <div class="side"><div class="lg">yourapp</div><div class="nav" id="nh">home</div><div class="nav" id="nd">dashboard</div><div class="nav" id="ni">invoices</div><div class="nav">settings</div></div>
+   <div class="main" id="mHome"><h4>welcome back</h4><div class="sk" style="height:120px"></div><div class="sk" style="height:60px;width:70%"></div><div class="sk" style="height:60px;width:50%"></div><div id="toast">logged in ✓</div></div>
+   <div class="main" id="mDash"><h4>dashboard</h4><div style="display:flex;gap:16px"><div class="sk" style="height:130px;flex:1"></div><div class="sk" style="height:130px;flex:1"></div></div><div class="sk" style="height:150px"></div></div>
+   <div class="main" id="mInv"><h4>new invoice</h4>
+     <div class="row"><span>client</span><b>sample client</b></div><div class="row"><span>item</span><b>design work</b></div><div class="row"><span>due</span><b>in 7 days</b></div>
+     <div id="exp">export</div><div id="ring"></div></div>
+  </div>
+ </div></div></div><div id="base"></div></div>
+ <div id="cur"><i id="clk"></i></div>
+ <div id="spinbg"><div class="dotsb"></div></div>
+ <div id="spin"><div id="spinr"></div><div id="spint"></div></div>
+ <div id="num"></div>
+ <div id="chat"><div class="e">👍</div><div class="n">guest · now</div></div>
+ <div id="prog"><i></i><i></i><i></i><i></i><i></i></div>
+ <div id="end"><div id="endt" class="D"></div></div>
+ <div id="endb"><div id="endm"><!--MARK_BIG--></div><div><div class="D" id="endn">reflecto studios</div><div id="endu">reflect-o.studio</div></div></div>
+</div>
+<script>
+const ST = [1.6, 3.4, 5.8, 8.8, 12.0], END = 14.3, DUR = 16.5;
+const LAB = [
+  ["confidence"],
+  ["“let's", "just", "show", "the", "dashboard.”"],
+  ["the", "spinner"],
+  ["“let", "me", "walk", "you", "through", "what", "this", "button", "<span class='S'>WILL</span>", "do.”"],
+  ["the", "one", "finished", "screen", "carried", "it"]
+];
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const inout = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+function setWords(el, ws) { const key = ws.join(" "); if (el.dataset.k === key) return; el.innerHTML = ws.map(w => `<span class="w">${w}</span>`).join(" "); el.dataset.k = key; }
+function words(el, t0, step, t) { el.querySelectorAll(".w").forEach((w, i) => { const s = t0 + step * i, k = back((t - s) / 0.22);
+  w.style.opacity = clamp((t - s) / 0.08); w.style.transform = `translateY(${(1 - k) * 36}px) scale(${0.75 + 0.25 * k})`; }); }
+// cursor path in stage pixels (screen origin is about x 152, y 792)
+const SX = 152, SY = 792;
+const P = { start:[640, 1180], login:[SX + 388, SY + 330], dash:[SX + 110, SY + 158], inv:[SX + 110, SY + 214], exp:[SX + 690, SY + 418] };
+const KEYS = [  // [time, point]
+  [-0.4, P.start], [1.25, P.login], [1.9, P.login], [3.6, P.login], [4.5, P.dash], [8.9, P.dash], [9.8, P.inv], [10.3, P.inv], [11.1, P.exp], [14.2, P.exp]
+];
+function cursorAt(t) {
+  for (let i = 0; i < KEYS.length - 1; i++) {
+    const [a, pa] = KEYS[i], [b, pb] = KEYS[i + 1];
+    if (t <= b) { const p = inout((t - a) / (b - a)); return [lerp(pa[0], pb[0], p), lerp(pa[1], pb[1], p) - Math.sin(p * Math.PI) * 40]; }
+  }
+  return KEYS[KEYS.length - 1][1];
+}
+const CLICKS = [1.3, 4.55, 9.85];
+function view(id) { for (const v of ["login", "app"]) $(v).style.display = v === id ? (v === "login" ? "flex" : "block") : "none"; }
+function main(id) { for (const v of ["mHome", "mDash", "mInv"]) $(v).style.display = v === id ? "block" : "none"; }
+setWords($("title"), ["5", "stages", "of", "a", "founder's", "first", "demo", "day"]);
+setWords($("endt"), ["build", "the", "screen", "they'll", "click", "first.", "<span class='S'>all</span>", "<span class='S'>the</span>", "<span class='S'>way.</span>"]);
+window.__setTime = function (t) {
+  $("dots").style.transform = `translateY(${-(t * 16) % 44}px)`;
+  // ---- title, then it docks as the header pill
+  words($("title"), -0.1, 0.11, t);
+  const dock = ease((t - ST[0] + 0.2) / 0.3);
+  $("title").style.display = dock < 1 ? "block" : "none";
+  $("title").style.opacity = 1 - dock; $("title").style.transform = `translateY(${-dock * 60}px) scale(${1 - dock * 0.3})`;
+  $("hdr").style.opacity = t < END ? ease((t - ST[0] + 0.1) / 0.3) : 1 - ease((t - END) / 0.3);
+  // ---- stage label + counter
+  let k = -1; ST.forEach((s, i) => { if (t >= s) k = i; });
+  const inEnd = t >= END;
+  $("lab").style.display = k >= 0 && !inEnd ? "block" : "none";
+  $("num").style.display = k >= 0 && !inEnd ? "flex" : "none";
+  if (k >= 0) {
+    const lt = t - ST[k];
+    $("labp").textContent = `stage ${k + 1}`;
+    setWords($("labt"), LAB[k]);
+    $("labt").style.fontSize = k === 3 ? "72px" : "84px";
+    words($("labt"), ST[k] + 0.12, k === 3 ? 0.11 : 0.12, t);
+    const sw = ease(lt / 0.3);
+    $("labp").style.transform = `translateX(${(1 - sw) * -60}px) rotate(-2deg)`; $("labp").style.opacity = sw;
+    const pn = back(lt / 0.35);
+    $("num").innerHTML = `${k + 1}<small>/5</small>`;
+    $("num").style.transform = `rotate(${8 + Math.sin(t * 2) * 2 + (1 - pn) * 30}deg) scale(${0.6 + 0.4 * pn})`;
+  }
+  $("prog").innerHTML = [0,1,2,3,4].map(i => `<i class="${i <= k ? "on" : ""}"></i>`).join("");
+  $("prog").style.opacity = k >= 0 && !inEnd ? 1 : 0;
+  // ---- laptop: lid already opening at frame 0
+  const lidA = 62 * (1 - ease((t + 0.25) / 0.85));
+  $("lid").style.transform = `rotateX(${lidA}deg)`;
+  const gone = ease((t - END) / 0.45);
+  $("lap").style.transform = `translateY(${(1 - ease((t + 0.3) / 0.7)) * 60 + gone * 1100}px)`;
+  $("lap").style.display = gone >= 1 ? "none" : "block";
+  // screens
+  if (t < 1.9) { view("login"); $("lbtn").style.background = t >= 1.3 ? "#16a34a" : "#111827"; $("lbtn").textContent = t >= 1.3 ? "✓" : "log in"; }
+  else { view("app"); main(t < 4.6 ? "mHome" : t < 10.0 ? "mDash" : "mInv"); }
+  $("toast").style.opacity = clamp((t - 2.0) / 0.2) * (1 - clamp((t - 3.6) / 0.3));
+  $("nh").className = "nav" + (t < 4.6 ? " on" : ""); $("nd").className = "nav" + (t >= 4.6 && t < 10.0 ? " on" : ""); $("ni").className = "nav" + (t >= 10.0 ? " on" : "");
+  $("exp").style.transform = `scale(${t >= 11.2 && t < END ? 1 + 0.05 * Math.sin(t * 9) : 1})`;
+  const rg = clamp((t - 11.4) / 0.45);
+  $("ring").style.clipPath = `inset(0 ${(1 - rg) * 100}% 0 0)`; $("ring").style.opacity = rg > 0 ? 1 : 0;
+  // cursor
+  const [cx, cy] = cursorAt(t);
+  const curOn = !inEnd && !(t > ST[2] + 0.35 && t < ST[3] - 0.25);
+  $("cur").style.display = curOn ? "block" : "none";
+  $("cur").style.transform = `translate(${cx}px, ${cy}px)`;
+  let cl = 0; CLICKS.forEach(c => { if (t >= c && t < c + 0.35) cl = (t - c) / 0.35; });
+  $("clk").style.opacity = cl ? 1 - cl : 0; $("clk").style.transform = `scale(${0.4 + cl})`;
+  // ---- stage 3: the spinner grows until it fills the frame, holds a beat too long, then shrinks back
+  const sp0 = ST[2], sp1 = ST[3];
+  const grow = inout((t - sp0 - 0.3) / 0.9), shrink = inout((t - sp1 + 0.35) / 0.4);
+  const sz = (t >= sp0 && t < sp1 + 0.1) ? lerp(lerp(1, 8.4, grow), 1, shrink) : 0;
+  $("spin").style.display = sz ? "block" : "none";
+  $("spinr").style.transform = `scale(${sz}) rotate(${t * 400}deg)`;
+  $("spinbg").style.opacity = sz ? clamp(grow * 0.92 * (1 - shrink)) : 0;
+  const secs = Math.floor(clamp((t - sp0) / (sp1 - sp0)) * 37) + 3;
+  $("spint").textContent = `loading… 0:${String(secs).padStart(2, "0")}`;
+  $("spint").style.top = "-24px"; $("spint").style.opacity = grow * (1 - shrink);
+  // ---- stage 5: the nod
+  const ch = back((t - ST[4] - 0.5) / 0.4);
+  $("chat").style.display = t >= ST[4] + 0.5 && !inEnd ? "flex" : "none";
+  $("chat").style.transform = `scale(${ch}) rotate(${-4 + Math.sin(t * 3) * 2}deg)`;
+  // ---- end card
+  $("end").style.display = inEnd ? "block" : "none";
+  words($("endt"), END + 0.25, 0.13, t);
+  $("endb").style.display = t >= END + 1.6 ? "flex" : "none";
+  const e = back((t - END - 1.6) / 0.4);
+  $("endb").style.transform = `translateY(${(1 - e) * 60}px)`; $("endb").style.opacity = clamp((t - END - 1.6) / 0.2);
+  $("endm").style.transform = `rotate(${-6 * ease((t - END - 1.7) / 0.5)}deg)`;
+};
+window.__setTime(0);
+</script></body></html>

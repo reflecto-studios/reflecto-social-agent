@@ -1,0 +1,68 @@
+{
+  "format": "carousel",
+  "theme": "signature",
+  "name": "reads-by-default",
+  "slides": [
+    {
+      "layout": "cover",
+      "eyebrow": "AI limits, in plain words",
+      "title": "An AI that can send can send the *wrong thing*",
+      "sub": "So ours start read-only. Here is what that means for your data.",
+      "swipe": true
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "The split",
+      "text": "Reading does not reach a customer. *Sending* does.",
+      "sub": "So we treat the two very differently."
+    },
+    {
+      "layout": "compare",
+      "eyebrow": "What that looks like",
+      "title": "Read what it needs, *write* with a yes",
+      "left": {"label": "It can read (what the work needs)", "items": ["Look up an order", "Read your FAQ and price list", "Find a booking in your sheet", "Draft a reply for you"]},
+      "right": {"label": "Only with your yes", "items": ["Message a customer", "Change a price or record", "Issue a refund", "Delete anything"]}
+    },
+    {
+      "layout": "steps",
+      "eyebrow": "When it needs to write",
+      "title": "It asks _first_",
+      "steps": [
+        {"title": "It shows you", "text": "The exact message or change it wants to make."},
+        {"title": "You decide", "text": "Yes, edit it, or no."},
+        {"title": "Limits still hold", "text": "Even with a yes, it stays inside written limits."},
+        {"title": "Risky steps wait", "text": "Refunds and bulk messages wait for a person to sign off."}
+      ]
+    },
+    {
+      "layout": "chat",
+      "eyebrow": "Sample chat, not a real customer",
+      "title": "A yes looks like this",
+      "messages": [
+        {"from": "you", "name": "you", "text": "Tell the guest their pickup moved to Friday."},
+        {"from": "ai", "name": "agent", "text": "Draft: Your pickup is now on Friday. Send it?"},
+        {"from": "you", "name": "you", "text": "Yes, send."},
+        {"from": "ai", "name": "agent", "text": "Sent."}
+      ]
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "One we built",
+      "text": "It answers from a company's own documents, with a *source* every time.",
+      "sub": "And it never shows anyone what they are not cleared to see."
+    },
+    {
+      "layout": "list",
+      "eyebrow": "Before any AI touches your data",
+      "title": "Ask these _three_",
+      "items": ["What can it read?", "What can it write or send?", "Who says yes before it does?"],
+      "numbered": true
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "Rule 3 of the five we write first",
+      "text": "It reads by default. Writing or sending needs *your yes*.",
+      "sub": "Reflecto Studios, Jaipur"
+    }
+  ]
+}

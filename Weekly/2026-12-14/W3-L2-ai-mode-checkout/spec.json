@@ -1,0 +1,67 @@
+{
+  "format": "carousel",
+  "theme": "signature",
+  "name": "ai-mode-checkout",
+  "slides": [
+    {
+      "layout": "cover",
+      "eyebrow": "For D2C founders · news, 1 Dec",
+      "title": "Google extended AI Mode checkout to eligible merchants in *India*",
+      "sub": "Reported 1 December. Is your product data complete?",
+      "swipe": true
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "The source",
+      "text": "Reported on *1 December*. Eligible is defined in Google's merchant help pages.",
+      "sub": "Read what it means for your store before you plan around it."
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "What any shopper needs",
+      "text": "Whoever is buying, they need the same *plain* facts.",
+      "sub": "Title, price, stock, shipping and cash on delivery, returns."
+    },
+    {
+      "layout": "list",
+      "eyebrow": "Check these five fields",
+      "title": "Plain facts, as text",
+      "items": [
+        "Product title that says what it is",
+        "Price, written on the page",
+        "Stock: in or out",
+        "Shipping and cash-on-delivery terms",
+        "Return terms"
+      ],
+      "numbered": true
+    },
+    {
+      "layout": "compare",
+      "eyebrow": "Missing or complete",
+      "title": "Complete beats clever",
+      "left": {
+        "label": "Missing",
+        "items": [
+          "DM for price",
+          "No stock status",
+          "Returns: ask us"
+        ]
+      },
+      "right": {
+        "label": "Complete",
+        "items": [
+          "Price on the page",
+          "In stock or out",
+          "Returns written down"
+        ]
+      }
+    },
+    {
+      "layout": "statement",
+      "theme": "paper",
+      "eyebrow": "Takeaway",
+      "text": "Check one product page today: title, price, stock, shipping, returns.",
+      "sub": "A page a shopper has to guess at is unfinished."
+    }
+  ]
+}

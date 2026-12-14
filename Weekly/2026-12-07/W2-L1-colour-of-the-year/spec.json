@@ -1,0 +1,11 @@
+{
+  "format": "square",
+  "theme": "wit",
+  "name": "colour-of-the-year",
+  "slides": [
+    {"layout": "chat", "eyebrow": "every website project in December", "messages": [
+      {"from": "them", "name": "client", "text": "Can the website be in the colour of the year?"},
+      {"from": "them", "name": "us", "text": "Sure. Quick question first. Have you seen the contact form? It's been emailing an old address since *March*."}
+    ]}
+  ]
+}

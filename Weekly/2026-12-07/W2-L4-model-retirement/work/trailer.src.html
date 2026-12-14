@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+:root { --bg:#07080a; --surface:#0d0f12; --s2:#14171b; --line:#1c1f24; --line2:#2b2f36; --ink:#f4f4f5; --muted:#a1a1aa; --accent:#d7ff3a; --on:#0a0b0c; --allow:#34d399; --deny:#f87171; --hold:#fbbf24; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+body { font-family:'Geist',sans-serif; color:var(--ink); }
+#stage { position:absolute; inset:0; background:var(--bg); overflow:hidden; }
+#grid { position:absolute; inset:-180px; background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size:90px 90px; opacity:.55; }
+#glow { position:absolute; right:-300px; top:-300px; width:900px; height:900px; border-radius:50%; background:radial-gradient(rgba(215,255,58,.07), transparent 65%); }
+.scene { position:absolute; inset:0; display:none; }
+.D { font-family:'Bricolage Grotesque'; font-weight:700; letter-spacing:-0.035em; line-height:.98; }
+.M { font-family:'Geist Mono'; }
+.eb { position:absolute; left:90px; top:410px; font-family:'Geist Mono'; font-size:26px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.hl { position:absolute; left:90px; width:900px; top:460px; font-size:100px; }
+.hl .w { display:inline-block; opacity:0; }
+.lime { color:var(--accent); }
+.serif { font-family:'Instrument Serif'; font-style:italic; font-weight:400; letter-spacing:0; }
+#head { position:absolute; left:90px; right:90px; top:290px; height:64px; display:flex; align-items:center; gap:18px; }
+#head .mk { width:52px; } #head .mk svg { width:100%; height:auto; overflow:visible; }
+#head .nm { font-family:'Bricolage Grotesque'; font-weight:600; font-size:32px; letter-spacing:-0.02em; }
+#head .ser { margin-left:auto; font-family:'Geist Mono'; font-size:24px; color:var(--muted); border:1.5px solid var(--line2); border-radius:999px; padding:10px 22px; }
+.card { position:absolute; background:var(--surface); border:2px solid var(--line2); border-radius:32px; }
+.pill { display:inline-block; font-family:'Geist Mono'; font-size:26px; border-radius:999px; padding:10px 22px; border:1.5px solid var(--line2); color:var(--ink); }
+/* phone */
+.phone { position:absolute; left:90px; width:900px; background:var(--s2); border:2px solid var(--line2); border-radius:56px; overflow:hidden; }
+.ph-top { height:128px; display:flex; align-items:center; gap:22px; padding:0 40px; border-bottom:1.5px solid var(--line); }
+.av { width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#3a3f47,#20242a); border:2px solid var(--line2); display:flex; align-items:center; justify-content:center; font-family:'Bricolage Grotesque'; font-weight:700; font-size:30px; color:var(--muted); }
+.un { font-size:34px; font-weight:600; } .sub { font-size:24px; color:var(--muted); font-family:'Geist Mono'; margin-top:4px; }
+.tag { display:inline-block; background:var(--accent); color:var(--on); font-family:'Geist Mono'; font-weight:500; font-size:26px; padding:6px 16px; border-radius:10px; margin-left:12px; vertical-align:middle; }
+.icons { height:96px; display:flex; align-items:center; gap:34px; padding:0 40px; }
+.icons i { width:44px; height:40px; border:3px solid var(--muted); border-radius:12px; display:block; }
+.tick { position:absolute; width:76px; height:76px; border-radius:50%; background:rgba(52,211,153,.14); border:3px solid var(--allow); display:flex; align-items:center; justify-content:center; }
+.tick:after { content:""; width:30px; height:16px; border-left:6px solid var(--allow); border-bottom:6px solid var(--allow); transform:rotate(-45deg) translate(3px,-3px); }
+.row { display:flex; align-items:center; height:104px; padding:0 40px; border-bottom:1.5px solid var(--line); font-size:36px; }
+.row .r { margin-left:auto; color:var(--muted); font-family:'Geist Mono'; font-size:28px; }
+.lbl { position:absolute; left:90px; font-family:'Geist Mono'; font-size:26px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+#head { top:320px; }
+.eb { top:440px; }
+.chat { position:absolute; left:90px; width:900px; background:var(--s2); border:2px solid var(--line2); border-radius:40px; overflow:hidden; }
+.ctop { height:100px; display:flex; align-items:center; gap:20px; padding:0 36px; border-bottom:1.5px solid var(--line); }
+.cdot { width:20px; height:20px; border-radius:50%; background:var(--allow); }
+.msg { position:absolute; max-width:640px; font-size:36px; line-height:1.3; padding:22px 30px; border-radius:30px; }
+.me { right:36px; background:#262b33; border-bottom-right-radius:8px; }
+.bot { left:36px; background:var(--surface); border:1.5px solid var(--line2); border-bottom-left-radius:8px; }
+.typing span { display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--muted); margin:0 5px; }
+.stamp { position:absolute; font-family:'Bricolage Grotesque'; font-weight:800; letter-spacing:-0.02em; color:var(--deny); border:8px solid var(--deny); border-radius:22px; padding:6px 34px; background:rgba(248,113,113,.08); white-space:nowrap; }
+.li { display:flex; align-items:center; gap:28px; height:88px; padding:0 34px; font-size:38px; border-bottom:1.5px solid var(--line); }
+.li:last-child { border:none; }
+.li .n { font-family:'Geist Mono'; font-size:28px; color:var(--muted); width:40px; }
+.box { width:56px; height:56px; border-radius:16px; border:3px solid var(--line2); position:relative; flex:none; margin-left:auto; }
+.box i { position:absolute; left:12px; top:8px; width:28px; height:15px; border-left:6px solid var(--allow); border-bottom:6px solid var(--allow); transform:rotate(-45deg) scale(0); transform-origin:30% 70%; }
+#end .big { position:absolute; left:90px; top:560px; font-size:200px; }
+#end .t2 { position:absolute; left:90px; top:820px; font-size:76px; width:880px; }
+#end .mk2 { position:absolute; left:90px; top:1150px; width:150px; } #end .mk2 svg { width:100%; height:auto; overflow:visible; }
+#end .url { position:absolute; left:270px; top:1205px; font-family:'Geist Mono'; font-size:40px; }
+</style></head><body>
+<div id="stage"><div id="grid"></div><div id="glow"></div>
+ <div id="head"><div class="mk"><!--MARK_BIG--></div><div class="nm">Reflecto Studios</div><div class="ser">This week in AI · Ep 2</div></div>
+
+ <!-- 0 + 1: the product chat gets a date stamp -->
+ <div class="scene" id="s0">
+  <div class="hl D" id="h0a" style="top:450px"></div>
+  <div class="hl D" id="h0b" style="top:450px;font-size:88px"></div>
+  <div class="chat" id="ch0" style="top:820px;height:690px">
+   <div class="ctop"><div class="cdot" id="cd0"></div><div style="font-size:34px;font-weight:600">Help assistant</div><div class="M" style="margin-left:auto;font-size:24px;color:var(--muted)">your product</div></div>
+   <div class="msg me" id="m0a" style="top:140px">Where is my order 0412?</div>
+   <div class="msg bot typing" id="m0b" style="top:290px"><span></span><span></span><span></span></div>
+   <div class="stamp" id="sp0" style="left:50%;top:400px;font-size:150px">11 Dec</div>
+  </div>
+ </div>
+
+ <!-- 2..5: the four habits -->
+ <div class="scene" id="s2">
+  <div class="eb" id="eb2"></div>
+  <div class="hl D" id="h2" style="top:490px;font-size:96px"></div>
+  <div class="card" id="ls2" style="left:90px;top:860px;width:900px;overflow:hidden">
+   <div class="li"><span class="n">1</span>Know the model<div class="box"><i></i></div></div>
+   <div class="li"><span class="n">2</span>Read the changelog<div class="box"><i></i></div></div>
+   <div class="li"><span class="n">3</span>Test the replacement<div class="box"><i></i></div></div>
+   <div class="li"><span class="n">4</span>Keep a fallback<div class="box"><i></i></div></div>
+  </div>
+  <div class="chat" id="ch5" style="top:1240px;height:290px">
+   <div class="msg me" style="top:26px;font-size:30px;padding:16px 24px">Where is my order 0412?</div>
+   <div class="msg bot" id="m5" style="top:120px;font-size:30px;padding:16px 24px;max-width:780px"><div class="M" style="font-size:24px;color:var(--allow);letter-spacing:.1em;margin-bottom:4px">FIXED FALLBACK</div>Here is your order tracking page.</div>
+  </div>
+ </div>
+
+ <!-- 6: end card -->
+ <div class="scene" id="end">
+  <div class="eb" style="top:500px">This week in AI, for founders</div>
+  <div class="big D" id="e1">Ep <span class="lime">2</span></div>
+  <div class="t2 D" id="e2"></div>
+  <div class="mk2" id="em"><!--MARK_BIG--></div>
+  <div class="url" id="eu">reflect-o.studio</div>
+ </div>
+</div>
+<script>
+/*TIMING*/
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const expo = x => { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+const back = x => { x = clamp(x); const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// word-by-word rise; *word* = lime
+function words(el, text, t0, t) {
+  if (el.dataset.txt !== text) {
+    el.innerHTML = text.split(" ").map(w => w.startsWith("*") ? `<span class="w lime">${w.replace(/\*/g, "")}</span>` : `<span class="w">${w}</span>`).join(" ");
+    el.dataset.txt = text;
+  }
+  const ws = el.querySelectorAll(".w"), n = ws.length, step = Math.min(0.6, 0.08 * n) / Math.max(1, n - 1);
+  ws.forEach((w, i) => { const p = expo((t - t0 - i * step) / 0.45); w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 34}px)`; });
+}
+function show(id) { for (const s of SC) $(s).style.display = s === id ? "block" : "none"; }
+function fadeOut(el, t, tEnd) { el.style.opacity = 1 - ease((t - (tEnd - 0.22)) / 0.22); }
+function rise(el, t, t0, dy = 60) { const p = ease((t - t0) / 0.5); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; return p; }
+const A = T.at, E = T.end;
+const SC = ["s0","s2","end"];
+const ITEMS = ["Know which model each feature *calls*", "Read the provider's changelog every *month*", "Test on the replacement weeks before the *date*", "Keep a fixed *fallback* for when the model fails"];
+window.__setTime = function (t) {
+  if (t < 0) t = 1.9;   // cover: the hook, settled
+  $("grid").style.transform = `translate(${(t * 9) % 90}px, ${(t * 14) % 90}px)`;
+  const k = A.filter(a => t >= a).length - 1;
+  const sc = [0,0,1,1,1,1,2][k];
+  const id = SC[sc]; show(id);
+  const next = [A[2],A[2],A[6],A[6],A[6],A[6],E][k];
+  $(id).style.opacity = id === "end" ? 1 : 1 - 0.7 * ease((t - (next - 0.2)) / 0.2);
+  if (sc === 0) {
+    const t1 = A[1];
+    const p = ease((t + 0.35) / 0.9);
+    $("ch0").style.transform = `translateY(${(1 - p) * 180}px)`;
+        document.querySelectorAll("#m0b span").forEach((s, i) => s.style.opacity = 0.35 + 0.65 * Math.abs(Math.sin(t * 5 - i * 0.6)));
+    words($("h0a"), "Your AI feature has a *retirement* *date*", -0.12, t);
+    $("h0a").style.opacity = 1 - ease((t - t1 + 0.1) / 0.3);
+    if (t >= t1 - 0.1) { $("h0b").style.display = "block"; words($("h0b"), "Several GPT-5 and o3 API snapshots shut down on 11 Dec", t1 + 0.05, t); } else $("h0b").style.display = "none";
+    // the stamp slams on at 1.1 s, then settles; it shrinks a little when the date line lands
+    const s = back((t - 1.1) / 0.32), shrink = ease((t - t1) / 0.6);
+    $("sp0").style.opacity = clamp((t - 1.1) / 0.06);
+    $("sp0").style.transform = `translateX(-50%) rotate(${-8 + 2 * shrink}deg) scale(${(2.2 - 1.2 * s) * (1 - 0.25 * shrink)})`;
+    const g = 1 - 0.5 * clamp((t - 1.1) / 0.3); ["m0a","m0b"].forEach(m => $(m).style.opacity = g);
+    $("cd0").style.background = t > 1.15 ? "var(--deny)" : "var(--allow)";
+    const shakeA = Math.max(0, 1 - (t - 1.25) / 0.3) * (t > 1.25 ? 1 : 0);
+    $("stage").style.transform = `translate(${Math.sin(t * 90) * 8 * shakeA}px, ${Math.cos(t * 70) * 6 * shakeA}px)`;
+  } else if (sc === 1) {
+    $("stage").style.transform = "none";
+    const i = k - 2, ti = A[k];
+    $("eb2").textContent = `Habit ${i + 1} of 4`;
+    $("eb2").style.opacity = ease((t - ti) / 0.3);
+    words($("h2"), ITEMS[i], ti + 0.1, t);
+    $("h2").style.opacity = k < 5 ? 1 - ease((t - (A[k + 1] - 0.2)) / 0.2) : 1;
+    rise($("ls2"), t, A[2], 60);
+    document.querySelectorAll("#ls2 .li").forEach((li, j) => {
+      const on = j === i, done = A[2 + j] + 0.9;
+      li.style.color = j <= i ? "var(--ink)" : "var(--muted)";
+      li.style.background = on ? "rgba(255,255,255,.035)" : "transparent";
+      const q = back((t - T.vo[2 + j] - 0.9) / 0.35);
+      li.querySelector("i").style.transform = `rotate(-45deg) scale(${j <= i ? q : 0})`;
+      li.querySelector(".box").style.borderColor = (j <= i && t > T.vo[2 + j] + 0.9) ? "var(--allow)" : "var(--line2)";
+    });
+    const c = ease((t - A[5] - 0.2) / 0.5); $("ch5").style.opacity = c; $("ch5").style.transform = `translateY(${(1 - c) * 60}px)`;
+    const r = ease((t - T.vo[5] - 1.6) / 0.4); $("m5").style.opacity = r; $("m5").style.transform = `translateY(${(1 - r) * 20}px)`;
+  } else {
+    $("stage").style.transform = "none";
+    const t0 = A[6];
+    const p = ease((t - t0) / 0.5); $("e1").style.opacity = p; $("e1").style.transform = `translateY(${(1 - p) * 60}px)`;
+    $("em").style.opacity = ease((t - t0 - 0.5) / 0.5); $("eu").style.opacity = ease((t - t0 - 0.7) / 0.5);
+  }
+};
+window.__setTime(0);
+</script></body></html>

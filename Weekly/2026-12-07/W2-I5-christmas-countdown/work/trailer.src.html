@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- W2-I5 Christmas countdown: wit skit, 12.5 s, no voiceover. Built from design-system/templates/video/ (pure function of time: window.__setTime).
+     The shop and its site are made up (no real brand). -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:#d7ff3a; }
+body { font-family:'Geist',sans-serif; color:#0a0b0c; }
+#stage { position:absolute; inset:0; background:#d7ff3a; overflow:hidden; }
+.dots { position:absolute; inset:-60px; background-image:radial-gradient(rgba(10,11,12,.13) 2.5px, transparent 3px); background-size:44px 44px; }
+.D { font-family:'Bricolage Grotesque'; font-weight:800; letter-spacing:-0.04em; line-height:.96; }
+.S { font-family:'Instrument Serif'; font-style:italic; font-weight:400; }
+.w { display:inline-block; opacity:0; }
+.pill { display:inline-block; background:#0a0b0c; color:#d7ff3a; font-family:'Geist Mono'; font-size:32px; padding:14px 28px; border-radius:999px; letter-spacing:.03em; }
+#h1 { position:absolute; left:90px; right:90px; top:270px; font-size:96px; }
+#h2 { position:absolute; left:90px; right:90px; top:478px; font-size:96px; }
+.mk { background:#0a0b0c; color:#d7ff3a; padding:0 14px 6px; border-radius:14px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+/* countdown sticker */
+#cd { position:absolute; left:770px; top:596px; width:210px; height:210px; border-radius:50%; background:#fff; border:4px solid #0a0b0c; box-shadow:10px 10px 0 #0a0b0c; z-index:4;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; }
+#cdn { font-family:'Bricolage Grotesque'; font-weight:800; font-size:116px; line-height:.9; letter-spacing:-.05em; height:104px; overflow:hidden; position:relative; width:180px; text-align:center; }
+#cdn span { position:absolute; left:0; right:0; }
+#cdl { font-family:'Geist Mono'; font-size:24px; margin-top:6px; }
+/* laptop */
+#lap { position:absolute; left:90px; top:720px; width:900px; transform-origin:450px 120px; z-index:2; }
+#scr { background:#1c1c1e; border:4px solid #0a0b0c; border-radius:30px 30px 8px 8px; padding:20px 20px 26px; }
+#site { position:relative; width:852px; height:520px; background:#fffaf2; border-radius:8px; overflow:hidden; color:#2a1a12; font-family:'Geist'; }
+#base { margin:0 -50px; height:40px; background:#2c2c2e; border:4px solid #0a0b0c; border-radius:0 0 40px 40px; position:relative; }
+#base:after { content:""; position:absolute; left:50%; top:0; width:160px; margin-left:-80px; height:14px; background:#1c1c1e; border-radius:0 0 12px 12px; }
+.nav { height:76px; display:flex; align-items:center; gap:34px; padding:0 26px; border-bottom:2px solid #eadfcd; }
+.logo { font-family:'Instrument Serif'; font-size:38px; color:#7a1f1f; }
+#tel { font-size:24px; font-weight:600; color:#7a1f1f; display:flex; align-items:center; gap:10px; padding:6px 12px; border-radius:10px; }
+#tel i { width:26px; height:26px; border-radius:6px; background:#7a1f1f; display:inline-block; }
+#ban { position:relative; height:200px; background:#c2410c; color:#fff7e6; overflow:hidden; display:flex; align-items:center; padding:0 30px; gap:26px; }
+.diya { width:70px; height:70px; flex:none; position:relative; }
+.diya:before { content:""; position:absolute; left:6px; bottom:0; width:58px; height:28px; background:#fbbf24; border-radius:0 0 40px 40px; }
+.diya:after { content:""; position:absolute; left:26px; top:6px; width:18px; height:34px; background:#fde68a; border-radius:50% 50% 50% 50% / 70% 70% 30% 30%; }
+#banT { font-family:'Bricolage Grotesque'; font-weight:800; font-size:70px; letter-spacing:-.03em; line-height:1; }
+#banS { font-family:'Geist Mono'; font-size:28px; margin-top:8px; background:#fff7e6; color:#c2410c; display:inline-block; padding:4px 12px; border-radius:8px; }
+#strike { position:absolute; left:20px; right:20px; top:50%; height:12px; background:#0a0b0c; border-radius:6px; transform-origin:0 50%; transform:scaleX(0) rotate(-4deg); }
+#hours { height:0; overflow:hidden; background:#14532d; color:#f0fdf4; display:flex; align-items:center; padding:0 26px; font-size:30px; font-weight:600; gap:18px; }
+#hours b { background:#f0fdf4; color:#14532d; border-radius:8px; padding:2px 12px; font-family:'Geist Mono'; font-size:28px; }
+.grid { display:flex; gap:18px; padding:22px 26px; }
+.card { flex:1; height:200px; border-radius:12px; background:#f1e6d4; position:relative; }
+.card:after { content:""; position:absolute; left:16px; right:40px; bottom:18px; height:14px; border-radius:7px; background:#d9c7aa; }
+.card:before { content:""; position:absolute; left:50%; top:34px; width:90px; height:90px; margin-left:-45px; border-radius:50%; background:#e7d5b8; }
+#ring { position:absolute; right:18px; top:62px; background:#fff; border:3px solid #0a0b0c; box-shadow:5px 5px 0 #0a0b0c; border-radius:14px; padding:6px 14px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:30px; color:#0a0b0c; opacity:0; z-index:3; }
+/* to-do */
+#todo { position:absolute; left:90px; right:90px; top:280px; }
+#todoh { margin-bottom:26px; }
+.td { display:flex; align-items:center; gap:28px; background:#1c1c1e; color:#f4f4f5; border-radius:30px; padding:26px 34px; margin-bottom:20px; box-shadow:8px 8px 0 rgba(10,11,12,.35); }
+.td .bx { width:60px; height:60px; flex:none; border-radius:16px; border:4px solid #a1a1aa; position:relative; }
+.td .bx b { position:absolute; inset:-4px; border-radius:16px; background:#d7ff3a; transform:scale(0); }
+.td .bx b:after { content:""; position:absolute; left:20px; top:7px; width:14px; height:28px; border:solid #0a0b0c; border-width:0 7px 7px 0; transform:rotate(45deg); }
+.td .tx { font-size:50px; font-weight:600; letter-spacing:-.02em; line-height:1.08; }
+/* end */
+#end { position:absolute; left:90px; right:90px; top:420px; display:none; }
+#endt { font-size:128px; }
+#endb { position:absolute; left:90px; top:1180px; display:none; align-items:center; gap:32px; }
+#endm { width:150px; height:150px; flex:none; background:#0a0b0c; border-radius:38px; padding:28px; box-shadow:8px 8px 0 rgba(10,11,12,.3); }
+#endm svg path { fill:#d7ff3a; }
+#endn { font-size:66px; }
+#endu { font-family:'Geist Mono'; font-size:36px; margin-top:12px; }
+</style></head><body>
+<div id="stage"><div class="dots" id="dots"></div>
+ <div id="h1" class="D"></div>
+ <div id="h2" class="D"></div>
+ <div id="cd"><div id="cdn"></div><div id="cdl">days to go</div></div>
+ <div id="lap"><div id="scr"><div id="site">
+   <div class="nav"><div class="logo">gulmohar home store</div><div id="tel"><i></i>+91 00000 00000</div></div>
+   <div id="ring">ring ring</div>
+   <div id="hours">christmas &amp; new year hours <b>updated</b></div>
+   <div id="ban"><div class="diya"></div><div><div id="banT">DIWALI OFFER</div><div id="banS">ends 10 Nov</div></div><div class="diya" style="margin-left:auto"></div><div id="strike"></div></div>
+   <div class="grid"><div class="card"></div><div class="card"></div><div class="card"></div></div>
+ </div></div><div id="base"></div></div>
+ <div id="todo">
+  <div id="todoh" class="pill">tonight's to-do</div>
+  <div class="td" id="td0"><div class="bx"><b id="bx0"></b></div><div class="tx">take down the old offer</div></div>
+  <div class="td" id="td1"><div class="bx"><b id="bx1"></b></div><div class="tx">check the phone number still rings</div></div>
+  <div class="td" id="td2"><div class="bx"><b id="bx2"></b></div><div class="tx">add your christmas and new year hours</div></div>
+ </div>
+ <div id="end"><div id="endt" class="D"></div></div>
+ <div id="endb"><div id="endm"><!--MARK_BIG--></div><div><div class="D" id="endn">reflecto studios</div><div id="endu">reflect-o.studio</div></div></div>
+</div>
+<script>
+const T2 = 1.2, TODO = 3.6, TD = [3.85, 5.75, 7.65], CHECK = 1.0, END = 9.7, DUR = 12.5;
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const inout = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+function setWords(el, html) { if (el.dataset.set) return; el.innerHTML = html.map(w => `<span class="w">${w}</span>`).join(" "); el.dataset.set = 1; }
+function words(el, t0, step, t) { el.querySelectorAll(".w").forEach((w, i) => { const s = t0 + step * i, k = back((t - s) / 0.22);
+  w.style.opacity = clamp((t - s) / 0.08); w.style.transform = `translateY(${(1 - k) * 36}px) scale(${0.75 + 0.25 * k})`; }); }
+setWords($("h1"), ["christmas", "is", "14", "days", "away."]);
+setWords($("h2"), ["your", "website", "still", "says", "<span class='mk'>diwali</span>", "<span class='mk'>offer.</span>"]);
+setWords($("endt"), ["an", "old", "offer", "tells", "visitors", "<span class='S' style='font-weight:400;letter-spacing:0'>nobody's</span>", "checking."]);
+window.__setTime = function (t) {
+  $("dots").style.transform = `translateY(${-(t * 16) % 44}px)`;
+  // ---- headlines (0 to TODO)
+  const hOut = ease((t - TODO) / 0.35);
+  words($("h1"), -0.15, 0.17, t); words($("h2"), T2, 0.15, t);
+  for (const h of ["h1", "h2"]) { $(h).style.display = t < TODO + 0.4 ? "block" : "none"; $(h).style.transform = `translateY(${-hOut * 120}px)`; $(h).style.opacity = 1 - hOut; }
+  // ---- countdown sticker: rolls 18 -> 14, already moving at frame 0
+  const nums = [18, 17, 16, 15, 14], roll = clamp((t + 0.25) / 0.75) * 4;
+  const i0 = Math.min(3, Math.floor(roll)), f = roll >= 4 ? 1 : ease(roll - i0);
+  const cur = roll >= 4 ? 14 : nums[i0], nxt = roll >= 4 ? 14 : nums[i0 + 1];
+  $("cdn").innerHTML = roll >= 4 ? `<span style="top:0">14</span>` : `<span style="top:${-f * 104}px">${cur}</span><span style="top:${(1 - f) * 104}px">${nxt}</span>`;
+  const land = back((t - 0.5) / 0.3);
+  const cdOut = ease((t - TODO) / 0.3);
+  $("cd").style.transform = `rotate(${6 + Math.sin(t * 2) * 2}deg) scale(${(0.9 + 0.1 * land) * (1 - cdOut)})`;
+  $("cd").style.display = cdOut >= 1 ? "none" : "flex";
+  // ---- laptop: float, zoom on the banner, then back down beside the to-do
+  const blink = Math.floor(t * 3.2) % 2 === 0;
+  $("ban").style.background = blink ? "#c2410c" : "#9a3412";
+  $("banT").style.opacity = blink ? 1 : 0.55;
+  const zin = inout((t - T2) / 0.6), zout = inout((t - TODO) / 0.6), gone = ease((t - END) / 0.5);
+  let s = lerp(lerp(1, 1.4, zin), 0.88, zout), y = lerp(lerp(0, 10, zin), 330, zout) + gone * 1200;
+  $("lap").style.transform = `translateY(${y + Math.sin(t * 1.6) * 6}px) scale(${s}) rotate(${(1 - ease((t + 0.3) / 0.8)) * -3}deg)`;
+  $("lap").style.display = gone >= 1 ? "none" : "block";
+  // laptop reacts to each ticked card
+  const c1 = TD[0] + CHECK, c2 = TD[1] + CHECK, c3 = TD[2] + CHECK;
+  $("strike").style.transform = `scaleX(${ease((t - c1) / 0.25)}) rotate(-4deg)`;
+  const banH = 200 * (1 - inout((t - c1 - 0.45) / 0.45));
+  $("ban").style.height = banH + "px"; $("ban").style.display = banH < 1 ? "none" : "flex";
+  const rr = t >= c2 && t < c2 + 1.6;
+  $("ring").style.opacity = rr ? 1 : 0;
+  $("ring").style.transform = `rotate(${rr ? Math.sin(t * 40) * 6 : 0}deg) scale(${0.8 + 0.2 * back((t - c2) / 0.25)})`;
+  $("tel").style.background = rr ? "#d7ff3a" : "transparent";
+  $("tel").style.transform = `rotate(${rr ? Math.sin(t * 50) * 3 : 0}deg)`;
+  $("hours").style.height = (70 * inout((t - c3) / 0.4)) + "px";
+  // ---- to-do cards
+  const todoOut = ease((t - END) / 0.35);
+  $("todo").style.display = t >= TODO && todoOut < 1 ? "block" : "none";
+  $("todoh").style.opacity = ease((t - TODO) / 0.25);
+  $("todo").style.transform = `translateY(${-todoOut * 150}px)`; $("todo").style.opacity = 1 - todoOut;
+  TD.forEach((s0, i) => {
+    const k = back((t - s0) / 0.35);
+    $(`td${i}`).style.opacity = clamp((t - s0) / 0.12);
+    $(`td${i}`).style.transform = `translateX(${(1 - k) * 200}px) rotate(${(1 - k) * 4 + [-1, 0.8, -0.6][i]}deg)`;
+    $(`bx${i}`).style.transform = `scale(${back((t - s0 - CHECK) / 0.25)})`;
+  });
+  // ---- end card
+  $("end").style.display = t >= END ? "block" : "none";
+  words($("endt"), END + 0.25, 0.14, t);
+  $("endb").style.display = t >= END + 1.4 ? "flex" : "none";
+  const e = back((t - END - 1.4) / 0.4);
+  $("endb").style.transform = `translateY(${(1 - e) * 60}px)`; $("endb").style.opacity = clamp((t - END - 1.4) / 0.2);
+  $("endm").style.transform = `rotate(${-6 * ease((t - END - 1.5) / 0.5)}deg)`;
+};
+window.__setTime(0);
+</script></body></html>

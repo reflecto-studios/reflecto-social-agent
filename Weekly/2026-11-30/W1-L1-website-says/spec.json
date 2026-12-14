@@ -1,0 +1,19 @@
+{
+  "format": "carousel",
+  "theme": "wit",
+  "name": "website-says-li",
+  "slides": [
+    {
+      "layout": "notes",
+      "title": "Things your website says when you are *not looking*",
+      "sub": "Five leaks, five small fixes.",
+      "items": [
+        "My footer still says © 2019.",
+        "My form emails an unread inbox.",
+        "I have never met a phone.",
+        "My book now button is hiding.",
+        "I take ages to load."
+      ]
+    }
+  ]
+}

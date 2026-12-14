@@ -1,0 +1,82 @@
+{
+  "format": "carousel",
+  "theme": "signature",
+  "name": "website-teardown",
+  "slides": [
+    {
+      "layout": "cover",
+      "eyebrow": "Website teardown · fictional store",
+      "title": "5 things that stop a visitor *ordering*",
+      "sub": "Raag Tea Co. is made up. Swipe for what we would fix.",
+      "swipe": true
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "Raag Tea Co. (fictional)",
+      "text": "Good tea. Five mistakes between the visitor and the *order*.",
+      "sub": "None of them needs a redesign."
+    },
+    {
+      "layout": "alert",
+      "eyebrow": "1 of 5",
+      "icon": "warn",
+      "title": "Sale ends tonight. (It has said that since October.)",
+      "text": "A banner that never ends teaches visitors to scroll past every banner.",
+      "buttons": [
+        "Believe it",
+        "Scroll past"
+      ]
+    },
+    {
+      "layout": "chat",
+      "eyebrow": "2 of 5",
+      "title": "Price: ask in DMs",
+      "messages": [
+        {
+          "from": "them",
+          "name": "visitor",
+          "text": "How much is the Assam tea?"
+        },
+        {
+          "from": "us",
+          "name": "Raag Tea Co.",
+          "text": "DM for price"
+        }
+      ]
+    },
+    {
+      "layout": "notify",
+      "eyebrow": "3 of 5",
+      "title": "Sold out, but Add to cart still works",
+      "items": [
+        {
+          "app": "Raag Tea Co.",
+          "icon": "RT",
+          "time": "at checkout",
+          "title": "Sorry, this tin is sold out",
+          "text": "Shown after the buyer typed the whole address."
+        }
+      ],
+      "highlight": 0
+    },
+    {
+      "layout": "data",
+      "eyebrow": "4 of 5",
+      "value": "7 s",
+      "label": "Raag Tea Co.'s hero video before anything is clickable (made up)",
+      "note": "Show the product first. Let the video wait."
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "5 of 5",
+      "text": "No shipping or *cash-on-delivery* info above the fold.",
+      "sub": "A buyer should not have to scroll to learn if the parcel can reach them."
+    },
+    {
+      "layout": "statement",
+      "theme": "paper",
+      "eyebrow": "Your turn",
+      "text": "Open your own product page on a _phone_. Count how many of the five are there."
+    }
+  ]
+}

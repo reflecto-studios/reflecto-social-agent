@@ -1,0 +1,77 @@
+{
+  "format": "carousel",
+  "theme": "signature",
+  "name": "rule-2-risky-steps",
+  "slides": [
+    {
+      "layout": "masthead",
+      "issue": "The Rules · Rule 2 of 5",
+      "date": "Reflecto Studios",
+      "masthead": "THE RULES",
+      "title": "Risky steps wait for a *person*",
+      "lines": [
+        "How a sign-off works",
+        "Step by step"
+      ]
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "Rule 2",
+      "text": "Risky actions need a *person* to sign off.",
+      "sub": "The agent proposes. A person decides."
+    },
+    {
+      "layout": "steps",
+      "eyebrow": "Step by step",
+      "title": "How the sign-off runs",
+      "steps": [
+        {
+          "title": "It reads",
+          "text": "Reading is the default. No limits to cross yet."
+        },
+        {
+          "title": "It stops",
+          "text": "Before it sends or changes anything, it pauses."
+        },
+        {
+          "title": "It shows",
+          "text": "The exact draft or the exact change, in full."
+        },
+        {
+          "title": "A person decides",
+          "text": "Yes, edit it, or no."
+        }
+      ]
+    },
+    {
+      "layout": "alert",
+      "eyebrow": "What the person sees",
+      "icon": "info",
+      "title": "Send this to all customers?",
+      "text": "Here is the exact message. Nothing has been sent.",
+      "buttons": [
+        "Edit",
+        "Yes, send"
+      ],
+      "sub": "An example screen, placeholder data."
+    },
+    {
+      "layout": "limit",
+      "kind": "AI agent",
+      "name": "An agent that drafts customer messages",
+      "never": "Never sends a message until a person says yes.",
+      "sub": "Written down before the first line of code."
+    },
+    {
+      "layout": "statement",
+      "theme": "paper",
+      "eyebrow": "Why it matters",
+      "text": "An agent that can send can send the _wrong_ thing."
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "Rule 2 of 5",
+      "text": "We write the stop in *before* we write the send."
+    }
+  ]
+}

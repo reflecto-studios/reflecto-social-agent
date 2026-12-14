@@ -1,0 +1,31 @@
+{
+  "format": "poster",
+  "theme": "signature",
+  "name": "red-flag-green-flag",
+  "slides": [
+    {
+      "layout": "compare",
+      "eyebrow": "Hiring a tech partner",
+      "title": "Red flag, green flag",
+      "tone": "flags",
+      "left": {
+        "label": "Red flag",
+        "items": [
+          "The scope is a voice note",
+          "The fallback is \"it will just work\"",
+          "We can build anything",
+          "You meet the sales person, never the builder"
+        ]
+      },
+      "right": {
+        "label": "Green flag",
+        "items": [
+          "The scope is in writing",
+          "A list of what they will not build",
+          "You talk to the people who build it",
+          "A written fallback if it fails"
+        ]
+      }
+    }
+  ]
+}

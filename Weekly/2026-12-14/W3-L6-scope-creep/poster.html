@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  :root { --bg:#0b0b0b; --ink:#f4efe8; --muted:#a8a39b; --line2:#383733; --accent:#d7ff3a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1350px; background:var(--bg); color:var(--ink); overflow:hidden; }
+  body { position:relative; font-family:'Inter Tight', sans-serif; }
+  .abs { position:absolute; }
+  .D { font-family:'Inter Tight'; font-weight:800; letter-spacing:-0.035em; text-transform:uppercase; line-height:.9; }
+  #rays { left:-460px; top:-500px; width:2000px; height:2000px; border-radius:50%;
+          background:repeating-conic-gradient(from 3deg, rgba(215,255,58,.11) 0deg 4deg, rgba(215,255,58,0) 4deg 14deg);
+          mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 24%, transparent 58%); }
+  #glow { left:90px; top:120px; width:900px; height:900px; border-radius:50%; background:radial-gradient(circle, rgba(215,255,58,.30) 0%, rgba(215,255,58,0) 58%); }
+  #dust { inset:0; }
+  #vig { inset:0; background:radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 40%, rgba(0,0,0,.75) 100%); }
+  #grain { inset:0; opacity:.16; mix-blend-mode:overlay;
+           background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  #tag1 { left:0; width:1080px; top:76px; text-align:center; font-family:'Geist Mono'; font-size:23px; letter-spacing:.26em; color:var(--muted); }
+  #tag2 { left:0; width:1080px; top:120px; text-align:center; font-size:56px; }
+  #tag2 .l { color:var(--accent); }
+  #mk { left:345px; top:290px; width:390px; filter:drop-shadow(0 0 40px rgba(215,255,58,.45)); }
+  #ttl { left:0; width:1080px; top:748px; text-align:center; font-size:100px; white-space:nowrap; }
+  #now { left:0; width:1080px; top:880px; text-align:center; }
+  #now b { display:inline-flex; align-items:center; gap:16px; padding:16px 34px; border-radius:999px; background:var(--accent); color:#0a0b0c;
+           font-family:'Inter Tight'; font-weight:800; font-size:44px; text-transform:uppercase; letter-spacing:-0.01em; }
+  #now b i { width:15px; height:15px; border-radius:50%; background:#0a0b0c; display:inline-block; }
+  #cty { left:0; width:1080px; top:985px; text-align:center; font-family:'Inter Tight'; font-style:normal; font-weight:600; letter-spacing:-0.03em; font-size:58px; }
+  #bill { left:110px; width:860px; top:1092px; text-align:center; font-family:'Inter Tight'; font-weight:600;
+          font-size:27px; line-height:1.08; letter-spacing:.01em; text-transform:uppercase; color:#c9c9cf; }
+  #bill small { font-size:17px; font-weight:500; color:var(--muted); letter-spacing:.06em; }
+  #bill .k { color:var(--accent); }
+  #foot { left:0; width:1080px; top:1258px; text-align:center; font-family:'Geist Mono'; font-size:26px; color:var(--ink); }
+  #foot span { color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="abs" id="rays"></div>
+  <div class="abs" id="glow"></div>
+  <canvas class="abs" id="dust" width="1080" height="1350"></canvas>
+  <p class="abs" id="tag1">COMING TO EVERY PROJECT WITHOUT A WRITTEN SCOPE</p>
+  <p class="abs D" id="tag2">IT STARTED WITH ONE <span class="l">SMALL</span> CHANGE.</p>
+  <div class="abs" id="mk"><svg style="width:100%;height:auto;overflow:visible" xmlns="http://www.w3.org/2000/svg" viewBox="185.81 194.28 640.23 623.24"><g transform="translate(152.45 654.4)" fill="#d7ff3a"><path class="eb" d="M436.3 84.5H465.3L500.2 133.5H632.5L592.8 79.4Q593 79.1 593.2 78.8Q593.8 77.8 594.2 76.7Q594.6 75.6 594.8 74.5Q594.9 73.3 594.9 72.2Q594.8 71 594.6 69.9Q594.3 68.7 593.8 67.7Q593.3 66.6 592.6 65.7L523.1-29.1Q523.5-29.7 524-30.2Q524.8-31.1 525.7-31.8Q526.6-32.5 527.7-33Q528.7-33.5 529.8-33.8Q540-36.5 549.1-41.3Q549.4-41.5 549.7-41.6Q586.6-58.4 607.2-89.2Q627.6-119.8 627.6-159.8Q627.6-201 607.2-231.4Q594.6-250.1 575.7-263.9Q572.4-282.1 564.9-298.2Q604.1-278.3 626.8-244.5Q651.2-208.3 651.2-159.8Q651.2-112.7 626.8-76.1Q602.6-39.8 559.8-20.3Q555.9-18.2 551.8-16.5L665.3 138.3Q666 139.3 666.4 140.3Q666.9 141.4 667.2 142.5Q667.5 143.6 667.5 144.8Q667.6 146 667.4 147.1Q667.2 148.3 666.8 149.4Q666.4 150.5 665.8 151.4Q665.2 152.4 664.5 153.3Q663.7 154.2 662.7 154.8Q659.6 157.1 655.7 157.1H494.1Q492.7 157.1 491.3 156.8Q489.9 156.5 488.7 155.8Q487.4 155.2 486.3 154.2Q485.3 153.3 484.5 152.2L436.3 84.5ZM337.6-.3V145.3Q337.6 146.5 337.3 147.6Q337.1 148.8 336.7 149.8Q336.2 150.9 335.6 151.9Q334.9 152.8 334.1 153.7Q333.3 154.5 332.3 155.1Q331.3 155.8 330.3 156.2Q329.2 156.7 328.1 156.9Q326.9 157.1 325.8 157.1H184.7Q183.5 157.1 182.4 156.9Q181.2 156.7 180.2 156.2Q179.1 155.8 178.1 155.1Q177.2 154.5 176.3 153.7Q175.5 152.8 174.9 151.9Q174.2 150.9 173.8 149.8Q173.3 148.8 173.1 147.6Q172.9 146.5 172.9 145.3V84.5H196.5V133.5H314V-12.1Q314-13.3 314.2-14.4Q314.4-15.5 314.8-16.6Q315.3-17.7 315.9-18.7Q316.6-19.6 317.4-20.5Q318.2-21.3 319.2-21.9Q320.2-22.6 321.2-23Q322.3-23.5 323.5-23.7Q324.6-23.9 325.8-23.9H331.7L348.6-.3ZM180.4-257.9V-319.8Q181.4-320.2 182.4-320.4Q183.5-320.6 184.7-320.6H349.8Q351.8-313.6 351.8-305.2Q351.8-300.9 351.3-297H196.5V-257.9ZM172.9 60.9V0H180.4V-157.4H196.5V60.9H172.9ZM436.5-100.8 419.2-124.4H440.8Q463.2-124.4 474.8-133.9Q485.3-142.4 485.3-159.8Q485.3-177.2 474.8-185.8Q463.3-195.2 441.2-195.3Q453.5-204.8 463.2-216.6Q478.8-213 489.7-204.1Q508.9-188.5 508.9-159.8Q508.9-140.7 500.3-127.3Q489.6-120 477.1-114.3Q476.8-114.1 476.4-114Q467.4-109.2 457.2-106.5Q456-106.2 455-105.7Q454-105.2 453-104.5Q452.1-103.8 451.3-102.9Q450.6-102.1 450.1-101.2Q445.6-100.8 440.8-100.8ZM448.5 60.9H427.5L384.2 0L405.2 0L448.5 60.9ZM546.6-280.7Q522.7-291.4 493.8-295.1Q494.1-300 494.1-305.2Q494.1-312.2 493.5-318.9Q511.9-316.8 528.6-312.1Q531.7-308.2 534.5-304Q541.9-293.1 546.6-280.7Z" fill-opacity="0.4"/><path class="em" d="M355.2 0 384.2 0 427.5 60.9H559.8L450.7-88.1Q449.3-89.9 448.8-92.1Q448.5-93.2 448.4-94.3Q448.3-95.5 448.5-96.6Q448.6-97.8 449-98.9Q449.4-100 450-101Q450.6-102 451.3-102.9Q452.1-103.8 453-104.5Q454-105.2 455-105.7Q456-106.2 457.2-106.5Q467.4-109.2 476.4-114Q476.8-114.1 477.1-114.3Q514-131.1 534.5-161.9Q554.9-192.5 554.9-232.5Q554.9-273.7 534.5-304Q517.4-329.5 488.8-345.8Q484-363.4 474.7-378.6Q481-376.2 487-373.4Q529.9-353.2 554.1-317.2Q578.5-280.9 578.5-232.5Q578.5-185.3 554.2-148.8Q530-112.5 487.2-92.9Q483.2-90.9 479.2-89.1L592.6 65.7Q593.3 66.6 593.8 67.7Q594.3 68.7 594.6 69.9Q594.8 71 594.9 72.2Q594.9 73.3 594.8 74.5Q594.6 75.6 594.2 76.7Q593.8 77.8 593.2 78.8Q592.6 79.8 591.8 80.6Q591 81.5 590.1 82.2Q587 84.5 583.1 84.5H421.4Q420 84.5 418.6 84.1Q417.3 83.8 416 83.2Q414.8 82.5 413.7 81.6Q412.6 80.7 411.8 79.5L355.2 0ZM264.9-73V72.7Q264.9 73.8 264.7 75Q264.5 76.1 264 77.2Q263.6 78.3 262.9 79.2Q262.3 80.2 261.4 81Q260.6 81.8 259.7 82.5Q258.7 83.1 257.6 83.6Q256.5 84 255.4 84.2Q254.3 84.5 253.1 84.5H112Q110.9 84.5 109.7 84.2Q108.6 84 107.5 83.6Q106.4 83.1 105.5 82.5Q104.5 81.8 103.7 81Q102.8 80.2 102.2 79.2Q101.6 78.3 101.1 77.2Q100.7 76.1 100.4 75Q100.2 73.8 100.2 72.7V0L123.8 0V60.9H241.3V-84.8Q241.3-85.9 241.5-87.1Q241.7-88.2 242.2-89.3Q242.6-90.4 243.3-91.3Q243.9-92.3 244.7-93.1Q245.6-93.9 246.5-94.6Q247.5-95.2 248.6-95.7Q249.7-96.1 250.8-96.3Q251.9-96.6 253.1-96.6H280L296.9-73ZM350.3-291.5Q347-278.3 337-270Q335.6-268.9 334.1-267.9H264.9V-257.9H241.3V-279.7Q241.3-280.9 241.5-282Q241.7-283.2 242.2-284.2Q242.6-285.3 243.3-286.3Q243.9-287.3 244.7-288.1Q245.6-288.9 246.5-289.5Q247.5-290.2 248.6-290.6Q249.7-291.1 250.8-291.3Q251.9-291.5 253.1-291.5H350.3Z" fill-opacity="0.7"/><path class="solid" d="M180.4-157.4V0H39.4V-454.1H316.7Q369.4-454.1 409.3-435.3Q449.3-416.6 471.7-383.3Q494.1-350 494.1-305.2Q494.1-261.6 471.7-228Q449.3-194.4 409.3-176.2Q399-170.7 387.5-167.7L510.4 0H348.8L236.8-157.4ZM180.4-257.9H295.5Q322.1-257.9 337-270Q351.8-282.2 351.8-305.2Q351.8-328.2 337-340.3Q322.1-352.4 295.5-352.4H180.4Z"/></g></svg></div>
+  <p class="abs D" id="ttl">Scope Creep</p>
+  <p class="abs" id="now"><b><i></i>Now showing in your inbox</b></p>
+  <p class="abs" id="cty">Rated R: for revisions.</p>
+  <p class="abs" id="bill">
+    <small>Reflecto Studios presents</small> a project that was almost finished <small>starring</small> <span class="k">a bigger logo</span> <small>with</small> Google login · one more dashboard · "make it like Instagram"
+    <small>and a deadline that moved quietly</small> <small>shot on location in</small> every group chat
+  </p>
+  <div class="abs" id="vig"></div>
+  <div class="abs" id="grain"></div>
+<script>
+  const h = (n) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+  const c = document.getElementById("dust").getContext("2d");
+  for (let i = 0; i < 260; i++) {
+    const a = h(i * 2.9) * Math.PI * 2, r = 60 + Math.pow(h(i * 6.1), .7) * 520;
+    const x = 540 + Math.cos(a) * r, y = 490 + Math.sin(a) * r * .85, s = 1.5 + h(i * 8.8) * 4.5;
+    c.fillStyle = `rgba(215,255,58,${(.15 + h(i) * .55) * (1 - r / 620)})`;
+    c.fillRect(x, y, s, s);
+  }
+</script>
+</body>
+</html>

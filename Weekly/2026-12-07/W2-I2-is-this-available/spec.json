@@ -1,0 +1,16 @@
+{
+  "format": "carousel",
+  "theme": "wit",
+  "name": "is-this-available",
+  "slides": [
+    {"layout": "cover", "title": "When life gives you *40* “is this available?” DMs..."},
+    {"layout": "statement", "text": "“Is this available?” x40. And it's only *Tuesday*."},
+    {"layout": "statement", "text": "...you could copy-paste “Yes ji, available” till your thumb files a *complaint*."},
+    {"layout": "statement", "text": "...or post a story that says “DM for price” and start *round two*."},
+    {"layout": "compare", "eyebrow": "or make lemonade:", "title": "one catalogue page with what's in stock, sizes and how to order.",
+      "left": {"label": "Kurta set", "items": ["Sizes S · M · L · XL", "*In stock*", "Tap to order · COD"]},
+      "right": {"label": "Linen shirt", "items": ["Sizes M · L", "2 left", "Tap to order · COD"]}},
+    {"layout": "statement", "text": "Pin the *link*.", "sub": "People can check it before they ask, and you talk to the ones who are ready to buy."},
+    {"layout": "cta", "title": "Fewer “is this available?”. More “I'll *take two*.”", "url": "reflect-o.studio"}
+  ]
+}
