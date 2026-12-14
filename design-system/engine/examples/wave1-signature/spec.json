@@ -1,0 +1,174 @@
+{
+  "format": "carousel",
+  "theme": "signature",
+  "note": "Wave 1 sample (2026-12-05): every new layout, plus the rail on slides 3 to 6. Placeholder shop and example numbers only; not a post.",
+  "rail": [
+    "See it",
+    "Hear it",
+    "Check it",
+    "Count it"
+  ],
+  "slides": [
+    {
+      "layout": "masthead",
+      "issue": "AI news for shop owners · Ep 3",
+      "date": "14 Dec 2026",
+      "masthead": "Shop Check",
+      "title": "Your website is still *celebrating Diwali*",
+      "lines": [
+        "What a new customer sees first",
+        "Three fixes for one evening",
+        "The question to fix before all of them"
+      ]
+    },
+    {
+      "layout": "alert",
+      "eyebrow": "On your home page right now",
+      "icon": "warn",
+      "title": "This offer ended 44 days ago",
+      "text": "A customer who sees it assumes the rest of the site is old too.",
+      "buttons": [
+        "Ignore",
+        "Update it"
+      ]
+    },
+    {
+      "layout": "browser",
+      "at": 0,
+      "eyebrow": "The teardown",
+      "title": "What a new customer sees",
+      "url": "yourshop.in",
+      "src": "placeholder-site.png",
+      "callouts": [
+        {
+          "x": 40,
+          "y": 27,
+          "hi": true,
+          "text": "An offer that ended in October"
+        },
+        {
+          "x": 27,
+          "y": 57,
+          "text": "DM for price, instead of a price"
+        },
+        {
+          "x": 58,
+          "y": 94,
+          "text": "Timings and address behind a phone call"
+        }
+      ]
+    },
+    {
+      "layout": "notify",
+      "at": 1,
+      "eyebrow": "Meanwhile, on your phone",
+      "title": "The site sends the questions to you",
+      "items": [
+        {
+          "app": "Messages",
+          "icon": "M",
+          "time": "now",
+          "title": "New customer",
+          "text": "Is the Diwali offer still on?"
+        },
+        {
+          "app": "Messages",
+          "icon": "M",
+          "time": "4m",
+          "title": "New customer",
+          "text": "Price?"
+        },
+        {
+          "app": "Phone",
+          "icon": "P",
+          "time": "12m",
+          "title": "1 missed call",
+          "text": "Unknown number"
+        },
+        {
+          "app": "Messages",
+          "icon": "M",
+          "time": "1h",
+          "title": "New customer",
+          "text": "What are your timings?"
+        }
+      ]
+    },
+    {
+      "layout": "terminal",
+      "at": 2,
+      "eyebrow": "The check we run",
+      "title": "Six pages, one evening",
+      "window": "site-check",
+      "cursor": false,
+      "lines": [
+        "$ check yourshop.in",
+        "reading 6 pages...",
+        "! offer banner: ended 31 Oct",
+        "! no price on 14 products",
+        "! timings: not on the site",
+        "+ contact form: working",
+        "",
+        "> 3 fixes, one evening of work"
+      ]
+    },
+    {
+      "layout": "receipt",
+      "at": 3,
+      "eyebrow": "What the old banner costs",
+      "title": "The weekly bill nobody sends you",
+      "shop": "YOUR SHOP",
+      "meta": "one week · example numbers",
+      "items": [
+        {
+          "label": "\"Is the offer on?\"",
+          "value": "12"
+        },
+        {
+          "label": "\"Price?\"",
+          "value": "21"
+        },
+        {
+          "label": "\"Timings?\"",
+          "value": "9"
+        },
+        {
+          "label": "Minutes per reply",
+          "value": "3"
+        }
+      ],
+      "total": {
+        "label": "TOTAL",
+        "value": "2 hrs/week"
+      },
+      "footnote": "Example numbers. Count your own."
+    },
+    {
+      "layout": "quiz",
+      "eyebrow": "Quick one",
+      "question": "Which fix brings the most calls?",
+      "options": [
+        "Prices on every product",
+        "A new logo",
+        "Timings and a map pin"
+      ]
+    },
+    {
+      "layout": "quiz",
+      "eyebrow": "Answer",
+      "question": "Which fix brings the most calls?",
+      "options": [
+        "Prices on every product",
+        "A new logo",
+        "Timings and a map pin"
+      ],
+      "answer": 2,
+      "explain": "Start with the question you answer most on the phone. For most shops, that is when you are open and how to get there."
+    },
+    {
+      "layout": "statement",
+      "text": "Fix the question you answer *most*, then the next one.",
+      "sub": "Save this for the next slow evening."
+    }
+  ]
+}

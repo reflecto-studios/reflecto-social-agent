@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+  :root { --bg:#07080a; --surface:#0d0f12; --surface2:#14171b; --ink:#f4f4f5; --muted:#a1a1aa; --line:#1c1f24; --line2:#2b2f36;
+          --accent:#d7ff3a; --allow:#34d399; --hold:#fbbf24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; background:var(--bg); color:var(--ink); overflow:hidden; }
+  body { font-family:'Geist', sans-serif; position:relative; }
+  .abs { position:absolute; }
+  .grid { inset:0; background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+          background-size:90px 90px; opacity:.3; mask-image:radial-gradient(ellipse at 50% 40%, rgba(0,0,0,.9), rgba(0,0,0,0) 70%); }
+  .glow { width:1100px; height:1100px; border-radius:50%; left:-10px; top:200px;
+          background:radial-gradient(circle, rgba(215,255,58,0.08) 0%, rgba(215,255,58,0) 60%); }
+  .scene { position:absolute; inset:0; display:none; }
+  .display { font-family:'Bricolage Grotesque'; font-weight:600; letter-spacing:-0.03em; }
+  .mono { font-family:'Geist Mono'; }
+  em.n { font-family:'Instrument Serif'; font-style:italic; font-weight:400; color:var(--accent); letter-spacing:0; font-size:1.14em; }
+
+  /* header, scenes 1 to 4 */
+  #hdr { left:90px; top:262px; display:flex; align-items:center; gap:18px; }
+  #hdr svg { width:52px; height:auto; }
+  #hdr span { font-family:'Bricolage Grotesque'; font-weight:600; font-size:30px; letter-spacing:-0.01em; }
+
+  /* scene 1 */
+  #s1 .sent { left:90px; top:660px; width:960px; font-size:98px; line-height:1.02; }
+  #s1 .w { display:inline-block; margin-right:0.22em; will-change:opacity; }
+
+  /* scene 2 */
+  #s2 .cap { left:90px; top:390px; width:900px; font-size:66px; line-height:1.04; }
+  .chat { left:90px; top:620px; width:900px; height:400px; border:1px solid var(--line2); background:var(--surface); border-radius:32px; padding:30px; }
+  .chat .top { display:flex; align-items:center; gap:14px; font-family:'Geist Mono'; font-size:22px; color:var(--muted); padding-bottom:22px; border-bottom:1px solid var(--line2); }
+  .chat .top i { width:12px; height:12px; border-radius:50%; background:var(--allow); display:inline-block; }
+  .bub { position:absolute; max-width:640px; font-size:31px; line-height:1.3; padding:20px 26px; border-radius:24px; }
+  .bub.in { left:30px; background:var(--surface2); border-bottom-left-radius:8px; }
+  .bub.out { right:30px; background:#1d2610; color:#eef7c8; border-bottom-right-radius:8px; }
+  .caret { display:inline-block; width:3px; height:1.05em; background:var(--accent); vertical-align:-0.15em; margin-left:2px; }
+  .btn { display:inline-flex; align-items:center; margin-top:14px; padding:12px 26px; border-radius:999px; background:var(--accent); color:#0a0b0c; font-weight:500; font-size:27px; }
+  .sheet { left:90px; top:1054px; width:900px; border:1px solid var(--line2); background:var(--surface); border-radius:28px; padding:26px 30px; }
+  .sheet .h { font-family:'Geist Mono'; font-size:20px; letter-spacing:.08em; color:var(--muted); display:grid; grid-template-columns:120px 140px 1fr 250px; }
+  .sheet .r { margin-top:16px; padding-top:18px; border-top:1px solid var(--line2); font-family:'Geist Mono'; font-size:27px; display:grid; grid-template-columns:120px 140px 1fr 250px; align-items:center; }
+  .pill { justify-self:start; display:inline-flex; align-items:center; gap:10px; font-family:'Geist'; font-weight:500; font-size:23px; padding:8px 16px; border-radius:999px; }
+  .pill i { width:10px; height:10px; border-radius:50%; display:inline-block; background:currentColor; }
+  .pill.hold { color:var(--hold); background:rgba(251,191,36,.12); }
+  .pill.allow { color:var(--allow); background:rgba(52,211,153,.12); }
+  #s2 .never { left:90px; top:1290px; width:900px; font-size:50px; line-height:1.12; }
+
+  /* scene 3 and 4 */
+  .label { left:90px; font-family:'Geist Mono'; font-size:26px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .big { left:90px; width:900px; font-size:92px; line-height:1.02; display:flex; gap:28px; align-items:baseline; }
+  .big .ix { font-family:'Geist Mono'; font-size:28px; color:var(--accent); letter-spacing:0; font-weight:500; width:44px; flex:none; transform:translateY(-34px); }
+  #s4 .big { font-size:96px; display:block; }
+
+  /* outro */
+  #s5 .mk { left:390px; top:560px; width:300px; }
+  #s5 .nm { left:0; width:1080px; top:930px; text-align:center; font-size:96px; }
+  #s5 .tk { left:0; width:1080px; top:1060px; text-align:center; font-size:46px; color:var(--ink); font-family:'Geist'; font-weight:500; }
+  #s5 .tk .dot { display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--accent); margin-right:18px; vertical-align:4px; box-shadow:0 0 0 8px rgba(215,255,58,.14); }
+  #s5 .url { left:0; width:1080px; top:1200px; text-align:center; font-size:40px; color:var(--ink); }
+  #s5 .loc { left:0; width:1080px; top:1262px; text-align:center; font-size:28px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="abs grid"></div>
+  <div class="abs glow" id="glow"></div>
+
+  <div class="abs" id="hdr"><svg class="mk-small" xmlns="http://www.w3.org/2000/svg" viewBox="185.81 194.28 640.23 623.24"><g transform="translate(152.45 654.4)" fill="#d7ff3a"><path class="eb" d="M436.3 84.5H465.3L500.2 133.5H632.5L592.8 79.4Q593 79.1 593.2 78.8Q593.8 77.8 594.2 76.7Q594.6 75.6 594.8 74.5Q594.9 73.3 594.9 72.2Q594.8 71 594.6 69.9Q594.3 68.7 593.8 67.7Q593.3 66.6 592.6 65.7L523.1-29.1Q523.5-29.7 524-30.2Q524.8-31.1 525.7-31.8Q526.6-32.5 527.7-33Q528.7-33.5 529.8-33.8Q540-36.5 549.1-41.3Q549.4-41.5 549.7-41.6Q586.6-58.4 607.2-89.2Q627.6-119.8 627.6-159.8Q627.6-201 607.2-231.4Q594.6-250.1 575.7-263.9Q572.4-282.1 564.9-298.2Q604.1-278.3 626.8-244.5Q651.2-208.3 651.2-159.8Q651.2-112.7 626.8-76.1Q602.6-39.8 559.8-20.3Q555.9-18.2 551.8-16.5L665.3 138.3Q666 139.3 666.4 140.3Q666.9 141.4 667.2 142.5Q667.5 143.6 667.5 144.8Q667.6 146 667.4 147.1Q667.2 148.3 666.8 149.4Q666.4 150.5 665.8 151.4Q665.2 152.4 664.5 153.3Q663.7 154.2 662.7 154.8Q659.6 157.1 655.7 157.1H494.1Q492.7 157.1 491.3 156.8Q489.9 156.5 488.7 155.8Q487.4 155.2 486.3 154.2Q485.3 153.3 484.5 152.2L436.3 84.5ZM337.6-.3V145.3Q337.6 146.5 337.3 147.6Q337.1 148.8 336.7 149.8Q336.2 150.9 335.6 151.9Q334.9 152.8 334.1 153.7Q333.3 154.5 332.3 155.1Q331.3 155.8 330.3 156.2Q329.2 156.7 328.1 156.9Q326.9 157.1 325.8 157.1H184.7Q183.5 157.1 182.4 156.9Q181.2 156.7 180.2 156.2Q179.1 155.8 178.1 155.1Q177.2 154.5 176.3 153.7Q175.5 152.8 174.9 151.9Q174.2 150.9 173.8 149.8Q173.3 148.8 173.1 147.6Q172.9 146.5 172.9 145.3V84.5H196.5V133.5H314V-12.1Q314-13.3 314.2-14.4Q314.4-15.5 314.8-16.6Q315.3-17.7 315.9-18.7Q316.6-19.6 317.4-20.5Q318.2-21.3 319.2-21.9Q320.2-22.6 321.2-23Q322.3-23.5 323.5-23.7Q324.6-23.9 325.8-23.9H331.7L348.6-.3ZM180.4-257.9V-319.8Q181.4-320.2 182.4-320.4Q183.5-320.6 184.7-320.6H349.8Q351.8-313.6 351.8-305.2Q351.8-300.9 351.3-297H196.5V-257.9ZM172.9 60.9V0H180.4V-157.4H196.5V60.9H172.9ZM436.5-100.8 419.2-124.4H440.8Q463.2-124.4 474.8-133.9Q485.3-142.4 485.3-159.8Q485.3-177.2 474.8-185.8Q463.3-195.2 441.2-195.3Q453.5-204.8 463.2-216.6Q478.8-213 489.7-204.1Q508.9-188.5 508.9-159.8Q508.9-140.7 500.3-127.3Q489.6-120 477.1-114.3Q476.8-114.1 476.4-114Q467.4-109.2 457.2-106.5Q456-106.2 455-105.7Q454-105.2 453-104.5Q452.1-103.8 451.3-102.9Q450.6-102.1 450.1-101.2Q445.6-100.8 440.8-100.8ZM448.5 60.9H427.5L384.2 0L405.2 0L448.5 60.9ZM546.6-280.7Q522.7-291.4 493.8-295.1Q494.1-300 494.1-305.2Q494.1-312.2 493.5-318.9Q511.9-316.8 528.6-312.1Q531.7-308.2 534.5-304Q541.9-293.1 546.6-280.7Z" fill-opacity="0.4"/><path class="em" d="M355.2 0 384.2 0 427.5 60.9H559.8L450.7-88.1Q449.3-89.9 448.8-92.1Q448.5-93.2 448.4-94.3Q448.3-95.5 448.5-96.6Q448.6-97.8 449-98.9Q449.4-100 450-101Q450.6-102 451.3-102.9Q452.1-103.8 453-104.5Q454-105.2 455-105.7Q456-106.2 457.2-106.5Q467.4-109.2 476.4-114Q476.8-114.1 477.1-114.3Q514-131.1 534.5-161.9Q554.9-192.5 554.9-232.5Q554.9-273.7 534.5-304Q517.4-329.5 488.8-345.8Q484-363.4 474.7-378.6Q481-376.2 487-373.4Q529.9-353.2 554.1-317.2Q578.5-280.9 578.5-232.5Q578.5-185.3 554.2-148.8Q530-112.5 487.2-92.9Q483.2-90.9 479.2-89.1L592.6 65.7Q593.3 66.6 593.8 67.7Q594.3 68.7 594.6 69.9Q594.8 71 594.9 72.2Q594.9 73.3 594.8 74.5Q594.6 75.6 594.2 76.7Q593.8 77.8 593.2 78.8Q592.6 79.8 591.8 80.6Q591 81.5 590.1 82.2Q587 84.5 583.1 84.5H421.4Q420 84.5 418.6 84.1Q417.3 83.8 416 83.2Q414.8 82.5 413.7 81.6Q412.6 80.7 411.8 79.5L355.2 0ZM264.9-73V72.7Q264.9 73.8 264.7 75Q264.5 76.1 264 77.2Q263.6 78.3 262.9 79.2Q262.3 80.2 261.4 81Q260.6 81.8 259.7 82.5Q258.7 83.1 257.6 83.6Q256.5 84 255.4 84.2Q254.3 84.5 253.1 84.5H112Q110.9 84.5 109.7 84.2Q108.6 84 107.5 83.6Q106.4 83.1 105.5 82.5Q104.5 81.8 103.7 81Q102.8 80.2 102.2 79.2Q101.6 78.3 101.1 77.2Q100.7 76.1 100.4 75Q100.2 73.8 100.2 72.7V0L123.8 0V60.9H241.3V-84.8Q241.3-85.9 241.5-87.1Q241.7-88.2 242.2-89.3Q242.6-90.4 243.3-91.3Q243.9-92.3 244.7-93.1Q245.6-93.9 246.5-94.6Q247.5-95.2 248.6-95.7Q249.7-96.1 250.8-96.3Q251.9-96.6 253.1-96.6H280L296.9-73ZM350.3-291.5Q347-278.3 337-270Q335.6-268.9 334.1-267.9H264.9V-257.9H241.3V-279.7Q241.3-280.9 241.5-282Q241.7-283.2 242.2-284.2Q242.6-285.3 243.3-286.3Q243.9-287.3 244.7-288.1Q245.6-288.9 246.5-289.5Q247.5-290.2 248.6-290.6Q249.7-291.1 250.8-291.3Q251.9-291.5 253.1-291.5H350.3Z" fill-opacity="0.7"/><path class="solid" d="M180.4-157.4V0H39.4V-454.1H316.7Q369.4-454.1 409.3-435.3Q449.3-416.6 471.7-383.3Q494.1-350 494.1-305.2Q494.1-261.6 471.7-228Q449.3-194.4 409.3-176.2Q399-170.7 387.5-167.7L510.4 0H348.8L236.8-157.4ZM180.4-257.9H295.5Q322.1-257.9 337-270Q351.8-282.2 351.8-305.2Q351.8-328.2 337-340.3Q322.1-352.4 295.5-352.4H180.4Z"/></g></svg><span>Reflecto Studios</span></div>
+
+  <section class="scene" id="s1">
+    <p class="abs display sent" id="sent"></p>
+  </section>
+
+  <section class="scene" id="s2">
+    <p class="abs display cap" id="cap2">Drivers confirm each trip on WhatsApp. The trip sheet updates itself.</p>
+    <div class="abs chat" id="chat">
+      <div class="top"><i></i>Trip desk · WhatsApp</div>
+      <div class="bub in" id="b1" style="top:110px">Trip 0412, pickup 7:00 AM. Reply with your vehicle number.</div>
+      <div class="bub out" id="b2" style="top:250px"><span id="b2t"></span><span class="caret" id="b2c"></span></div>
+      <div class="bub in" id="b3" style="top:110px">We read RJ14 AB 1234, pickup 7:00 AM. Is that right?<br><span class="btn" id="btn">Confirm</span></div>
+    </div>
+    <div class="abs sheet" id="sheet">
+      <div class="h"><span>TRIP</span><span>PICKUP</span><span>VEHICLE</span><span>STATUS</span></div>
+      <div class="r" id="row"><span>0412</span><span>07:00</span><span id="veh">&nbsp;</span><span class="pill hold" id="pill"><i></i><span id="pillt">Waiting</span></span></div>
+    </div>
+    <p class="abs display never" id="nev">It <em class="n">never</em> closes a trip until the driver confirms.</p>
+  </section>
+
+  <section class="scene" id="s3">
+    <p class="abs label" id="l3" style="top:600px">What we build</p>
+    <p class="abs display big" id="o1" style="top:690px"><span class="ix">01</span><span>MVPs for startups</span></p>
+    <p class="abs display big" id="o2" style="top:880px"><span class="ix">02</span><span>AI agents and automation</span></p>
+    <p class="abs display big" id="o3" style="top:1164px"><span class="ix">03</span><span>Websites that bring enquiries</span></p>
+  </section>
+
+  <section class="scene" id="s4">
+    <p class="abs label" id="l4" style="top:640px">How we work</p>
+    <p class="abs display big" id="w1" style="top:730px">Scope in writing before work starts.</p>
+    <p class="abs display big" id="w2" style="top:1060px">Two projects at a <em class="n">time</em>.</p>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="abs mk" id="mk"><svg style="width:100%;height:auto;overflow:visible" xmlns="http://www.w3.org/2000/svg" viewBox="185.81 194.28 640.23 623.24"><g transform="translate(152.45 654.4)" fill="#d7ff3a"><path class="eb" d="M436.3 84.5H465.3L500.2 133.5H632.5L592.8 79.4Q593 79.1 593.2 78.8Q593.8 77.8 594.2 76.7Q594.6 75.6 594.8 74.5Q594.9 73.3 594.9 72.2Q594.8 71 594.6 69.9Q594.3 68.7 593.8 67.7Q593.3 66.6 592.6 65.7L523.1-29.1Q523.5-29.7 524-30.2Q524.8-31.1 525.7-31.8Q526.6-32.5 527.7-33Q528.7-33.5 529.8-33.8Q540-36.5 549.1-41.3Q549.4-41.5 549.7-41.6Q586.6-58.4 607.2-89.2Q627.6-119.8 627.6-159.8Q627.6-201 607.2-231.4Q594.6-250.1 575.7-263.9Q572.4-282.1 564.9-298.2Q604.1-278.3 626.8-244.5Q651.2-208.3 651.2-159.8Q651.2-112.7 626.8-76.1Q602.6-39.8 559.8-20.3Q555.9-18.2 551.8-16.5L665.3 138.3Q666 139.3 666.4 140.3Q666.9 141.4 667.2 142.5Q667.5 143.6 667.5 144.8Q667.6 146 667.4 147.1Q667.2 148.3 666.8 149.4Q666.4 150.5 665.8 151.4Q665.2 152.4 664.5 153.3Q663.7 154.2 662.7 154.8Q659.6 157.1 655.7 157.1H494.1Q492.7 157.1 491.3 156.8Q489.9 156.5 488.7 155.8Q487.4 155.2 486.3 154.2Q485.3 153.3 484.5 152.2L436.3 84.5ZM337.6-.3V145.3Q337.6 146.5 337.3 147.6Q337.1 148.8 336.7 149.8Q336.2 150.9 335.6 151.9Q334.9 152.8 334.1 153.7Q333.3 154.5 332.3 155.1Q331.3 155.8 330.3 156.2Q329.2 156.7 328.1 156.9Q326.9 157.1 325.8 157.1H184.7Q183.5 157.1 182.4 156.9Q181.2 156.7 180.2 156.2Q179.1 155.8 178.1 155.1Q177.2 154.5 176.3 153.7Q175.5 152.8 174.9 151.9Q174.2 150.9 173.8 149.8Q173.3 148.8 173.1 147.6Q172.9 146.5 172.9 145.3V84.5H196.5V133.5H314V-12.1Q314-13.3 314.2-14.4Q314.4-15.5 314.8-16.6Q315.3-17.7 315.9-18.7Q316.6-19.6 317.4-20.5Q318.2-21.3 319.2-21.9Q320.2-22.6 321.2-23Q322.3-23.5 323.5-23.7Q324.6-23.9 325.8-23.9H331.7L348.6-.3ZM180.4-257.9V-319.8Q181.4-320.2 182.4-320.4Q183.5-320.6 184.7-320.6H349.8Q351.8-313.6 351.8-305.2Q351.8-300.9 351.3-297H196.5V-257.9ZM172.9 60.9V0H180.4V-157.4H196.5V60.9H172.9ZM436.5-100.8 419.2-124.4H440.8Q463.2-124.4 474.8-133.9Q485.3-142.4 485.3-159.8Q485.3-177.2 474.8-185.8Q463.3-195.2 441.2-195.3Q453.5-204.8 463.2-216.6Q478.8-213 489.7-204.1Q508.9-188.5 508.9-159.8Q508.9-140.7 500.3-127.3Q489.6-120 477.1-114.3Q476.8-114.1 476.4-114Q467.4-109.2 457.2-106.5Q456-106.2 455-105.7Q454-105.2 453-104.5Q452.1-103.8 451.3-102.9Q450.6-102.1 450.1-101.2Q445.6-100.8 440.8-100.8ZM448.5 60.9H427.5L384.2 0L405.2 0L448.5 60.9ZM546.6-280.7Q522.7-291.4 493.8-295.1Q494.1-300 494.1-305.2Q494.1-312.2 493.5-318.9Q511.9-316.8 528.6-312.1Q531.7-308.2 534.5-304Q541.9-293.1 546.6-280.7Z" fill-opacity="0.4"/><path class="em" d="M355.2 0 384.2 0 427.5 60.9H559.8L450.7-88.1Q449.3-89.9 448.8-92.1Q448.5-93.2 448.4-94.3Q448.3-95.5 448.5-96.6Q448.6-97.8 449-98.9Q449.4-100 450-101Q450.6-102 451.3-102.9Q452.1-103.8 453-104.5Q454-105.2 455-105.7Q456-106.2 457.2-106.5Q467.4-109.2 476.4-114Q476.8-114.1 477.1-114.3Q514-131.1 534.5-161.9Q554.9-192.5 554.9-232.5Q554.9-273.7 534.5-304Q517.4-329.5 488.8-345.8Q484-363.4 474.7-378.6Q481-376.2 487-373.4Q529.9-353.2 554.1-317.2Q578.5-280.9 578.5-232.5Q578.5-185.3 554.2-148.8Q530-112.5 487.2-92.9Q483.2-90.9 479.2-89.1L592.6 65.7Q593.3 66.6 593.8 67.7Q594.3 68.7 594.6 69.9Q594.8 71 594.9 72.2Q594.9 73.3 594.8 74.5Q594.6 75.6 594.2 76.7Q593.8 77.8 593.2 78.8Q592.6 79.8 591.8 80.6Q591 81.5 590.1 82.2Q587 84.5 583.1 84.5H421.4Q420 84.5 418.6 84.1Q417.3 83.8 416 83.2Q414.8 82.5 413.7 81.6Q412.6 80.7 411.8 79.5L355.2 0ZM264.9-73V72.7Q264.9 73.8 264.7 75Q264.5 76.1 264 77.2Q263.6 78.3 262.9 79.2Q262.3 80.2 261.4 81Q260.6 81.8 259.7 82.5Q258.7 83.1 257.6 83.6Q256.5 84 255.4 84.2Q254.3 84.5 253.1 84.5H112Q110.9 84.5 109.7 84.2Q108.6 84 107.5 83.6Q106.4 83.1 105.5 82.5Q104.5 81.8 103.7 81Q102.8 80.2 102.2 79.2Q101.6 78.3 101.1 77.2Q100.7 76.1 100.4 75Q100.2 73.8 100.2 72.7V0L123.8 0V60.9H241.3V-84.8Q241.3-85.9 241.5-87.1Q241.7-88.2 242.2-89.3Q242.6-90.4 243.3-91.3Q243.9-92.3 244.7-93.1Q245.6-93.9 246.5-94.6Q247.5-95.2 248.6-95.7Q249.7-96.1 250.8-96.3Q251.9-96.6 253.1-96.6H280L296.9-73ZM350.3-291.5Q347-278.3 337-270Q335.6-268.9 334.1-267.9H264.9V-257.9H241.3V-279.7Q241.3-280.9 241.5-282Q241.7-283.2 242.2-284.2Q242.6-285.3 243.3-286.3Q243.9-287.3 244.7-288.1Q245.6-288.9 246.5-289.5Q247.5-290.2 248.6-290.6Q249.7-291.1 250.8-291.3Q251.9-291.5 253.1-291.5H350.3Z" fill-opacity="0.7"/><path class="solid" d="M180.4-157.4V0H39.4V-454.1H316.7Q369.4-454.1 409.3-435.3Q449.3-416.6 471.7-383.3Q494.1-350 494.1-305.2Q494.1-261.6 471.7-228Q449.3-194.4 409.3-176.2Q399-170.7 387.5-167.7L510.4 0H348.8L236.8-157.4ZM180.4-257.9H295.5Q322.1-257.9 337-270Q351.8-282.2 351.8-305.2Q351.8-328.2 337-340.3Q322.1-352.4 295.5-352.4H180.4Z"/></g></svg></div>
+    <p class="abs display nm" id="nm">Reflecto Studios</p>
+    <p class="abs tk" id="tk"><span class="dot"></span>Now taking projects</p>
+    <p class="abs mono url" id="url">reflect-o.studio</p>
+    <p class="abs mono loc" id="loc">Jaipur, India</p>
+  </section>
+
+<script>
+const WORDS = ["Before","we","build","any","AI,","we","write","down","what","it","must","never","do."];
+const sent = document.getElementById("sent");
+sent.innerHTML = WORDS.map((w, i) => w === "never" ? `<span class="w" id="w${i}"><em class="n">never</em></span>` : `<span class="w" id="w${i}">${w}</span>`).join("");
+
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const out3 = (x) => 1 - Math.pow(1 - x, 3);
+const inout = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+/* entry: fade and rise in from `a` over `d`; exit: fade and lift over the last 0.25 s before `end`. */
+function show(el, t, a, d = 0.4, rise = 36, end = null) {
+  const p = out3(seg(t, a, a + d));
+  let o = p, y = (1 - p) * rise;
+  if (end !== null) { const q = seg(t, end - 0.25, end); o *= 1 - q; y -= q * 24; }
+  el.style.opacity = o.toFixed(3);
+  el.style.transform = `translateY(${y.toFixed(2)}px)`;
+}
+
+const SCENES = [["s1", 0, 4], ["s2", 4, 11], ["s3", 11, 15], ["s4", 15, 18.5], ["s5", 18.5, 22.01]];
+const REPLY = "RJ14 AB 1234, on my way";
+
+window.__setTime = function (t) {
+  for (const [id, a, b] of SCENES) $(id).style.display = (t >= a && t < b) ? "block" : "none";
+
+  /* background drift and header */
+  $("glow").style.transform = `translate(${(Math.sin(t * 0.35) * 40).toFixed(1)}px, ${(t * 6).toFixed(1)}px)`;
+  const hdr = $("hdr");
+  const ho = out3(seg(t, 0.05, 0.5)) * (1 - seg(t, 18.25, 18.5));
+  hdr.style.opacity = ho.toFixed(3);
+
+  /* 1: the sentence firms up word by word, the site's ScrollReveal look */
+  if (t < 4) {
+    WORDS.forEach((w, i) => {
+      const a = 0.15 + i * 0.17;
+      const o = 0.12 + 0.88 * out3(seg(t, a, a + 0.3));
+      $("w" + i).style.opacity = o.toFixed(3);
+    });
+    const q = seg(t, 3.75, 4);
+    sent.style.opacity = (1 - q).toFixed(3);
+    sent.style.transform = `translateY(${(-q * 24).toFixed(1)}px)`;
+  }
+
+  /* 2: the trip automation in use (placeholder records) */
+  if (t >= 4 && t < 11) {
+    show($("cap2"), t, 4.0, 0.45, 36, 11);
+    show($("chat"), t, 4.25, 0.45, 50, 11);
+    show($("b1"), t, 4.5, 0.35, 24);
+    const typed = Math.floor(REPLY.length * seg(t, 5.0, 5.75));
+    $("b2t").textContent = REPLY.slice(0, typed);
+    $("b2c").style.opacity = (t < 5.9 && Math.floor(t * 4) % 2 === 0) ? 1 : 0;
+    show($("b2"), t, 4.95, 0.2, 16);
+    /* at 7.0 the first two bubbles slide up and out, the confirm prompt comes in */
+    const sl = out3(seg(t, 6.9, 7.25));
+    $("b1").style.opacity = (out3(seg(t, 4.5, 4.85)) * (1 - sl)).toFixed(3);
+    $("b1").style.transform = `translateY(${(-sl * 60).toFixed(1)}px)`;
+    $("b2").style.opacity = (out3(seg(t, 4.95, 5.15)) * (1 - sl)).toFixed(3);
+    $("b2").style.transform = `translateY(${(-sl * 60).toFixed(1)}px)`;
+    show($("b3"), t, 7.0, 0.35, 30);
+    const press = seg(t, 7.8, 7.9) * (1 - seg(t, 7.95, 8.1));
+    $("btn").style.transform = `scale(${(1 - press * 0.08).toFixed(3)})`;
+    $("btn").style.boxShadow = `0 0 0 ${(seg(t, 8.0, 8.45) * 22).toFixed(1)}px rgba(215,255,58,${(0.35 * (1 - seg(t, 8.0, 8.45))).toFixed(3)})`;
+    show($("sheet"), t, 4.4, 0.45, 50, 11);
+    show($("row"), t, 6.5, 0.3, 14);
+    $("veh").textContent = t >= 6.5 ? "RJ14 AB 1234" : " ";
+    const done = t >= 8.0;
+    $("pill").className = "pill " + (done ? "allow" : "hold");
+    $("pillt").textContent = done ? "Confirmed, closed" : "Waiting for driver";
+    $("pill").style.transform = `scale(${(1 + 0.08 * (seg(t, 8.0, 8.1) - seg(t, 8.1, 8.3))).toFixed(3)})`;
+    show($("nev"), t, 8.5, 0.4, 30, 11);
+  }
+
+  /* 3: what we build, one line per beat */
+  if (t >= 11 && t < 15) {
+    show($("l3"), t, 11.05, 0.35, 20, 15);
+    show($("o1"), t, 11.5, 0.4, 40, 15);
+    show($("o2"), t, 12.0, 0.4, 40, 15);
+    show($("o3"), t, 12.5, 0.4, 40, 15);
+  }
+
+  /* 4: how we work */
+  if (t >= 15 && t < 18.5) {
+    show($("l4"), t, 15.05, 0.35, 20, 18.5);
+    show($("w1"), t, 15.2, 0.45, 40, 18.5);
+    show($("w2"), t, 16.0, 0.45, 40, 18.5);
+  }
+
+  /* 5: outro, the R mark's echoes come out from behind it (site intro) */
+  if (t >= 18.5) {
+    const m = out3(seg(t, 18.6, 19.15));
+    $("mk").style.opacity = m.toFixed(3);
+    $("mk").style.transform = `translateY(${((1 - m) * 30).toFixed(1)}px)`;
+    const e1 = out3(seg(t, 18.75, 19.5)), e2 = out3(seg(t, 18.85, 19.6));
+    const em = document.querySelector("#mk .em"), eb = document.querySelector("#mk .eb");
+    em.setAttribute("transform", `translate(${(-84.5 * (1 - e1)).toFixed(1)} ${(-84.5 * (1 - e1)).toFixed(1)})`);
+    em.style.opacity = e1.toFixed(3);
+    eb.setAttribute("transform", `translate(${(-157.1 * (1 - e2)).toFixed(1)} ${(-157.1 * (1 - e2)).toFixed(1)})`);
+    eb.style.opacity = e2.toFixed(3);
+    show($("nm"), t, 19.0, 0.45, 30);
+    show($("tk"), t, 19.5, 0.45, 24);
+    show($("url"), t, 20.0, 0.4, 20);
+    show($("loc"), t, 20.25, 0.4, 16);
+  }
+};
+window.__setTime(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "format": "deck",
+  "theme": "signature",
+  "name": "how-we-work",
+  "slides": [
+    {"layout": "cover", "eyebrow": "Reflecto Studios · Jaipur", "title": "MVPs and AI agents, with the limits written *first*", "sub": "How we work, in five slides."},
+    {"layout": "statement", "eyebrow": "The idea", "text": "Before we build any AI, we write down what it must _never_ do."},
+    {"layout": "list", "eyebrow": "The rules", "title": "What our AI will never do", "items": ["Act without a written limit", "Write or send without your yes", "Skip a person on risky steps", "Answer without a source"]},
+    {"layout": "steps", "eyebrow": "The process", "title": "From problem to handover", "steps": [{"title": "Discovery", "text": "Users, scope, success."}, {"title": "Scope in writing", "text": "Timeline and handover agreed."}, {"title": "Milestones", "text": "Regular reviews, tested builds."}, {"title": "Handover", "text": "Checklist and an optional retainer."}]},
+    {"layout": "cta", "eyebrow": "Next step", "title": "Tell us the *problem*", "action": "Start a project", "url": "reflect-o.studio/contact", "sub": "We reply within one working day."}
+  ]
+}

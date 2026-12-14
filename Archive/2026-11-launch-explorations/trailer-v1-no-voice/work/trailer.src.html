@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+  :root { --bg:#07080a; --surface:#0d0f12; --surface2:#14171b; --ink:#f4f4f5; --muted:#a1a1aa; --line:#1c1f24; --line2:#2b2f36;
+          --accent:#d7ff3a; --allow:#34d399; --deny:#f87171; --hold:#fbbf24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; background:#000; color:var(--ink); overflow:hidden; }
+  body { font-family:'Geist', sans-serif; }
+  .abs { position:absolute; }
+  #stage { position:absolute; inset:0; background:var(--bg); overflow:hidden; }
+  #cam { position:absolute; inset:-60px; transform-origin:50% 50%; }
+  #cam > .inner { position:absolute; left:60px; top:60px; width:1080px; height:1920px; }
+  .scene { position:absolute; inset:0; display:none; }
+  .D { font-family:'Bricolage Grotesque'; font-weight:800; letter-spacing:-0.035em; text-transform:uppercase; line-height:.9; font-variation-settings:"wdth" 88; }
+  .M { font-family:'Geist Mono'; }
+  .lime { color:var(--accent); }
+  em.n { font-family:'Instrument Serif'; font-style:italic; font-weight:400; text-transform:none; letter-spacing:0; color:var(--accent); }
+  #fx { position:absolute; inset:0; pointer-events:none; }
+  #flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
+  .bar { position:absolute; left:0; width:1080px; background:#000; }
+  #barT { top:0; } #barB { bottom:0; }
+  #vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,.65) 100%); }
+
+  /* act 1 */
+  #type { left:90px; width:900px; top:820px; font-family:'Geist Mono'; font-size:60px; line-height:1.25; color:var(--ink); }
+  #caret { display:inline-block; width:30px; height:62px; background:var(--accent); vertical-align:-10px; margin-left:6px; }
+
+  /* act 2: bad AI */
+  .bad { position:absolute; width:820px; padding:30px 36px; border-radius:30px; background:#1a0d0e; border:3px solid var(--deny); font-size:46px; font-weight:600; line-height:1.15; color:#ffe1e1; box-shadow:0 0 60px rgba(248,113,113,.35); }
+  .bad small { display:block; font-family:'Geist Mono'; font-size:22px; font-weight:500; color:var(--deny); letter-spacing:.08em; margin-bottom:12px; }
+  #warn { left:0; width:1080px; top:1440px; text-align:center; font-family:'Geist Mono'; font-weight:700; font-size:40px; letter-spacing:.2em; color:var(--deny); }
+
+  /* turn */
+  .slam { position:absolute; left:0; width:1080px; text-align:center; }
+  #t1 { top:700px; font-size:190px; }
+  #t2 { top:900px; font-size:150px; }
+
+  /* rules */
+  #rk { left:90px; top:600px; font-family:'Geist Mono'; font-size:30px; letter-spacing:.14em; color:var(--muted); }
+  #rk b { color:var(--accent); font-weight:500; }
+  .rule { position:absolute; left:90px; width:920px; top:700px; font-size:136px; display:none; }
+  #rbar { left:90px; top:1460px; height:8px; width:900px; background:var(--line2); }
+  #rbarf { position:absolute; left:0; top:0; height:8px; background:var(--accent); }
+
+  /* proof */
+  #ph { left:90px; top:330px; width:920px; font-size:84px; }
+  .chat { left:90px; top:620px; width:900px; height:380px; border:2px solid var(--line2); background:var(--surface); border-radius:34px; padding:30px; overflow:hidden; }
+  .chat .top { display:flex; align-items:center; gap:14px; font-family:'Geist Mono'; font-size:24px; color:var(--muted); padding-bottom:20px; border-bottom:1px solid var(--line2); }
+  .chat .top i { width:13px; height:13px; border-radius:50%; background:var(--allow); display:inline-block; }
+  .bub { position:absolute; max-width:660px; font-size:33px; line-height:1.28; padding:20px 26px; border-radius:24px; }
+  .bub.in { left:30px; background:var(--surface2); border-bottom-left-radius:8px; }
+  .bub.out { right:30px; background:#1d2610; color:#eef7c8; border-bottom-right-radius:8px; }
+  .btn { display:inline-flex; margin-top:14px; padding:12px 28px; border-radius:999px; background:var(--accent); color:#0a0b0c; font-weight:600; font-size:28px; }
+  .sheet { left:90px; top:1040px; width:900px; border:2px solid var(--line2); background:var(--surface); border-radius:30px; padding:26px 30px; }
+  .sheet .h, .sheet .r { display:grid; grid-template-columns:120px 140px 1fr 260px; align-items:center; }
+  .sheet .h { font-family:'Geist Mono'; font-size:21px; letter-spacing:.08em; color:var(--muted); }
+  .sheet .r { margin-top:16px; padding-top:18px; border-top:1px solid var(--line2); font-family:'Geist Mono'; font-size:28px; }
+  .pill { justify-self:start; display:inline-flex; align-items:center; gap:10px; font-weight:600; font-size:24px; padding:9px 18px; border-radius:999px; }
+  .pill i { width:11px; height:11px; border-radius:50%; background:currentColor; display:inline-block; }
+  .pill.hold { color:var(--hold); background:rgba(251,191,36,.14); }
+  .pill.allow { color:var(--allow); background:rgba(52,211,153,.16); }
+  #stamp { left:140px; top:1270px; width:800px; padding:22px 26px; border:6px solid var(--accent); border-radius:18px; text-align:center; font-size:62px; color:var(--accent); }
+
+  /* build */
+  .word { position:absolute; inset:0; display:none; }
+  .word .w { position:absolute; left:0; width:1080px; text-align:center; top:760px; font-size:300px; }
+  .word .s { position:absolute; left:0; width:1080px; text-align:center; top:1110px; font-family:'Geist Mono'; font-size:44px; letter-spacing:.12em; text-transform:uppercase; }
+  #wd2 { background:var(--accent); color:#0a0b0c; }
+  #wd2 .w { top:640px; font-size:250px; }
+  #wd3 { background:#f4f4f5; color:#0a0b0c; }
+  #wd3 .w { font-size:228px; }
+
+  /* how we work */
+  #h1 { left:90px; width:920px; top:560px; font-size:160px; }
+  #h2 { left:90px; width:920px; top:980px; font-size:140px; }
+
+  /* title */
+  #rays { left:-460px; top:-260px; width:2000px; height:2000px; border-radius:50%;
+          background:repeating-conic-gradient(from 0deg, rgba(215,255,58,.10) 0deg 4deg, rgba(215,255,58,0) 4deg 14deg);
+          mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 25%, transparent 60%); }
+  #glow { left:40px; top:240px; width:1000px; height:1000px; border-radius:50%; background:radial-gradient(circle, rgba(215,255,58,.28) 0%, rgba(215,255,58,0) 60%); }
+  #mk { left:330px; top:460px; width:420px; }
+  #ttl { left:0; width:1080px; top:930px; text-align:center; font-size:132px; white-space:nowrap; }
+  #ttl span { display:inline-block; }
+  #ttl.sweep span { background:linear-gradient(100deg, #f4f4f5 0%, #f4f4f5 40%, #d7ff3a 50%, #f4f4f5 60%, #f4f4f5 100%); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; }
+  #now { left:0; width:1080px; top:1110px; text-align:center; }
+  #now b { display:inline-flex; align-items:center; gap:18px; padding:18px 36px; border-radius:999px; background:var(--accent); color:#0a0b0c; font-family:'Bricolage Grotesque'; font-weight:800; font-size:56px; letter-spacing:-0.01em; text-transform:uppercase; font-variation-settings:"wdth" 88; }
+  #now b i { width:18px; height:18px; border-radius:50%; background:#0a0b0c; display:inline-block; }
+  #cty { left:0; width:1080px; top:1255px; text-align:center; font-family:'Instrument Serif'; font-style:italic; font-size:72px; color:var(--ink); }
+  #url { left:0; width:1080px; top:1370px; text-align:center; font-family:'Geist Mono'; font-size:42px; color:var(--ink); }
+  #loc { left:0; width:1080px; top:1430px; text-align:center; font-family:'Geist Mono'; font-size:28px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam"><div class="inner">
+
+    <section class="scene" id="s1"><p class="abs" id="type"><span id="typed"></span><span id="caret"></span></p></section>
+
+    <section class="scene" id="s2">
+      <div class="bad" id="bd1" style="left:90px; top:420px; transform:rotate(-3deg)"><small>AI ASSISTANT</small>Sure! 100% refund for everyone ✅</div>
+      <div class="bad" id="bd2" style="left:170px; top:690px; transform:rotate(2.5deg)"><small>AI ASSISTANT</small>Done! Deleted all the old records 👍</div>
+      <div class="bad" id="bd3" style="left:70px; top:960px; transform:rotate(-1.5deg)"><small>AI ASSISTANT</small>Sent to all 4,000 customers 🚀</div>
+      <div class="bad" id="bd4" style="left:150px; top:1220px; transform:rotate(3deg)"><small>AI ASSISTANT</small>Free delivery. Forever. 🎉</div>
+      <p class="abs" id="warn">NOBODY ASKED A HUMAN</p>
+    </section>
+
+    <section class="scene" id="s3">
+      <p class="slam D" id="t1">ONE STUDIO</p>
+      <p class="slam D" id="t2">WROTE THE<br><span class="lime">RULES</span> FIRST.</p>
+    </section>
+
+    <section class="scene" id="s4">
+      <p class="abs" id="rk">THE RULES · <b id="rkn">01</b>/04</p>
+      <p class="rule D" id="r0">IT <span class="lime">READS</span> BY DEFAULT.</p>
+      <p class="rule D" id="r1">WRITING OR SENDING NEEDS <span class="lime">YOUR YES.</span></p>
+      <p class="rule D" id="r2">RISKY STEPS WAIT FOR <span class="lime">A PERSON.</span></p>
+      <p class="rule D" id="r3">NO ANSWER WITHOUT <span class="lime">A SOURCE.</span></p>
+      <div class="abs" id="rbar"><div id="rbarf"></div></div>
+    </section>
+
+    <section class="scene" id="s5">
+      <p class="abs D" id="ph">DRIVERS CONFIRM ON WHATSAPP. <span class="lime">THE SHEET UPDATES ITSELF.</span></p>
+      <div class="abs chat" id="chat">
+        <div class="top"><i></i>Trip desk · WhatsApp</div>
+        <div class="bub in" id="b1" style="top:104px">Trip 0412, pickup 7:00 AM. Reply with your vehicle number.</div>
+        <div class="bub out" id="b2" style="top:236px"><span id="b2t"></span></div>
+        <div class="bub in" id="b3" style="top:104px">We read RJ14 AB 1234, 7:00 AM. Is that right?<br><span class="btn" id="btn">Confirm</span></div>
+      </div>
+      <div class="abs sheet" id="sheet">
+        <div class="h"><span>TRIP</span><span>PICKUP</span><span>VEHICLE</span><span>STATUS</span></div>
+        <div class="r" id="row"><span>0412</span><span>07:00</span><span>RJ14 AB 1234</span><span class="pill hold" id="pill"><i></i><span id="pillt">Waiting</span></span></div>
+      </div>
+      <p class="abs D" id="stamp">NEVER CLOSED UNTIL THE DRIVER CONFIRMS</p>
+    </section>
+
+    <section class="scene" id="s6">
+      <div class="word" id="wd1"><p class="w D" style="text-transform:none">MVPs.</p><p class="s">for startups</p></div>
+      <div class="word" id="wd2"><p class="w D">AI<br>AGENTS.</p><p class="s" style="top:1130px">and automation</p></div>
+      <div class="word" id="wd3"><p class="w D">WEBSITES.</p><p class="s">that bring enquiries</p></div>
+    </section>
+
+    <section class="scene" id="s7">
+      <p class="abs D" id="h1">SCOPE IN <span class="lime">WRITING.</span></p>
+      <p class="abs D" id="h2">TWO PROJECTS AT A <em class="n">time.</em></p>
+    </section>
+
+    <section class="scene" id="s8">
+      <div class="abs" id="rays"></div>
+      <div class="abs" id="glow"></div>
+      <div class="abs" id="mk"><!--MARK_BIG--></div>
+      <p class="abs D" id="ttl"></p>
+      <p class="abs" id="now"><b><i></i>Now taking projects</b></p>
+      <p class="abs" id="cty">Coming to your business.</p>
+      <p class="abs" id="url">reflect-o.studio</p>
+      <p class="abs" id="loc">Jaipur, India</p>
+    </section>
+
+  </div></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="vig"></div>
+  <div class="bar" id="barT"></div><div class="bar" id="barB"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const expo = (x) => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const out3 = (x) => 1 - Math.pow(1 - x, 3);
+const in3 = (x) => x * x * x;
+const hash = (n) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+
+/* hits: time, strength. They drive shake, RGB split and flashes. */
+const HITS = [[3.0,1.0],[3.5,.55],[4.0,.6],[4.5,.75],[5.5,.95],[6.25,.9],[7.5,.55],[8.5,.55],[9.5,.55],[10.5,.55],
+              [11.5,.45],[13.5,.6],[14.0,.7],[15.0,1.0],[15.75,1.0],[16.5,1.0],[17.25,.5],[18.25,.55],[20.25,1.6],[21.75,.5]];
+const FLASH = [[3.0,.9,'#ffffff'],[5.5,.7,'#ffffff'],[6.25,.6,'#d7ff3a'],[15.0,.7,'#ffffff'],[15.75,.5,'#ffffff'],[16.5,.6,'#d7ff3a'],
+               [19.75,1,'#d7ff3a'],[20.0,.8,'#ffffff'],[20.25,1,'#ffffff'],[13.5,.35,'#34d399']];
+function energy(t) {
+  let e = 0;
+  for (const [h, s] of HITS) if (t >= h) e += s * Math.exp(-(t - h) * 9);
+  if (t >= 17.25 && t < 20) e += 0.25 * seg(t, 17.25, 19.9);     // rising tension before the title
+  if (t >= 3 && t < 5) e += 0.35;                                   // chaos jitter
+  return e;
+}
+
+/* scene windows */
+const SC = [["s1",0,3],["s2",3,5],["s3",5.5,7.5],["s4",7.5,11.5],["s5",11.5,15],["s6",15,17.25],["s7",17.25,19.75],["s8",20.25,25.01]];
+
+/* fx canvas */
+const cv = $("fx"), cx = cv.getContext("2d");
+const grain = document.createElement("canvas"); grain.width = grain.height = 256;
+{ const g = grain.getContext("2d"), im = g.createImageData(256, 256);
+  for (let i = 0; i < 256 * 256; i++) { const v = Math.floor(hash(i * 1.37) * 255); im.data[i*4]=v; im.data[i*4+1]=v; im.data[i*4+2]=v; im.data[i*4+3]=255; }
+  g.putImageData(im, 0, 0); }
+
+const TYPE = "In a world where AI says yes to everything...";
+const REPLY = "RJ14 AB 1234, on my way";
+const TITLE = "REFLECTO STUDIOS";
+$("ttl").innerHTML = [...TITLE].map((c, i) => `<span id="L${i}">${c === " " ? "&nbsp;" : c}</span>`).join("");
+
+/* helpers */
+function punch(el, t, a, from = 2.6, dur = 0.18, end = null) {
+  const p = expo(seg(t, a, a + dur));
+  let o = t >= a ? 1 : 0;
+  const s = 1 + (from - 1) * (1 - p);
+  const b = 18 * (1 - p);
+  if (end !== null) { const q = seg(t, end - 0.12, end); o *= 1 - q; }
+  el.style.opacity = o; el.style.transform = `scale(${s.toFixed(3)})`; el.style.filter = b > .3 ? `blur(${b.toFixed(1)}px)` : "none";
+}
+function whip(el, t, a, dir = 1, dur = 0.2, base = "") {
+  const p = expo(seg(t, a, a + dur));
+  const x = dir * 1300 * (1 - p);
+  el.style.opacity = t >= a ? 1 : 0;
+  el.style.transform = `${base} translateX(${x.toFixed(1)}px) skewX(${(-dir * 25 * (1 - p)).toFixed(1)}deg)`;
+  el.style.filter = (1 - p) > .02 ? `blur(${(16 * (1 - p)).toFixed(1)}px)` : "none";
+}
+function rise(el, t, a, d = .3, r = 50) {
+  const p = expo(seg(t, a, a + d));
+  el.style.opacity = p.toFixed(3); el.style.transform = `translateY(${((1 - p) * r).toFixed(1)}px)`;
+}
+function rgb(el, e) {
+  const k = Math.min(14, e * 12);
+  el.style.textShadow = k > .5 ? `${-k}px 0 rgba(255,40,90,.75), ${k}px 0 rgba(0,240,255,.7)` : "none";
+}
+
+window.__setTime = function (t) {
+  const f = Math.round(t * 30);
+  for (const [id, a, b] of SC) $(id).style.display = (t >= a && t < b) ? "block" : "none";
+  const e = energy(t);
+
+  /* camera: shake + slow push */
+  const sx = (hash(f * 3.1) - .5) * 2 * 34 * e, sy = (hash(f * 7.7) - .5) * 2 * 34 * e, rot = (hash(f * 1.9) - .5) * 1.6 * e;
+  let zoom = 1 + 0.03 * ((t * 0.5) % 1);
+  if (t >= 7.5 && t < 11.5) zoom = 1 + 0.04 * ((t - 7.5) % 1);
+  if (t >= 17.25 && t < 19.75) zoom = 1 + 0.08 * seg(t, 17.25, 19.75);
+  if (t >= 20.25) zoom = 1 + 0.025 * seg(t, 20.25, 25);
+  $("cam").style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${zoom.toFixed(4)})`;
+
+  /* letterbox: closes like an iris into the title, then snaps open */
+  let bh = 140;
+  if (t < 0.6) bh = 140 + 820 * (1 - out3(seg(t, 0, 0.6)));
+  if (t >= 19.75 && t < 20.25) bh = 140 + 820 * in3(seg(t, 19.75, 20.1));
+  if (t >= 20.25) bh = 140 + 820 * (1 - expo(seg(t, 20.25, 20.55)));
+  if (t >= 24.4) bh = 140 + 820 * in3(seg(t, 24.4, 25));
+  $("barT").style.height = $("barB").style.height = bh.toFixed(1) + "px";
+
+  /* flash */
+  let fo = 0, fc = "#fff";
+  for (const [h, s, c] of FLASH) { if (t >= h) { const v = s * Math.exp(-(t - h) * 22); if (v > fo) { fo = v; fc = c; } } }
+  if (t >= 5.0 && t < 5.5) fo = 0;
+  $("flash").style.opacity = fo.toFixed(3); $("flash").style.background = fc;
+
+  /* stage background: black during silence and the vacuum */
+  $("stage").style.background = ((t >= 5 && t < 5.5) || (t >= 19.75 && t < 20.25)) ? "#000" : "var(--bg)";
+
+  /* ---------- act 1: typing ---------- */
+  if (t < 3) {
+    const n = Math.floor(TYPE.length * seg(t, 0.35, 1.9));
+    $("typed").textContent = TYPE.slice(0, n);
+    $("caret").style.opacity = (n < TYPE.length || Math.floor(t * 4) % 2 === 0) ? 1 : 0;
+    const q = seg(t, 2.85, 3);
+    $("type").style.opacity = 1 - q;
+  }
+
+  /* ---------- act 2: chaos ---------- */
+  if (t >= 3 && t < 5) {
+    ["bd1","bd2","bd3","bd4"].forEach((id, i) => {
+      const a = 3 + i * 0.5, el = $(id);
+      const p = expo(seg(t, a, a + 0.14));
+      const r = [-3, 2.5, -1.5, 3][i];
+      const jx = (hash(f * (i + 2.3)) - .5) * 30 * e, gl = hash(f * 5.1 + i) > .82 ? (hash(f + i) - .5) * 90 : 0;
+      el.style.opacity = t >= a ? 1 : 0;
+      el.style.transform = `translateX(${(jx + gl).toFixed(1)}px) rotate(${r}deg) scale(${(1 + 1.2 * (1 - p)).toFixed(3)})`;
+      el.style.filter = `blur(${(10 * (1 - p)).toFixed(1)}px) hue-rotate(${(gl ? 40 : 0)}deg)`;
+    });
+    const w = $("warn"); w.style.opacity = t >= 4.5 ? (Math.floor(t * 12) % 2 ? 1 : .35) : 0;
+  }
+
+  /* ---------- turn ---------- */
+  if (t >= 5.5 && t < 7.5) {
+    punch($("t1"), t, 5.5, 3.2, .18, 7.5); rgb($("t1"), e);
+    punch($("t2"), t, 6.25, 2.4, .18, 7.5); rgb($("t2"), e);
+  }
+
+  /* ---------- rules ---------- */
+  if (t >= 7.5 && t < 11.5) {
+    const k = Math.min(3, Math.floor(t - 7.5)), a = 7.5 + k;
+    $("rkn").textContent = "0" + (k + 1);
+    rise($("rk"), t, 7.5, .25, 20);
+    $("rbarf").style.width = (900 * seg(t, 7.5, 11.5)).toFixed(1) + "px";
+    for (let i = 0; i < 4; i++) {
+      const el = $("r" + i);
+      el.style.display = i === k ? "block" : "none";
+      if (i !== k) continue;
+      el.style.clipPath = "none";
+      if (i === 0) punch(el, t, a, 2.4, .18);
+      if (i === 1) whip(el, t, a, 1, .2);
+      if (i === 2) {
+        const p = expo(seg(t, a, a + .22));
+        el.style.opacity = 1; el.style.filter = "none";
+        el.style.clipPath = `inset(${(50 * (1 - p)).toFixed(1)}% 0 ${(50 * (1 - p)).toFixed(1)}% 0)`;
+        el.style.transform = `scaleY(${(1 + .6 * (1 - p)).toFixed(3)})`;
+      }
+      if (i === 3) {
+        const p = expo(seg(t, a, a + .2));
+        const g = t < a + .3 && hash(f * 2.7) > .4 ? (hash(f * 9.1) - .5) * 80 : 0;
+        el.style.opacity = 1; el.style.filter = "none";
+        el.style.transform = `translateX(${g.toFixed(1)}px) scale(${(1 + .5 * (1 - p)).toFixed(3)})`;
+        el.style.clipPath = g ? `inset(${(hash(f) * 60).toFixed(0)}% 0 ${(hash(f + 3) * 30).toFixed(0)}% 0)` : "none";
+      }
+      rgb(el, e);
+    }
+  }
+
+  /* ---------- proof ---------- */
+  if (t >= 11.5 && t < 15) {
+    whip($("ph"), t, 11.5, -1, .22);
+    whip($("chat"), t, 11.58, 1, .22);
+    whip($("sheet"), t, 11.66, 1, .22);
+    rise($("b1"), t, 11.75, .18, 30);
+    const typed = Math.floor(REPLY.length * seg(t, 12.25, 12.6));
+    $("b2t").textContent = REPLY.slice(0, typed) || " ";
+    $("b2").style.opacity = t >= 12.25 ? 1 : 0;
+    const sl = expo(seg(t, 12.95, 13.1));
+    $("b1").style.opacity = (t >= 11.75 ? 1 : 0) * (1 - sl);
+    $("b1").style.transform = `translateY(${(-sl * 90).toFixed(1)}px)`;
+    $("b2").style.transform = `translateY(${(-sl * 90).toFixed(1)}px)`;
+    $("b2").style.opacity = (t >= 12.25 ? 1 : 0) * (1 - sl);
+    rise($("b3"), t, 13.0, .18, 40);
+    const press = seg(t, 13.38, 13.45) * (1 - seg(t, 13.5, 13.6));
+    $("btn").style.transform = `scale(${(1 - press * .12).toFixed(3)})`;
+    $("row").style.opacity = t >= 12.75 ? 1 : 0;
+    const done = t >= 13.5;
+    $("pill").className = "pill " + (done ? "allow" : "hold");
+    $("pillt").textContent = done ? "Confirmed" : "Waiting";
+    $("pill").style.transform = `scale(${(1 + .35 * Math.exp(-(t - 13.5) * 12) * (done ? 1 : 0)).toFixed(3)})`;
+    const st = $("stamp");
+    const sp = expo(seg(t, 14.0, 14.14));
+    st.style.opacity = t >= 14 ? 1 : 0;
+    st.style.transform = `rotate(-6deg) scale(${(1 + 1.6 * (1 - sp)).toFixed(3)})`;
+    const q = seg(t, 14.85, 15);
+    $("s5").style.opacity = 1 - q;
+  }
+
+  /* ---------- what we build ---------- */
+  if (t >= 15 && t < 17.25) {
+    const k = t < 15.75 ? 1 : t < 16.5 ? 2 : 3;
+    for (let i = 1; i <= 3; i++) $("wd" + i).style.display = i === k ? "block" : "none";
+    const a = [15, 15.75, 16.5][k - 1], el = $("wd" + k);
+    punch(el.querySelector(".w"), t, a, 2.8, .16); rgb(el.querySelector(".w"), k === 1 ? e : 0);
+    rise(el.querySelector(".s"), t, a + .12, .2, 24);
+  }
+
+  /* ---------- how we work ---------- */
+  if (t >= 17.25 && t < 19.75) {
+    whip($("h1"), t, 17.25, 1, .2); rgb($("h1"), e);
+    punch($("h2"), t, 18.25, 2.2, .2); rgb($("h2"), e);
+  }
+
+  /* ---------- title ---------- */
+  if (t >= 20.25) {
+    const m = expo(seg(t, 20.25, 20.45));
+    $("mk").style.opacity = 1;
+    $("mk").style.transform = `scale(${(1 + 2.2 * (1 - m)).toFixed(3)})`;
+    $("mk").style.filter = (1 - m) > .02 ? `blur(${(20 * (1 - m)).toFixed(1)}px)` : "none";
+    const e1 = expo(seg(t, 20.35, 20.9)), e2 = expo(seg(t, 20.45, 21.0));
+    const over = (p, k) => k * (1 - p) - k * 0.25 * Math.sin(p * Math.PI);
+    const em = document.querySelector("#mk .em"), eb = document.querySelector("#mk .eb");
+    em.setAttribute("transform", `translate(${over(e1, -84.5).toFixed(1)} ${over(e1, -84.5).toFixed(1)})`); em.style.opacity = e1;
+    eb.setAttribute("transform", `translate(${over(e2, -157.1).toFixed(1)} ${over(e2, -157.1).toFixed(1)})`); eb.style.opacity = e2;
+    $("rays").style.opacity = expo(seg(t, 20.25, 20.8)).toFixed(3);
+    $("rays").style.transform = `rotate(${((t - 20.25) * 6).toFixed(2)}deg)`;
+    $("glow").style.opacity = (0.6 + 0.4 * Math.exp(-(t - 20.25) * 3)).toFixed(3);
+    [...TITLE].forEach((c, i) => {
+      const a = 20.75 + i * 0.035, p = expo(seg(t, a, a + .14)), el = $("L" + i);
+      el.style.opacity = t >= a ? 1 : 0;
+      el.style.transform = `translateY(${(-60 * (1 - p)).toFixed(1)}px) scale(${(1 + 1.4 * (1 - p)).toFixed(3)})`;
+    });
+    const sw = seg(t, 21.3, 22.1);
+    $("ttl").className = "abs D" + (sw > 0 && sw < 1 ? " sweep" : "");
+    document.querySelectorAll("#ttl span").forEach(s => s.style.backgroundPosition = `${(100 - sw * 100).toFixed(1)}% 0`);
+    punch($("now"), t, 21.75, 2.0, .16);
+    rise($("cty"), t, 22.5, .35, 30);
+    rise($("url"), t, 23.0, .3, 20);
+    rise($("loc"), t, 23.15, .3, 16);
+  }
+
+  /* ---------- fx canvas ---------- */
+  cx.clearRect(0, 0, 1080, 1920);
+  // speed lines during whips, the work section and the build-up
+  const speed = (t >= 17.25 && t < 19.75) ? .5 + .5 * seg(t, 17.25, 19.75) : (t >= 11.5 && t < 11.9) ? 1 - seg(t, 11.5, 11.9) : (t >= 15 && t < 17.25) ? .35 : 0;
+  if (speed > 0) {
+    cx.save(); cx.translate(540, 960);
+    for (let i = 0; i < 70; i++) {
+      const ang = hash(i * 3.3) * Math.PI * 2, r0 = 380 + hash(i + f * .7) * 900, len = 120 + hash(i * 7.1 + f) * 380 * speed;
+      cx.strokeStyle = `rgba(${i % 5 === 0 ? "215,255,58" : "244,244,245"},${(0.12 + hash(i * 1.1 + f) * .25) * speed})`;
+      cx.lineWidth = 2 + hash(i * 4.4) * 3;
+      cx.beginPath(); cx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0); cx.lineTo(Math.cos(ang) * (r0 + len), Math.sin(ang) * (r0 + len)); cx.stroke();
+    }
+    cx.restore();
+  }
+  // glitch bars and scanlines in the chaos
+  if (t >= 3 && t < 5) {
+    for (let i = 0; i < 9; i++) {
+      if (hash(f * 1.3 + i) < .5) continue;
+      const y = hash(f * 2.1 + i * 11) * 1920, h = 4 + hash(f + i * 5) * 40;
+      cx.fillStyle = ["rgba(248,113,113,.35)", "rgba(0,240,255,.25)", "rgba(215,255,58,.25)"][i % 3];
+      cx.fillRect(0, y, 1080, h);
+    }
+    cx.fillStyle = "rgba(0,0,0,.18)";
+    for (let y = 0; y < 1920; y += 6) cx.fillRect(0, y, 1080, 2);
+  }
+  // shockwaves
+  for (const [h, c, k] of [[13.5, "52,211,153", .8], [20.25, "215,255,58", 1.6], [15, "244,244,245", .7], [16.5, "10,11,12", .7], [5.5, "244,244,245", .6]]) {
+    if (t < h || t > h + .8) continue;
+    const p = out3(seg(t, h, h + .8));
+    cx.strokeStyle = `rgba(${c},${(1 - p) * .8})`; cx.lineWidth = 40 * (1 - p) * k + 2;
+    cx.beginPath(); cx.arc(540, h === 13.5 ? 1150 : h === 20.25 ? 680 : 960, 60 + 1300 * p * k, 0, Math.PI * 2); cx.stroke();
+  }
+  // particles burst from the mark
+  if (t >= 20.25) {
+    const dt = t - 20.25;
+    for (let i = 0; i < 160; i++) {
+      const ang = hash(i * 2.9) * Math.PI * 2, sp = 300 + hash(i * 6.1) * 1500, drag = (1 - Math.exp(-dt * 2.2)) / 2.2;
+      const x = 540 + Math.cos(ang) * sp * drag, y = 680 + Math.sin(ang) * sp * drag + 60 * dt * dt;
+      const a = Math.max(0, 1 - dt / (1.2 + hash(i * 3.7) * 2.5));
+      if (a <= 0) continue;
+      cx.fillStyle = `rgba(215,255,58,${(a * (.4 + hash(i) * .6)).toFixed(3)})`;
+      const s = 2 + hash(i * 8.8) * 6; cx.fillRect(x, y, s, s);
+    }
+  }
+  // film grain
+  cx.globalAlpha = .07; cx.globalCompositeOperation = "overlay";
+  const ox = Math.floor(hash(f * 4.2) * 256), oy = Math.floor(hash(f * 6.6) * 256);
+  for (let x = -ox; x < 1080; x += 256) for (let y = -oy; y < 1920; y += 256) cx.drawImage(grain, x, y);
+  cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
+};
+window.__setTime(0);
+</script>
+</body>
+</html>

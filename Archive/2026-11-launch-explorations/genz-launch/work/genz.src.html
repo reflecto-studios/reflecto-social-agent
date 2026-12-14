@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+  :root { --bg:#07080a; --surface:#0d0f12; --surface2:#14171b; --ink:#f4f4f5; --muted:#a1a1aa; --line:#1c1f24; --line2:#2b2f36;
+          --accent:#d7ff3a; --allow:#34d399; --deny:#f87171; --hold:#fbbf24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; background:var(--bg); color:var(--ink); overflow:hidden; }
+  body { font-family:'Geist', sans-serif; position:relative; }
+  .abs { position:absolute; }
+  #bgwrap { position:absolute; inset:0; }
+  .blob { position:absolute; border-radius:50%; filter:blur(10px); }
+  #b1 { width:900px; height:900px; background:radial-gradient(circle, rgba(215,255,58,.13), rgba(215,255,58,0) 62%); }
+  #b2 { width:800px; height:800px; background:radial-gradient(circle, rgba(52,211,153,.08), rgba(52,211,153,0) 62%); }
+  .grid { position:absolute; inset:0; background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+          background-size:90px 90px; opacity:.28; mask-image:radial-gradient(ellipse at 50% 45%, #000, transparent 72%); }
+  #stage { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; display:none; }
+  .D { font-family:'Bricolage Grotesque'; font-weight:700; letter-spacing:-0.035em; line-height:.98; }
+  .S { font-family:'Instrument Serif'; font-style:italic; font-weight:400; }
+  .lime { color:var(--accent); }
+  .pill { display:inline-flex; align-items:center; gap:12px; padding:12px 26px; border-radius:999px; font-family:'Geist Mono'; font-size:32px; font-weight:500; }
+  .pill.l { background:var(--accent); color:#0a0b0c; }
+  .pill.d { background:var(--surface2); border:2px solid var(--line2); color:var(--ink); }
+  .sticker { position:absolute; display:inline-flex; align-items:center; gap:12px; padding:16px 28px; border-radius:22px; font-family:'Bricolage Grotesque'; font-weight:700; font-size:44px; letter-spacing:-0.02em;
+             background:#f4f4f5; color:#0a0b0c; box-shadow:0 10px 0 rgba(0,0,0,.35); white-space:nowrap; }
+  .sticker.l { background:var(--accent); }
+  .emoji { position:absolute; font-size:150px; line-height:1; }
+
+  /* chat */
+  .msg { position:absolute; max-width:700px; padding:22px 28px; border-radius:30px; font-size:40px; line-height:1.25; }
+  .msg small { display:block; font-family:'Geist Mono'; font-size:22px; color:var(--muted); margin-bottom:8px; }
+  .msg.ai { left:90px; background:var(--surface2); border:2px solid var(--line2); border-bottom-left-radius:10px; }
+  .msg.you { right:150px; background:var(--accent); color:#0a0b0c; border-bottom-right-radius:10px; }
+  .msg.you small { color:#3f4a14; }
+  .dots span { display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--muted); margin-right:10px; }
+
+  /* s1 */
+  #p1 { left:90px; top:520px; }
+  #h1 { left:90px; top:610px; width:900px; font-size:104px; }
+  #m1 { top:930px; font-size:52px; padding:28px 34px; }
+  #m1d { top:930px; }
+  #sk1 { left:760px; top:1150px; }
+
+  /* s3 */
+  #scr { left:0; width:1080px; top:560px; text-align:center; font-family:'Geist Mono'; font-size:34px; color:var(--muted); }
+  #any { left:0; width:1080px; top:640px; text-align:center; font-size:250px; line-height:1; }
+  #rf { left:90px; width:900px; top:990px; text-align:center; font-size:96px; }
+
+  /* notes app */
+  #note { left:90px; top:470px; width:900px; border-radius:44px; background:#1c1c1e; border:2px solid #2c2c2e; padding:56px 56px; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  #note .bar { display:flex; justify-content:space-between; font-family:'Geist'; font-size:30px; color:var(--accent); margin-bottom:34px; }
+  #note h2 { font-family:'Geist'; font-weight:600; font-size:64px; letter-spacing:-0.02em; color:#fff; }
+  #note .sub { font-family:'Geist'; font-size:30px; color:#8e8e93; margin-top:10px; margin-bottom:34px; }
+  .item { display:flex; align-items:center; gap:28px; font-size:46px; color:#fff; padding:20px 0; border-bottom:1px solid #2c2c2e; }
+  .box { width:56px; height:56px; flex:none; border-radius:50%; border:3px solid #636366; display:flex; align-items:center; justify-content:center; }
+  .box svg { width:34px; height:34px; }
+  .item.done .box { background:var(--accent); border-color:var(--accent); }
+  #sk4 { left:540px; top:1305px; }
+
+  /* proof */
+  #rl { left:90px; top:330px; }
+  #ph { left:90px; top:410px; width:900px; font-size:76px; }
+  .chat { left:90px; top:640px; width:860px; height:400px; border:2px solid var(--line2); background:var(--surface); border-radius:36px; padding:30px; overflow:hidden; }
+  .chat .top { display:flex; align-items:center; gap:14px; font-family:'Geist Mono'; font-size:25px; color:var(--muted); padding-bottom:20px; border-bottom:1px solid var(--line2); }
+  .chat .top i { width:13px; height:13px; border-radius:50%; background:var(--allow); display:inline-block; }
+  .bub { position:absolute; max-width:640px; font-size:34px; line-height:1.28; padding:20px 26px; border-radius:24px; }
+  .bub.in { left:30px; background:var(--surface2); border-bottom-left-radius:8px; }
+  .bub.out { right:30px; background:#1d2610; color:#eef7c8; border-bottom-right-radius:8px; }
+  .btn { display:inline-flex; margin-top:14px; padding:12px 28px; border-radius:999px; background:var(--accent); color:#0a0b0c; font-weight:600; font-size:30px; }
+  .sheet { left:90px; top:1075px; width:860px; border:2px solid var(--line2); background:var(--surface); border-radius:30px; padding:26px 30px; }
+  .sheet .h, .sheet .r { display:grid; grid-template-columns:110px 130px 1fr 250px; align-items:center; }
+  .sheet .h { font-family:'Geist Mono'; font-size:21px; letter-spacing:.08em; color:var(--muted); }
+  .sheet .r { margin-top:16px; padding-top:18px; border-top:1px solid var(--line2); font-family:'Geist Mono'; font-size:28px; }
+  .st { justify-self:start; display:inline-flex; align-items:center; gap:10px; font-weight:600; font-size:25px; padding:9px 18px; border-radius:999px; font-family:'Geist'; }
+  .st.hold { color:var(--hold); background:rgba(251,191,36,.14); }
+  .st.allow { color:var(--allow); background:rgba(52,211,153,.16); }
+  #sk5 { left:470px; top:1320px; }
+
+  /* what we make */
+  #wm { left:90px; top:420px; }
+  #k1 { left:110px; top:540px; font-size:96px; }
+  #k2 { left:300px; top:720px; font-size:96px; }
+  #k3 { left:110px; top:900px; font-size:66px; white-space:normal; line-height:1.02; width:760px; }
+  #two { left:90px; top:1170px; width:900px; font-size:92px; }
+  #fac { left:90px; top:1290px; width:900px; font-size:58px; color:var(--muted); }
+
+  /* end card */
+  #mk { left:375px; top:430px; width:330px; }
+  #nm { left:0; width:1080px; top:830px; text-align:center; font-size:122px; }
+  #nw { left:0; width:1080px; top:990px; text-align:center; }
+  #nw .pill { font-size:40px; padding:16px 34px; font-family:'Bricolage Grotesque'; font-weight:700; letter-spacing:-0.01em; }
+  #sk7 { left:640px; top:1070px; font-size:40px; }
+  #url { left:0; width:1080px; top:1210px; text-align:center; font-family:'Geist Mono'; font-size:46px; }
+  #loc { left:0; width:1080px; top:1285px; text-align:center; font-family:'Geist Mono'; font-size:32px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div id="bgwrap"><div class="grid"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div></div>
+  <div id="stage">
+
+    <section class="scene" id="s1">
+      <span class="abs pill l" id="p1">pov:</span>
+      <p class="abs D" id="h1">your ai just told<br>a customer</p>
+      <div class="msg ai dots" id="m1d"><small>ai assistant</small><span></span><span></span><span></span></div>
+      <div class="msg ai" id="m1"><small>ai assistant</small>free delivery. forever. 🎉</div>
+      <div class="emoji" id="sk1">💀</div>
+    </section>
+
+    <section class="scene" id="s2">
+      <span class="abs pill d" id="p2" style="left:90px; top:330px">it gets worse</span>
+      <div class="msg ai" id="c1" style="top:430px"><small>ai assistant</small>done! deleted all the old records 👍</div>
+      <div class="msg you" id="c2" style="top:610px"><small>you</small>i did not ask for that</div>
+      <div class="msg ai" id="c3" style="top:760px"><small>ai assistant</small>sent it to all 4,000 customers 🚀</div>
+      <div class="msg you" id="c4" style="top:940px"><small>you</small>bro 😭</div>
+      <div class="msg ai" id="c5" style="top:1090px"><small>ai assistant</small>also refunded everyone. you are welcome ✨</div>
+      <div class="msg you" id="c6" style="top:1320px"><small>you</small>...</div>
+    </section>
+
+    <section class="scene" id="s3">
+      <p class="abs" id="scr">*record scratch*</p>
+      <p class="abs S" id="any">anyway.</p>
+      <p class="abs D" id="rf">we write the <span class="lime">rules</span> first.</p>
+    </section>
+
+    <section class="scene" id="s4">
+      <div class="abs" id="note">
+        <div class="bar"><span>‹ Notes</span><span>Done</span></div>
+        <h2>rules for our ai 📝</h2>
+        <p class="sub">non-negotiable</p>
+        <div class="item" id="i0"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0a0b0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>it reads by default</span></div>
+        <div class="item" id="i1"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0a0b0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>writing or sending needs your yes</span></div>
+        <div class="item" id="i2"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0a0b0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>risky steps wait for a human</span></div>
+        <div class="item" id="i3" style="border-bottom:none"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0a0b0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>no source = no answer</span></div>
+      </div>
+      <div class="sticker l" id="sk4">green flags only 🟢</div>
+    </section>
+
+    <section class="scene" id="s5">
+      <span class="abs pill l" id="rl">real one we built:</span>
+      <p class="abs D" id="ph">drivers confirm on whatsapp. <span class="lime">the sheet updates itself.</span></p>
+      <div class="abs chat" id="chat">
+        <div class="top"><i></i>Trip desk · WhatsApp</div>
+        <div class="bub in" id="w1" style="top:104px">Trip 0412, pickup 7:00 AM. Reply with your vehicle number.</div>
+        <div class="bub out" id="w2" style="top:240px"><span id="w2t"></span></div>
+        <div class="bub in" id="w3" style="top:104px">We read RJ14 AB 1234, 7:00 AM. Is that right?<br><span class="btn" id="btn">Confirm</span></div>
+      </div>
+      <div class="abs sheet" id="sheet">
+        <div class="h"><span>TRIP</span><span>PICKUP</span><span>VEHICLE</span><span>STATUS</span></div>
+        <div class="r"><span>0412</span><span>07:00</span><span>RJ14 AB 1234</span><span class="st hold" id="st"><span id="stt">waiting</span></span></div>
+      </div>
+      <div class="sticker" id="sk5">we love to see it ✨</div>
+    </section>
+
+    <section class="scene" id="s6">
+      <span class="abs pill d" id="wm">what we make:</span>
+      <div class="sticker l" id="k1">mvps 🚀</div>
+      <div class="sticker" id="k2">ai agents 🤖</div>
+      <div class="sticker l" id="k3">websites that actually<br>get enquiries 💌</div>
+      <p class="abs D" id="two">two projects at a time.</p>
+      <p class="abs S" id="fac">(a studio, not a factory)</p>
+    </section>
+
+    <section class="scene" id="s7">
+      <div class="abs" id="mk"><!--MARK_BIG--></div>
+      <p class="abs D" id="nm">reflecto studios</p>
+      <p class="abs" id="nw"><span class="pill l">now taking projects</span></p>
+      <div class="sticker" id="sk7">(yes, yours)</div>
+      <p class="abs" id="url">reflect-o.studio</p>
+      <p class="abs" id="loc">jaipur, india 📍</p>
+    </section>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const out3 = (x) => 1 - Math.pow(1 - x, 3);
+const back = (x) => { const c1 = 1.5, c3 = c1 + 1; return x >= 1 ? 1 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+const SC = [["s1",0,4.8],["s2",4.8,9.6],["s3",9.6,12.0],["s4",12.0,19.2],["s5",19.2,24.0],["s6",24.0,28.8],["s7",28.8,33.61]];
+
+/* springy pop-in, with a resting rotation */
+function pop(el, t, a, rot = 0, d = 0.45) {
+  const p = seg(t, a, a + d), s = 0.55 + 0.45 * back(p);
+  el.style.opacity = out3(seg(t, a, a + d * .5)).toFixed(3);
+  el.style.transform = `rotate(${(rot + (1 - p) * -8).toFixed(2)}deg) scale(${s.toFixed(3)})`;
+}
+function rise(el, t, a, d = 0.5, r = 40) {
+  const p = out3(seg(t, a, a + d));
+  el.style.opacity = p.toFixed(3); el.style.transform = `translateY(${((1 - p) * r).toFixed(1)}px)`;
+}
+/* a soft swipe out of each scene over its last 0.35 s, and in over its first 0.35 s */
+function swipe(id, t, a, b) {
+  const i = out3(seg(t, a, a + .35)), o = seg(t, b - .35, b);
+  const x = (1 - i) * 90 - out3(o) * 90;
+  $(id).style.transform = `translateX(${x.toFixed(1)}px)`;
+  $(id).style.opacity = (Math.min(i, 1 - o)).toFixed(3);
+}
+
+const REPLY = "RJ14 AB 1234, on my way";
+
+window.__setTime = function (t) {
+  for (const [id, a, b] of SC) {
+    const on = t >= a && t < b;
+    $(id).style.display = on ? "block" : "none";
+    if (on && id !== "s1") swipe(id, t, a, b);
+  }
+  if (t < 4.8) { const o = seg(t, 4.45, 4.8); $("s1").style.opacity = 1 - o; $("s1").style.transform = `translateX(${(-out3(o) * 90).toFixed(1)}px)`; }
+
+  /* background drift */
+  $("b1").style.transform = `translate(${(90 + Math.sin(t * .25) * 120).toFixed(1)}px, ${(300 + Math.cos(t * .2) * 160).toFixed(1)}px)`;
+  $("b2").style.transform = `translate(${(300 + Math.cos(t * .22) * 140).toFixed(1)}px, ${(1000 + Math.sin(t * .18) * 140).toFixed(1)}px)`;
+
+  /* 1: pov */
+  if (t < 4.8) {
+    pop($("p1"), t, 0.3, -2);
+    rise($("h1"), t, 0.6, .55, 50);
+    const typing = t >= 1.2 && t < 1.8;
+    $("m1d").style.opacity = typing ? 1 : 0;
+    $("m1d").querySelectorAll("span").forEach((s, i) => s.style.transform = `translateY(${(-10 * Math.max(0, Math.sin((t * 8) - i * .8))).toFixed(1)}px)`);
+    if (t >= 1.8) pop($("m1"), t, 1.8, 0); else $("m1").style.opacity = 0;
+    pop($("sk1"), t, 3.0, 12, .5);
+    $("sk1").style.transform += ` translateY(${(Math.sin(t * 5) * 6).toFixed(1)}px)`;
+  }
+
+  /* 2: it gets worse */
+  if (t >= 4.8 && t < 9.6) {
+    pop($("p2"), t, 4.9, 0);
+    ["c1","c2","c3","c4","c5","c6"].forEach((id, i) => pop($(id), t, 5.1 + i * 0.6, 0, .4));
+  }
+
+  /* 3: anyway */
+  if (t >= 9.6 && t < 12) {
+    const sc = $("scr"); sc.style.opacity = seg(t, 9.6, 9.75) * (1 - seg(t, 10.5, 10.8));
+    sc.style.transform = `translateX(${(Math.sin(t * 60) * 6 * (t < 9.95 ? 1 : 0)).toFixed(1)}px)`;
+    pop($("any"), t, 10.2, -3, .5);
+    rise($("rf"), t, 10.8, .5, 40);
+  }
+
+  /* 4: notes app */
+  if (t >= 12 && t < 19.2) {
+    rise($("note"), t, 12.05, .55, 80);
+    for (let i = 0; i < 4; i++) {
+      const a = 12.6 + i * 1.2, el = $("i" + i);
+      rise(el, t, a, .4, 24);
+      el.className = "item" + (t >= a + .6 ? " done" : "");
+      const b = el.querySelector(".box");
+      b.style.transform = `scale(${(1 + .25 * Math.exp(-(t - (a + .6)) * 10) * (t >= a + .6 ? 1 : 0)).toFixed(3)})`;
+    }
+    pop($("sk4"), t, 17.4, -6, .5);
+  }
+
+  /* 5: real one we built */
+  if (t >= 19.2 && t < 24) {
+    pop($("rl"), t, 19.3, -2);
+    rise($("ph"), t, 19.45, .5, 40);
+    rise($("chat"), t, 19.6, .5, 50);
+    rise($("sheet"), t, 19.75, .5, 50);
+    pop($("w1"), t, 19.9, 0, .4);
+    const n = Math.floor(REPLY.length * seg(t, 20.4, 20.95));
+    $("w2t").textContent = REPLY.slice(0, n) || " ";
+    $("w2").style.opacity = t >= 20.4 ? 1 : 0;
+    const sl = out3(seg(t, 20.95, 21.25));
+    $("w1").style.opacity = Math.min(parseFloat($("w1").style.opacity || 0), 1 - sl);
+    $("w1").style.transform += ` translateY(${(-sl * 90).toFixed(1)}px)`;
+    $("w2").style.opacity = (t >= 20.4 ? 1 : 0) * (1 - sl);
+    $("w2").style.transform = `translateY(${(-sl * 90).toFixed(1)}px)`;
+    pop($("w3"), t, 21.0, 0, .4);
+    const press = seg(t, 21.45, 21.55) * (1 - seg(t, 21.6, 21.75));
+    $("btn").style.transform = `scale(${(1 - press * .1).toFixed(3)})`;
+    const done = t >= 21.6;
+    $("st").className = "st " + (done ? "allow" : "hold");
+    $("stt").textContent = done ? "confirmed ✅" : "waiting";
+    $("st").style.transform = `scale(${(1 + .25 * Math.exp(-(t - 21.6) * 9) * (done ? 1 : 0)).toFixed(3)})`;
+    pop($("sk5"), t, 22.2, 5, .5);
+  }
+
+  /* 6: what we make */
+  if (t >= 24 && t < 28.8) {
+    pop($("wm"), t, 24.1, 0);
+    pop($("k1"), t, 24.6, -4, .5);
+    pop($("k2"), t, 25.2, 3, .5);
+    pop($("k3"), t, 25.8, -2, .5);
+    rise($("two"), t, 26.4, .5, 40);
+    rise($("fac"), t, 27.0, .5, 30);
+  }
+
+  /* 7: end card */
+  if (t >= 28.8) {
+    const m = seg(t, 28.9, 29.5);
+    $("mk").style.opacity = out3(seg(t, 28.9, 29.1));
+    $("mk").style.transform = `translateY(${(-(1 - back(m)) * 120).toFixed(1)}px) scale(${(0.7 + .3 * back(m)).toFixed(3)})`;
+    const e1 = out3(seg(t, 29.2, 29.8)), e2 = out3(seg(t, 29.3, 29.9));
+    const em = document.querySelector("#mk .em"), eb = document.querySelector("#mk .eb");
+    em.setAttribute("transform", `translate(${(-84.5 * (1 - e1)).toFixed(1)} ${(-84.5 * (1 - e1)).toFixed(1)})`); em.style.opacity = e1;
+    eb.setAttribute("transform", `translate(${(-157.1 * (1 - e2)).toFixed(1)} ${(-157.1 * (1 - e2)).toFixed(1)})`); eb.style.opacity = e2;
+    rise($("nm"), t, 29.4, .5, 40);
+    pop($("nw"), t, 30.0, 0, .5);
+    pop($("sk7"), t, 30.6, 7, .5);
+    rise($("url"), t, 31.2, .45, 24);
+    rise($("loc"), t, 31.4, .45, 20);
+  }
+};
+window.__setTime(0);
+</script>
+</body>
+</html>

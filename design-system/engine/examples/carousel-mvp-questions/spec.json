@@ -1,0 +1,15 @@
+{
+  "format": "carousel",
+  "theme": "signature",
+  "name": "mvp-questions",
+  "source_text": "Before you hire a studio for your MVP, ask six questions: is the scope written down, who actually builds it, what happens when the AI is wrong, how many projects do they run at once, what does the timeline look like, and what happens after launch.",
+  "slides": [
+    {"layout": "cover", "eyebrow": "Before you hire a studio", "title": "6 questions to ask before your *MVP*", "sub": "Save this for your next agency call."},
+    {"layout": "list", "eyebrow": "The questions", "title": "Ask these _first_", "items": ["Is the scope written down?", "Who actually builds it?", "What happens when the AI is wrong?", "How many projects at once?", "What is the timeline, in writing?", "What happens after launch?"]},
+    {"layout": "compare", "eyebrow": "What good answers sound like", "title": "Red flags, green flags", "tone": "flags", "left": {"label": "Red flag", "items": ["We will figure scope out later", "A junior team takes over", "Our AI is 100% accurate"]}, "right": {"label": "Green flag", "items": ["Scope, timeline and handover in writing", "You talk to the people who build", "Here is what the AI will *never* do"]}},
+    {"layout": "steps", "eyebrow": "How we run an MVP", "title": "Four steps, all in writing", "steps": [{"title": "Discovery", "text": "Users, scope and what success looks like."}, {"title": "Written scope", "text": "Timeline, revisions and handover agreed."}, {"title": "Build in milestones", "text": "You review regularly; we test before handover."}, {"title": "Handover", "text": "A checklist together, and a retainer if you want one."}]},
+    {"layout": "data", "eyebrow": "Why it stays personal", "value": "2", "label": "projects at a time, so the people you talk to build yours.", "source": "Reflecto Studios"},
+    {"layout": "chat", "eyebrow": "The question to ask any AI builder", "title": "What will it *never* do?", "messages": [{"from": "you", "text": "What happens when the AI is not sure?"}, {"from": "them", "name": "a good studio", "text": "It says it does not know, and a person signs off risky steps."}]},
+    {"layout": "cta", "eyebrow": "Have an MVP in mind?", "title": "Start with a *written* scope", "action": "Start a project", "url": "reflect-o.studio/contact"}
+  ]
+}

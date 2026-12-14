@@ -1,0 +1,176 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "note": "Trailer voice. rate and pitch go to edge-tts; shift is the extra pitch drop in semitones (rubberband, formants follow); gain in dB; verb is reverb send 0 to 1. Public post text only.",
+ "lines": [
+  {
+   "id": "L01",
+   "text": "In a world... where AI says yes... to everything.",
+   "rate": "-15%",
+   "pitch": "-10Hz",
+   "shift": -3.0,
+   "gain": -3,
+   "verb": 0.25,
+   "dur": 3.829
+  },
+  {
+   "id": "L02",
+   "text": "Nobody... asked a human.",
+   "rate": "-20%",
+   "pitch": "-4Hz",
+   "shift": -2.0,
+   "gain": -8,
+   "verb": 0.4,
+   "dur": 2.069
+  },
+  {
+   "id": "L03",
+   "text": "One studio.",
+   "rate": "-18%",
+   "pitch": "-12Hz",
+   "shift": -4.0,
+   "gain": 1,
+   "verb": 0.3,
+   "dur": 1.016
+  },
+  {
+   "id": "L04",
+   "text": "Wrote the rules... first.",
+   "rate": "-15%",
+   "pitch": "-12Hz",
+   "shift": -4.0,
+   "gain": 2,
+   "verb": 0.35,
+   "dur": 1.848
+  },
+  {
+   "id": "L05",
+   "text": "It reads by default.",
+   "rate": "-8%",
+   "pitch": "-8Hz",
+   "shift": -3.0,
+   "gain": -1,
+   "verb": 0.2,
+   "dur": 1.326
+  },
+  {
+   "id": "L06",
+   "text": "Writing or sending... needs your yes.",
+   "rate": "-8%",
+   "pitch": "-8Hz",
+   "shift": -3.0,
+   "gain": -1,
+   "verb": 0.2,
+   "dur": 2.287
+  },
+  {
+   "id": "L07",
+   "text": "Risky steps... wait for a person.",
+   "rate": "-8%",
+   "pitch": "-9Hz",
+   "shift": -3.0,
+   "gain": -1,
+   "verb": 0.2,
+   "dur": 2.395
+  },
+  {
+   "id": "L08",
+   "text": "No answer... without a source.",
+   "rate": "-10%",
+   "pitch": "-10Hz",
+   "shift": -3.5,
+   "gain": 0,
+   "verb": 0.25,
+   "dur": 2.175
+  },
+  {
+   "id": "L09",
+   "text": "Drivers confirm on WhatsApp. And the sheet... updates itself.",
+   "rate": "-4%",
+   "pitch": "-6Hz",
+   "shift": -2.5,
+   "gain": -2,
+   "verb": 0.15,
+   "dur": 4.606
+  },
+  {
+   "id": "L10",
+   "text": "MVPs.",
+   "rate": "-5%",
+   "pitch": "-8Hz",
+   "shift": -3.0,
+   "gain": 1,
+   "verb": 0.3,
+   "dur": 0.896
+  },
+  {
+   "id": "L11",
+   "text": "AI agents.",
+   "rate": "-5%",
+   "pitch": "-8Hz",
+   "shift": -3.0,
+   "gain": 1,
+   "verb": 0.3,
+   "dur": 1.158
+  },
+  {
+   "id": "L12",
+   "text": "Websites.",
+   "rate": "-5%",
+   "pitch": "-8Hz",
+   "shift": -3.0,
+   "gain": 1,
+   "verb": 0.3,
+   "dur": 0.787
+  },
+  {
+   "id": "L13",
+   "text": "Scope in writing.",
+   "rate": "-10%",
+   "pitch": "-8Hz",
+   "shift": -3.0,
+   "gain": 0,
+   "verb": 0.2,
+   "dur": 1.053
+  },
+  {
+   "id": "L14",
+   "text": "Two projects... at a time.",
+   "rate": "-12%",
+   "pitch": "-10Hz",
+   "shift": -3.5,
+   "gain": 1,
+   "verb": 0.25,
+   "dur": 1.961
+  },
+  {
+   "id": "L15",
+   "text": "Reflecto Studios.",
+   "rate": "-25%",
+   "pitch": "-15Hz",
+   "shift": -5.0,
+   "gain": 3,
+   "verb": 0.5,
+   "dur": 1.813
+  },
+  {
+   "id": "L16",
+   "text": "Now taking projects.",
+   "rate": "-15%",
+   "pitch": "-10Hz",
+   "shift": -4.0,
+   "gain": 1,
+   "verb": 0.35,
+   "dur": 1.599
+  },
+  {
+   "id": "L17",
+   "text": "Coming... to your business.",
+   "rate": "-20%",
+   "pitch": "-12Hz",
+   "shift": -4.5,
+   "gain": 0,
+   "verb": 0.45,
+   "dur": 1.864
+  }
+ ]
+}

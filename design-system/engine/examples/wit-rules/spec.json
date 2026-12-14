@@ -1,0 +1,10 @@
+{
+  "format": "carousel",
+  "theme": "wit",
+  "name": "wit-rules",
+  "slides": [
+    {"layout": "cover", "eyebrow": "pov:", "title": "your ai just promised *free delivery forever*", "sub": "we do not do that here."},
+    {"layout": "notes", "title": "rules for our ai 📝", "sub": "non-negotiable", "items": ["it reads by default", "sending needs your yes", "risky steps wait for a human", "no source = no answer"]},
+    {"layout": "cta", "eyebrow": "green flags only", "title": "now taking projects", "action": "dm us", "url": "reflect-o.studio"}
+  ]
+}

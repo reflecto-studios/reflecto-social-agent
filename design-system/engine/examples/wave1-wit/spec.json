@@ -1,0 +1,118 @@
+{
+  "format": "carousel",
+  "theme": "wit",
+  "note": "Wave 1 sample in the wit theme (2026-12-05). Placeholder data only; not a post.",
+  "rail": [
+    "Monday",
+    "Wednesday",
+    "Friday"
+  ],
+  "slides": [
+    {
+      "layout": "notify",
+      "eyebrow": "pov: 11:04 pm",
+      "title": "your phone, *again*",
+      "items": [
+        {
+          "app": "Messages",
+          "icon": "M",
+          "time": "now",
+          "title": "bhaiya",
+          "text": "price?"
+        },
+        {
+          "app": "Messages",
+          "icon": "M",
+          "time": "1m",
+          "title": "bhaiya",
+          "text": "available hai?"
+        },
+        {
+          "app": "Messages",
+          "icon": "M",
+          "time": "2m",
+          "title": "bhaiya",
+          "text": "hello??"
+        }
+      ]
+    },
+    {
+      "layout": "alert",
+      "icon": "error",
+      "title": "dm for price failed successfully",
+      "text": "the customer bought from the shop that showed the price.",
+      "buttons": [
+        "cry",
+        "add prices"
+      ]
+    },
+    {
+      "layout": "receipt",
+      "at": 0,
+      "eyebrow": "the real bill",
+      "title": "what *\"dm for price\"* costs",
+      "shop": "MY SHOP · MONDAY",
+      "items": [
+        {
+          "label": "\"price?\" replies",
+          "value": "21"
+        },
+        {
+          "label": "\"available?\" replies",
+          "value": "14"
+        },
+        {
+          "label": "chai gone cold",
+          "value": "3"
+        }
+      ],
+      "total": {
+        "label": "TOTAL",
+        "value": "1 evening"
+      },
+      "footnote": "example numbers, real feeling"
+    },
+    {
+      "layout": "quiz",
+      "at": 1,
+      "eyebrow": "be honest",
+      "question": "how many times did you type *\"yes available\"* today?",
+      "options": [
+        "under 10",
+        "10 to 40",
+        "i have a macro for it"
+      ]
+    },
+    {
+      "layout": "terminal",
+      "at": 2,
+      "window": "my-brain.exe",
+      "cursor": true,
+      "lines": [
+        "$ reply \"yes available\"",
+        "+ sent (x40)",
+        "! thumb: low battery"
+      ]
+    },
+    {
+      "layout": "browser",
+      "eyebrow": "or",
+      "title": "one page that answers *first*",
+      "url": "yourshop.in",
+      "src": "../wave1-signature/placeholder-site.png",
+      "callouts": [
+        {
+          "x": 40,
+          "y": 27,
+          "text": "the offer, with a date"
+        },
+        {
+          "x": 27,
+          "y": 57,
+          "hi": true,
+          "text": "the price, right there"
+        }
+      ]
+    }
+  ]
+}
