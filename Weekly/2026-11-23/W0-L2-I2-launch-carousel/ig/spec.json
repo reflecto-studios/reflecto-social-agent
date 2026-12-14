@@ -1,0 +1,87 @@
+{
+  "format": "carousel",
+  "theme": "trailer",
+  "name": "launch-carousel-ig",
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "poster placeholder",
+      "footer": false
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "Who we are",
+      "text": "An independent studio in *Jaipur*.",
+      "sub": "You talk to the people who build your product."
+    },
+    {
+      "layout": "list",
+      "eyebrow": "What we build",
+      "title": "From idea to *launch*",
+      "items": [
+        "MVPs for early-stage startups",
+        "AI agents and automations for busy teams",
+        "Websites that turn visitors into enquiries",
+        "Discovery sprints and retainers"
+      ]
+    },
+    {
+      "layout": "list",
+      "eyebrow": "The rules",
+      "title": "Written before any *code*",
+      "items": [
+        "It reads by default",
+        "Writing or sending needs your yes",
+        "Risky steps wait for a person",
+        "No answer without a source"
+      ]
+    },
+    {
+      "layout": "steps",
+      "eyebrow": "How we work",
+      "title": "No *surprises*",
+      "steps": [
+        {
+          "title": "Problem first",
+          "text": "Users, scope and success, agreed before we build."
+        },
+        {
+          "title": "Scope in writing",
+          "text": "Timeline, revisions and handover, before work starts."
+        },
+        {
+          "title": "Two projects at a time",
+          "text": "So the people you talk to build yours."
+        },
+        {
+          "title": "A reply in one working day",
+          "text": "To every enquiry."
+        }
+      ]
+    },
+    {
+      "layout": "chat",
+      "eyebrow": "One we built",
+      "title": "Due invoices become *tasks*, never twice",
+      "messages": [
+        {
+          "from": "ai",
+          "name": "every morning (sample)",
+          "text": "Invoice 1043 is due today. Follow-up task created."
+        },
+        {
+          "from": "ai",
+          "name": "next morning (sample)",
+          "text": "Invoice 1043 already has a task. No second one."
+        }
+      ]
+    },
+    {
+      "layout": "cta",
+      "eyebrow": "Now taking projects",
+      "title": "Coming to *your* business",
+      "action": "DM us to start",
+      "url": "reflect-o.studio"
+    }
+  ]
+}

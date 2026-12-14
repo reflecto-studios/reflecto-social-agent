@@ -1,0 +1,17 @@
+{
+  "format": "square",
+  "theme": "signature",
+  "name": "google-business-photos",
+  "slides": [
+    {"layout": "cover", "eyebrow": "Jaipur, Rajasthan", "title": "We build MVPs, AI agents and *websites*", "sub": "Reflecto Studios. An independent studio. reflect-o.studio", "swipe": false},
+    {"layout": "list", "eyebrow": "What we do", "title": "Five ways to work with us", "items": ["Discovery Sprint", "MVP Build", "AI Agents and Automation", "Launch Site", "Retainer"]},
+    {"layout": "statement", "eyebrow": "Launch Site", "text": "A website that turns visitors into *enquiries*", "sub": "Usually 2 to 4 weeks, confirmed in the written scope."},
+    {"layout": "statement", "eyebrow": "AI Agents and Automation", "text": "Take work off your team, with *limits* written first", "sub": "Usually 3 to 6 weeks, confirmed in the written scope."},
+    {"layout": "statement", "eyebrow": "MVP Build", "text": "A first version real users can *try*", "sub": "Built from a clear written scope."},
+    {"layout": "steps", "eyebrow": "How we work", "title": "Agreed before we build", "steps": [{"title": "The problem", "text": "Users, scope and what success looks like."}, {"title": "Written proposal", "text": "Scope, timeline and cost before any work starts."}, {"title": "Build", "text": "You talk to the people who build your product."}, {"title": "Handover", "text": "Access and handover are written into the scope."}]},
+    {"layout": "list", "eyebrow": "Our AI rules", "title": "Limits before code", "items": ["It reads by default", "Writing or sending needs your yes", "Risky steps wait for a person", "Every answer has a source", "A fixed fallback if the model fails"]},
+    {"layout": "data", "eyebrow": "Why it stays personal", "value": "2", "label": "projects at a time", "source": "Reflecto Studios"},
+    {"layout": "statement", "eyebrow": "Where we are", "text": "Based in *Jaipur*, India", "sub": "Rajasthan and India first. International projects welcome."},
+    {"layout": "cta", "eyebrow": "Open every day, 10 am to 9 pm", "title": "Tell us what you need", "action": "Start a project", "url": "reflect-o.studio/contact", "sub": "We reply to every enquiry within one working day."}
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "format": "carousel",
+  "theme": "wit",
+  "name": "website-says",
+  "slides": [
+    {
+      "layout": "cover",
+      "eyebrow": "pov:",
+      "title": "things your website says when you are *not looking*",
+      "sub": "no judgement. okay, a little."
+    },
+    {
+      "layout": "chat",
+      "eyebrow": "confession 01",
+      "messages": [
+        {
+          "from": "them",
+          "name": "your website",
+          "text": "My footer still says © 2019."
+        },
+        {
+          "from": "us",
+          "name": "the fix",
+          "text": "Update the year. It tells visitors you are still open."
+        }
+      ]
+    },
+    {
+      "layout": "chat",
+      "eyebrow": "confession 02",
+      "messages": [
+        {
+          "from": "them",
+          "name": "your website",
+          "text": "My contact form sends enquiries to an inbox nobody opens."
+        },
+        {
+          "from": "us",
+          "name": "the fix",
+          "text": "Send yourself a test enquiry today. See where it lands."
+        }
+      ]
+    },
+    {
+      "layout": "chat",
+      "eyebrow": "confession 03",
+      "messages": [
+        {
+          "from": "them",
+          "name": "your website",
+          "text": "I have never met a phone screen."
+        },
+        {
+          "from": "us",
+          "name": "the fix",
+          "text": "Open your site on your phone before your customers do."
+        }
+      ]
+    },
+    {
+      "layout": "chat",
+      "eyebrow": "confession 04",
+      "messages": [
+        {
+          "from": "them",
+          "name": "your website",
+          "text": "My book now button lives at the very bottom. It is shy."
+        },
+        {
+          "from": "us",
+          "name": "the fix",
+          "text": "Give every page one clear next step."
+        },
+        {
+          "from": "us",
+          "name": "for example",
+          "text": "The safari booking site we built ends in a booking form or WhatsApp."
+        }
+      ]
+    },
+    {
+      "layout": "chat",
+      "eyebrow": "confession 05",
+      "messages": [
+        {
+          "from": "them",
+          "name": "your website",
+          "text": "I take ages to load. I am thinking."
+        },
+        {
+          "from": "us",
+          "name": "the fix",
+          "text": "Shrink the big images first."
+        }
+      ]
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "be honest",
+      "text": "which one is *your* website?",
+      "sub": "we will not tell anyone."
+    }
+  ]
+}
