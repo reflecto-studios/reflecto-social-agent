@@ -1,0 +1,29 @@
+{
+  "format": "carousel",
+  "theme": "wit",
+  "name": "wished-notifications",
+  "slides": [
+    {"layout": "cover", "eyebrow": "your lock screen, ideally:", "title": "notifications your business *wishes* it got", "sub": "swipe slowly. let yourself dream a little."},
+    {"layout": "chat", "eyebrow": "9:41 am", "messages": [
+      {"from": "them", "name": "WhatsApp · new customer", "text": "Hi, saw your prices on the website. Want to book for Saturday."},
+      {"from": "us", "name": "the dream", "text": "No how-much message first. They already read your prices."}
+    ]},
+    {"layout": "chat", "eyebrow": "11:02 am", "messages": [
+      {"from": "them", "name": "your website", "text": "Timings, zones, tickets: every pre-booking question, answered on one site."},
+      {"from": "us", "name": "true story", "text": "We built a safari booking site that ends in a booking form or WhatsApp."}
+    ]},
+    {"layout": "chat", "eyebrow": "1:30 pm", "messages": [
+      {"from": "them", "name": "calendar", "text": "All of tomorrow's bookings are confirmed."},
+      {"from": "us", "name": "the dream", "text": "Nobody had to type ok noted. Not even once."}
+    ]},
+    {"layout": "chat", "eyebrow": "4:15 pm", "messages": [
+      {"from": "them", "name": "phone", "text": "Zero calls today asking if you are open on Sunday."},
+      {"from": "us", "name": "the dream", "text": "Your hours are right there on your Maps listing."}
+    ]},
+    {"layout": "chat", "eyebrow": "6:48 pm", "messages": [
+      {"from": "them", "name": "email", "text": "Quote sent. Right name. Right price. Attachment actually attached."},
+      {"from": "us", "name": "the dream", "text": "No PFA follow-up with the file this time."}
+    ]},
+    {"layout": "statement", "eyebrow": "the honest part", "text": "most of these are one clear website and *one small automation* away.", "sub": "pick one. that is your january project."}
+  ]
+}

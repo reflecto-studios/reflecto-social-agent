@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+  :root { --bg:#07080a; --surface:#0d0f12; --surface2:#14171b; --ink:#f4f4f5; --muted:#a1a1aa; --line:#1c1f24; --line2:#2b2f36;
+          --accent:#d7ff3a; --allow:#34d399; --deny:#f87171; --hold:#fbbf24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; background:#000; color:var(--ink); overflow:hidden; }
+  body { font-family:'Geist', sans-serif; }
+  .abs { position:absolute; }
+  #stage { position:absolute; inset:0; background:var(--bg); overflow:hidden; }
+  #cam { position:absolute; inset:-60px; transform-origin:50% 50%; }
+  #cam > .inner { position:absolute; left:60px; top:60px; width:1080px; height:1920px; }
+  .scene { position:absolute; inset:0; display:none; }
+  .D { font-family:'Bricolage Grotesque'; font-weight:800; letter-spacing:-0.035em; text-transform:uppercase; line-height:.9; font-variation-settings:"wdth" 88; }
+  .M { font-family:'Geist Mono'; }
+  .lime { color:var(--accent); }
+  em.n { font-family:'Instrument Serif'; font-style:italic; font-weight:400; text-transform:none; letter-spacing:0; color:var(--accent); }
+  #fx { position:absolute; inset:0; pointer-events:none; }
+  #flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
+  .bar { position:absolute; left:0; width:1080px; background:#000; }
+  #barT { top:0; } #barB { bottom:0; }
+  #vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,.65) 100%); }
+
+  /* act 1 */
+  #type { left:90px; width:900px; top:350px; font-family:'Geist Mono'; font-size:44px; line-height:1.3; color:var(--ink); }
+  #presents { left:90px; top:300px; font-family:'Geist Mono'; font-size:24px; letter-spacing:.22em; color:var(--accent); }
+  #dm { left:0; width:1080px; top:1492px; text-align:center; font-family:'Geist Mono'; font-size:30px; letter-spacing:.12em; color:var(--ink); text-transform:uppercase; }
+  #caret { display:inline-block; width:22px; height:46px; background:var(--accent); vertical-align:-10px; margin-left:6px; }
+
+  /* act 2: bad AI */
+  .bad { position:absolute; width:820px; padding:30px 36px; border-radius:30px; background:#1a0d0e; border:3px solid var(--deny); font-size:46px; font-weight:600; line-height:1.15; color:#ffe1e1; box-shadow:0 0 60px rgba(248,113,113,.35); }
+  .bad small { display:block; font-family:'Geist Mono'; font-size:22px; font-weight:500; color:var(--deny); letter-spacing:.08em; margin-bottom:12px; }
+  #warn { left:0; width:1080px; top:760px; text-align:center; font-family:'Bricolage Grotesque'; font-weight:800; font-size:128px; line-height:.92; letter-spacing:-0.035em; text-transform:uppercase; font-variation-settings:"wdth" 88; color:var(--deny); text-shadow:0 0 60px rgba(248,113,113,.45); }
+
+  /* turn */
+  .slam { position:absolute; left:0; width:1080px; text-align:center; }
+  #t1 { top:700px; font-size:190px; }
+  #t2 { top:900px; font-size:150px; }
+
+  /* rules */
+  #rk { left:90px; top:600px; font-family:'Geist Mono'; font-size:30px; letter-spacing:.14em; color:var(--muted); }
+  #rk b { color:var(--accent); font-weight:500; }
+  .rule { position:absolute; left:90px; width:920px; top:700px; font-size:136px; display:none; }
+  #rbar { left:90px; top:1460px; height:8px; width:900px; background:var(--line2); }
+  #rbarf { position:absolute; left:0; top:0; height:8px; background:var(--accent); }
+
+  /* proof */
+  #ph { left:90px; top:330px; width:920px; font-size:84px; }
+  .chat { left:90px; top:620px; width:900px; height:380px; border:2px solid var(--line2); background:var(--surface); border-radius:34px; padding:30px; overflow:hidden; }
+  .chat .top { display:flex; align-items:center; gap:14px; font-family:'Geist Mono'; font-size:24px; color:var(--muted); padding-bottom:20px; border-bottom:1px solid var(--line2); }
+  .chat .top i { width:13px; height:13px; border-radius:50%; background:var(--allow); display:inline-block; }
+  .bub { position:absolute; max-width:660px; font-size:33px; line-height:1.28; padding:20px 26px; border-radius:24px; }
+  .bub.in { left:30px; background:var(--surface2); border-bottom-left-radius:8px; }
+  .bub.out { right:30px; background:#1d2610; color:#eef7c8; border-bottom-right-radius:8px; }
+  .btn { display:inline-flex; margin-top:14px; padding:12px 28px; border-radius:999px; background:var(--accent); color:#0a0b0c; font-weight:600; font-size:28px; }
+  .sheet { left:90px; top:1040px; width:900px; border:2px solid var(--line2); background:var(--surface); border-radius:30px; padding:26px 30px; }
+  .sheet .h, .sheet .r { display:grid; grid-template-columns:120px 140px 1fr 260px; align-items:center; }
+  .sheet .h { font-family:'Geist Mono'; font-size:21px; letter-spacing:.08em; color:var(--muted); }
+  .sheet .r { margin-top:16px; padding-top:18px; border-top:1px solid var(--line2); font-family:'Geist Mono'; font-size:28px; }
+  .pill { justify-self:start; display:inline-flex; align-items:center; gap:10px; font-weight:600; font-size:24px; padding:9px 18px; border-radius:999px; }
+  .pill i { width:11px; height:11px; border-radius:50%; background:currentColor; display:inline-block; }
+  .pill.hold { color:var(--hold); background:rgba(251,191,36,.14); }
+  .pill.allow { color:var(--allow); background:rgba(52,211,153,.16); }
+  #stamp { left:140px; top:1270px; width:800px; padding:22px 26px; border:6px solid var(--accent); border-radius:18px; text-align:center; font-size:62px; color:var(--accent); }
+
+  /* build */
+  .word { position:absolute; inset:0; display:none; }
+  .word .w { position:absolute; left:0; width:1080px; text-align:center; top:760px; font-size:300px; }
+  .word .s { position:absolute; left:0; width:1080px; text-align:center; top:1110px; font-family:'Geist Mono'; font-size:44px; letter-spacing:.12em; text-transform:uppercase; }
+  #wd2 { background:var(--accent); color:#0a0b0c; }
+  #wd2 .w { top:640px; font-size:250px; }
+  #wd3 { background:#f4f4f5; color:#0a0b0c; }
+  #wd3 .w { font-size:228px; }
+
+  /* how we work */
+  #h1 { left:90px; width:920px; top:560px; font-size:160px; }
+  #h2 { left:90px; width:920px; top:980px; font-size:140px; }
+
+  /* title */
+  #rays { left:-460px; top:-260px; width:2000px; height:2000px; border-radius:50%;
+          background:repeating-conic-gradient(from 0deg, rgba(215,255,58,.10) 0deg 4deg, rgba(215,255,58,0) 4deg 14deg);
+          mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 25%, transparent 60%); }
+  #glow { left:40px; top:240px; width:1000px; height:1000px; border-radius:50%; background:radial-gradient(circle, rgba(215,255,58,.28) 0%, rgba(215,255,58,0) 60%); }
+  #mk { left:330px; top:460px; width:420px; }
+  #ttl { left:0; width:1080px; top:930px; text-align:center; font-size:132px; white-space:nowrap; }
+  #ttl span { display:inline-block; }
+  #ttl.sweep span { background:linear-gradient(100deg, #f4f4f5 0%, #f4f4f5 40%, #d7ff3a 50%, #f4f4f5 60%, #f4f4f5 100%); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; }
+  #now { left:0; width:1080px; top:1110px; text-align:center; }
+  #now b { display:inline-flex; align-items:center; gap:18px; padding:18px 36px; border-radius:999px; background:var(--accent); color:#0a0b0c; font-family:'Bricolage Grotesque'; font-weight:800; font-size:56px; letter-spacing:-0.01em; text-transform:uppercase; font-variation-settings:"wdth" 88; }
+  #now b i { width:18px; height:18px; border-radius:50%; background:#0a0b0c; display:inline-block; }
+  #cty { left:0; width:1080px; top:1255px; text-align:center; font-family:'Instrument Serif'; font-style:italic; font-size:72px; color:var(--ink); }
+  #url { left:0; width:1080px; top:1370px; text-align:center; font-family:'Geist Mono'; font-size:42px; color:var(--ink); }
+  #loc { left:0; width:1080px; top:1430px; text-align:center; font-family:'Geist Mono'; font-size:28px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam"><div class="inner">
+
+    <section class="scene" id="s1"><p class="abs" id="presents">REFLECTO STUDIOS PRESENTS</p><p class="abs" id="type"><span id="typed"></span><span id="caret"></span></p></section>
+
+    <section class="scene" id="s2">
+      <div class="bad" id="bd1" style="left:90px; top:500px; transform:rotate(-3deg)"><small>AI ASSISTANT</small>Sure! 100% refund for everyone ✅</div>
+      <div class="bad" id="bd2" style="left:170px; top:745px; transform:rotate(2.5deg)"><small>AI ASSISTANT</small>Done! Deleted all the old records 👍</div>
+      <div class="bad" id="bd3" style="left:70px; top:990px; transform:rotate(-1.5deg)"><small>AI ASSISTANT</small>Sent to all 4,000 customers 🚀</div>
+      <div class="bad" id="bd4" style="left:150px; top:1235px; transform:rotate(3deg)"><small>AI ASSISTANT</small>Free delivery. Forever. 🎉</div>
+      <p class="abs" id="warn">NOBODY ASKED<br>A HUMAN.</p>
+    </section>
+
+    <section class="scene" id="s3">
+      <p class="slam D" id="t1">ONE STUDIO</p>
+      <p class="slam D" id="t2">WROTE THE<br><span class="lime">RULES</span> FIRST.</p>
+    </section>
+
+    <section class="scene" id="s4">
+      <p class="abs" id="rk">THE RULES · <b id="rkn">01</b>/04</p>
+      <p class="rule D" id="r0">IT <span class="lime">READS</span> BY DEFAULT.</p>
+      <p class="rule D" id="r1">WRITING OR SENDING NEEDS <span class="lime">YOUR YES.</span></p>
+      <p class="rule D" id="r2">RISKY STEPS WAIT FOR <span class="lime">A PERSON.</span></p>
+      <p class="rule D" id="r3">NO ANSWER WITHOUT <span class="lime">A SOURCE.</span></p>
+      <div class="abs" id="rbar"><div id="rbarf"></div></div>
+    </section>
+
+    <section class="scene" id="s5">
+      <p class="abs D" id="ph">DRIVERS CONFIRM ON WHATSAPP. <span class="lime">THE SHEET UPDATES ITSELF.</span></p>
+      <div class="abs chat" id="chat">
+        <div class="top"><i></i>Trip desk · WhatsApp</div>
+        <div class="bub in" id="b1" style="top:104px">Trip 0412, pickup 7:00 AM. Reply with your vehicle number.</div>
+        <div class="bub out" id="b2" style="top:236px"><span id="b2t"></span></div>
+        <div class="bub in" id="b3" style="top:104px">We read RJ14 AB 1234, 7:00 AM. Is that right?<br><span class="btn" id="btn">Confirm</span></div>
+      </div>
+      <div class="abs sheet" id="sheet">
+        <div class="h"><span>TRIP</span><span>PICKUP</span><span>VEHICLE</span><span>STATUS</span></div>
+        <div class="r" id="row"><span>0412</span><span>07:00</span><span>RJ14 AB 1234</span><span class="pill hold" id="pill"><i></i><span id="pillt">Waiting</span></span></div>
+      </div>
+      <p class="abs D" id="stamp">NEVER CLOSED UNTIL THE DRIVER CONFIRMS</p>
+    </section>
+
+    <section class="scene" id="s6">
+      <div class="word" id="wd1"><p class="w D" style="text-transform:none">MVPs.</p><p class="s">for startups</p></div>
+      <div class="word" id="wd2"><p class="w D">AI<br>AGENTS.</p><p class="s" style="top:1130px">and automation</p></div>
+      <div class="word" id="wd3"><p class="w D">WEBSITES.</p><p class="s">that bring enquiries</p></div>
+    </section>
+
+    <section class="scene" id="s7">
+      <p class="abs D" id="h1">SCOPE IN <span class="lime">WRITING.</span></p>
+      <p class="abs D" id="h2">TWO PROJECTS AT A <em class="n">time.</em></p>
+    </section>
+
+    <section class="scene" id="s8">
+      <div class="abs" id="rays"></div>
+      <div class="abs" id="glow"></div>
+      <div class="abs" id="mk"><svg style="width:100%;height:auto;overflow:visible" xmlns="http://www.w3.org/2000/svg" viewBox="185.81 194.28 640.23 623.24"><g transform="translate(152.45 654.4)" fill="#d7ff3a"><path class="eb" d="M436.3 84.5H465.3L500.2 133.5H632.5L592.8 79.4Q593 79.1 593.2 78.8Q593.8 77.8 594.2 76.7Q594.6 75.6 594.8 74.5Q594.9 73.3 594.9 72.2Q594.8 71 594.6 69.9Q594.3 68.7 593.8 67.7Q593.3 66.6 592.6 65.7L523.1-29.1Q523.5-29.7 524-30.2Q524.8-31.1 525.7-31.8Q526.6-32.5 527.7-33Q528.7-33.5 529.8-33.8Q540-36.5 549.1-41.3Q549.4-41.5 549.7-41.6Q586.6-58.4 607.2-89.2Q627.6-119.8 627.6-159.8Q627.6-201 607.2-231.4Q594.6-250.1 575.7-263.9Q572.4-282.1 564.9-298.2Q604.1-278.3 626.8-244.5Q651.2-208.3 651.2-159.8Q651.2-112.7 626.8-76.1Q602.6-39.8 559.8-20.3Q555.9-18.2 551.8-16.5L665.3 138.3Q666 139.3 666.4 140.3Q666.9 141.4 667.2 142.5Q667.5 143.6 667.5 144.8Q667.6 146 667.4 147.1Q667.2 148.3 666.8 149.4Q666.4 150.5 665.8 151.4Q665.2 152.4 664.5 153.3Q663.7 154.2 662.7 154.8Q659.6 157.1 655.7 157.1H494.1Q492.7 157.1 491.3 156.8Q489.9 156.5 488.7 155.8Q487.4 155.2 486.3 154.2Q485.3 153.3 484.5 152.2L436.3 84.5ZM337.6-.3V145.3Q337.6 146.5 337.3 147.6Q337.1 148.8 336.7 149.8Q336.2 150.9 335.6 151.9Q334.9 152.8 334.1 153.7Q333.3 154.5 332.3 155.1Q331.3 155.8 330.3 156.2Q329.2 156.7 328.1 156.9Q326.9 157.1 325.8 157.1H184.7Q183.5 157.1 182.4 156.9Q181.2 156.7 180.2 156.2Q179.1 155.8 178.1 155.1Q177.2 154.5 176.3 153.7Q175.5 152.8 174.9 151.9Q174.2 150.9 173.8 149.8Q173.3 148.8 173.1 147.6Q172.9 146.5 172.9 145.3V84.5H196.5V133.5H314V-12.1Q314-13.3 314.2-14.4Q314.4-15.5 314.8-16.6Q315.3-17.7 315.9-18.7Q316.6-19.6 317.4-20.5Q318.2-21.3 319.2-21.9Q320.2-22.6 321.2-23Q322.3-23.5 323.5-23.7Q324.6-23.9 325.8-23.9H331.7L348.6-.3ZM180.4-257.9V-319.8Q181.4-320.2 182.4-320.4Q183.5-320.6 184.7-320.6H349.8Q351.8-313.6 351.8-305.2Q351.8-300.9 351.3-297H196.5V-257.9ZM172.9 60.9V0H180.4V-157.4H196.5V60.9H172.9ZM436.5-100.8 419.2-124.4H440.8Q463.2-124.4 474.8-133.9Q485.3-142.4 485.3-159.8Q485.3-177.2 474.8-185.8Q463.3-195.2 441.2-195.3Q453.5-204.8 463.2-216.6Q478.8-213 489.7-204.1Q508.9-188.5 508.9-159.8Q508.9-140.7 500.3-127.3Q489.6-120 477.1-114.3Q476.8-114.1 476.4-114Q467.4-109.2 457.2-106.5Q456-106.2 455-105.7Q454-105.2 453-104.5Q452.1-103.8 451.3-102.9Q450.6-102.1 450.1-101.2Q445.6-100.8 440.8-100.8ZM448.5 60.9H427.5L384.2 0L405.2 0L448.5 60.9ZM546.6-280.7Q522.7-291.4 493.8-295.1Q494.1-300 494.1-305.2Q494.1-312.2 493.5-318.9Q511.9-316.8 528.6-312.1Q531.7-308.2 534.5-304Q541.9-293.1 546.6-280.7Z" fill-opacity="0.4"/><path class="em" d="M355.2 0 384.2 0 427.5 60.9H559.8L450.7-88.1Q449.3-89.9 448.8-92.1Q448.5-93.2 448.4-94.3Q448.3-95.5 448.5-96.6Q448.6-97.8 449-98.9Q449.4-100 450-101Q450.6-102 451.3-102.9Q452.1-103.8 453-104.5Q454-105.2 455-105.7Q456-106.2 457.2-106.5Q467.4-109.2 476.4-114Q476.8-114.1 477.1-114.3Q514-131.1 534.5-161.9Q554.9-192.5 554.9-232.5Q554.9-273.7 534.5-304Q517.4-329.5 488.8-345.8Q484-363.4 474.7-378.6Q481-376.2 487-373.4Q529.9-353.2 554.1-317.2Q578.5-280.9 578.5-232.5Q578.5-185.3 554.2-148.8Q530-112.5 487.2-92.9Q483.2-90.9 479.2-89.1L592.6 65.7Q593.3 66.6 593.8 67.7Q594.3 68.7 594.6 69.9Q594.8 71 594.9 72.2Q594.9 73.3 594.8 74.5Q594.6 75.6 594.2 76.7Q593.8 77.8 593.2 78.8Q592.6 79.8 591.8 80.6Q591 81.5 590.1 82.2Q587 84.5 583.1 84.5H421.4Q420 84.5 418.6 84.1Q417.3 83.8 416 83.2Q414.8 82.5 413.7 81.6Q412.6 80.7 411.8 79.5L355.2 0ZM264.9-73V72.7Q264.9 73.8 264.7 75Q264.5 76.1 264 77.2Q263.6 78.3 262.9 79.2Q262.3 80.2 261.4 81Q260.6 81.8 259.7 82.5Q258.7 83.1 257.6 83.6Q256.5 84 255.4 84.2Q254.3 84.5 253.1 84.5H112Q110.9 84.5 109.7 84.2Q108.6 84 107.5 83.6Q106.4 83.1 105.5 82.5Q104.5 81.8 103.7 81Q102.8 80.2 102.2 79.2Q101.6 78.3 101.1 77.2Q100.7 76.1 100.4 75Q100.2 73.8 100.2 72.7V0L123.8 0V60.9H241.3V-84.8Q241.3-85.9 241.5-87.1Q241.7-88.2 242.2-89.3Q242.6-90.4 243.3-91.3Q243.9-92.3 244.7-93.1Q245.6-93.9 246.5-94.6Q247.5-95.2 248.6-95.7Q249.7-96.1 250.8-96.3Q251.9-96.6 253.1-96.6H280L296.9-73ZM350.3-291.5Q347-278.3 337-270Q335.6-268.9 334.1-267.9H264.9V-257.9H241.3V-279.7Q241.3-280.9 241.5-282Q241.7-283.2 242.2-284.2Q242.6-285.3 243.3-286.3Q243.9-287.3 244.7-288.1Q245.6-288.9 246.5-289.5Q247.5-290.2 248.6-290.6Q249.7-291.1 250.8-291.3Q251.9-291.5 253.1-291.5H350.3Z" fill-opacity="0.7"/><path class="solid" d="M180.4-157.4V0H39.4V-454.1H316.7Q369.4-454.1 409.3-435.3Q449.3-416.6 471.7-383.3Q494.1-350 494.1-305.2Q494.1-261.6 471.7-228Q449.3-194.4 409.3-176.2Q399-170.7 387.5-167.7L510.4 0H348.8L236.8-157.4ZM180.4-257.9H295.5Q322.1-257.9 337-270Q351.8-282.2 351.8-305.2Q351.8-328.2 337-340.3Q322.1-352.4 295.5-352.4H180.4Z"/></g></svg></div>
+      <p class="abs D" id="ttl"></p>
+      <p class="abs" id="now"><b><i></i>Now taking projects</b></p>
+      <p class="abs" id="cty">Coming to your business.</p>
+      <p class="abs" id="url">reflect-o.studio</p>
+      <p class="abs" id="loc">Jaipur, India</p>
+      <p class="abs" id="dm">DM us to start</p>
+    </section>
+
+  </div></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="vig"></div>
+  <div class="bar" id="barT"></div><div class="bar" id="barB"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+/* W0 launch trailer v2: 35 s, 120 BPM grid, timed to the natural voice (vo_script.json, en-US-AndrewNeural).
+   Hook in frame 1: the reckless-AI chaos plays under the opening line. */
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const expo = (x) => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const out3 = (x) => 1 - Math.pow(1 - x, 3);
+const in3 = (x) => x * x * x;
+const hash = (n) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+
+const SC = [["s1",0,3.75],["s2",0,5.5],["s3",6.0,9.0],["s4",9.0,17.0],["s5",17.0,21.5],["s6",21.5,24.5],["s7",24.5,27.5],["s8",28.0,35.01]];
+const BUBBLES = [0.0, 0.75, 1.5, 2.25];
+const RULES = [9.0, 11.0, 13.0, 15.0];
+const WORDS = [21.5, 22.5, 23.5];
+
+const HITS = [[0.0,.8],[0.75,.5],[1.5,.5],[2.25,.6],[3.75,.9],[6.0,.85],[7.0,.85],[9.0,.5],[11.0,.5],[13.0,.5],[15.0,.5],
+              [17.0,.4],[19.75,.5],[20.5,.6],[21.5,.85],[22.5,.85],[23.5,.85],[24.5,.45],[25.5,.5],[28.0,1.4],[30.0,.45]];
+const FLASH = [[3.75,.45,'#f87171'],[6.0,.5,'#ffffff'],[7.0,.45,'#d7ff3a'],[21.5,.5,'#ffffff'],[22.5,.35,'#ffffff'],[23.5,.45,'#d7ff3a'],
+               [27.5,.8,'#d7ff3a'],[27.75,.6,'#ffffff'],[28.0,.9,'#ffffff'],[19.75,.3,'#34d399']];
+function energy(t) {
+  let e = 0;
+  for (const [h, s] of HITS) if (t >= h) e += s * Math.exp(-(t - h) * 9);
+  if (t >= 24.5 && t < 27.75) e += 0.2 * seg(t, 24.5, 27.6);
+  if (t < 3.75) e += 0.22;
+  return e;
+}
+
+const cv = $("fx"), cx = cv.getContext("2d");
+const grain = document.createElement("canvas"); grain.width = grain.height = 256;
+{ const g = grain.getContext("2d"), im = g.createImageData(256, 256);
+  for (let i = 0; i < 256 * 256; i++) { const v = Math.floor(hash(i * 1.37) * 255); im.data[i*4]=v; im.data[i*4+1]=v; im.data[i*4+2]=v; im.data[i*4+3]=255; }
+  g.putImageData(im, 0, 0); }
+
+const TYPE = "In a world where AI says yes to everything...";
+const REPLY = "RJ14 AB 1234, on my way";
+const TITLE = "REFLECTO STUDIOS";
+$("ttl").innerHTML = [...TITLE].map((c, i) => `<span id="L${i}">${c === " " ? "&nbsp;" : c}</span>`).join("");
+
+function punch(el, t, a, from = 2.6, dur = 0.2, end = null) {
+  const p = expo(seg(t, a, a + dur));
+  let o = t >= a ? 1 : 0;
+  const s = 1 + (from - 1) * (1 - p), b = 16 * (1 - p);
+  if (end !== null) { const q = seg(t, end - 0.15, end); o *= 1 - q; }
+  el.style.opacity = o; el.style.transform = `scale(${s.toFixed(3)})`; el.style.filter = b > .3 ? `blur(${b.toFixed(1)}px)` : "none";
+}
+function whip(el, t, a, dir = 1, dur = 0.24) {
+  const p = expo(seg(t, a, a + dur)), x = dir * 1300 * (1 - p);
+  el.style.opacity = t >= a ? 1 : 0;
+  el.style.transform = `translateX(${x.toFixed(1)}px) skewX(${(-dir * 22 * (1 - p)).toFixed(1)}deg)`;
+  el.style.filter = (1 - p) > .02 ? `blur(${(14 * (1 - p)).toFixed(1)}px)` : "none";
+}
+function rise(el, t, a, d = .35, r = 50) {
+  const p = expo(seg(t, a, a + d));
+  el.style.opacity = p.toFixed(3); el.style.transform = `translateY(${((1 - p) * r).toFixed(1)}px)`;
+}
+function rgb(el, e) {
+  const k = Math.min(11, e * 10);
+  el.style.textShadow = k > .5 ? `${-k}px 0 rgba(255,40,90,.7), ${k}px 0 rgba(0,240,255,.65)` : "none";
+}
+
+window.__setTime = function (t) {
+  const f = Math.round(t * 30);
+  for (const [id, a, b] of SC) $(id).style.display = (t >= a && t < b) ? "block" : "none";
+  const e = energy(t);
+
+  const sx = (hash(f * 3.1) - .5) * 2 * 22 * e, sy = (hash(f * 7.7) - .5) * 2 * 22 * e, rot = (hash(f * 1.9) - .5) * 1.1 * e;
+  let zoom = 1 + 0.025 * ((t * 0.5) % 1);
+  if (t >= 9 && t < 17) { const a = RULES[Math.min(3, Math.floor((t - 9) / 2))]; zoom = 1 + 0.035 * seg(t, a, a + 2); }
+  if (t >= 24.5 && t < 27.5) zoom = 1 + 0.07 * seg(t, 24.5, 27.5);
+  if (t >= 28.0) zoom = 1 + 0.025 * seg(t, 28.0, 35);
+  $("cam").style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${zoom.toFixed(4)})`;
+
+  let bh = 140;
+  if (t >= 27.5 && t < 28.0) bh = 140 + 820 * in3(seg(t, 27.5, 27.85));
+  if (t >= 28.0) bh = 140 + 820 * (1 - expo(seg(t, 28.0, 28.35)));
+  if (t >= 34.4) bh = 140 + 820 * in3(seg(t, 34.4, 35.0));
+  $("barT").style.height = $("barB").style.height = bh.toFixed(1) + "px";
+
+  let fo = 0, fc = "#fff";
+  for (const [h, s, c] of FLASH) { if (t >= h) { const v = s * Math.exp(-(t - h) * 20); if (v > fo) { fo = v; fc = c; } } }
+  if (t >= 5.5 && t < 6.0) fo = 0;
+  $("flash").style.opacity = fo.toFixed(3); $("flash").style.background = fc;
+  $("stage").style.background = ((t >= 5.5 && t < 6.0) || (t >= 27.5 && t < 28.0)) ? "#000" : "var(--bg)";
+
+  /* 0 to 3.75: credit + the opening line, typed with the voice, over the chaos */
+  if (t < 3.75) {
+    $("presents").style.opacity = (out3(seg(t, 0.05, 0.4)) * (1 - seg(t, 3.55, 3.75))).toFixed(3);
+    const n = Math.floor(TYPE.length * seg(t, 0.3, 3.3));
+    $("typed").textContent = TYPE.slice(0, n);
+    $("caret").style.opacity = (n < TYPE.length || Math.floor(t * 4) % 2 === 0) ? 1 : 0;
+    $("type").style.opacity = 1 - seg(t, 3.55, 3.75);
+  }
+
+  /* 0 to 5.5: the reckless AI, then NOBODY ASKED A HUMAN */
+  if (t < 5.5) {
+    const dim = 1 - 0.75 * seg(t, 3.75, 4.0);
+    ["bd1","bd2","bd3","bd4"].forEach((id, i) => {
+      const a = BUBBLES[i], el = $(id), p = expo(seg(t, a, a + 0.16)), r = [-3, 2.5, -1.5, 3][i];
+      const jx = (hash(f * (i + 2.3)) - .5) * 22 * e, gl = (t < 3.75 && hash(f * 5.1 + i) > .86) ? (hash(f + i) - .5) * 60 : 0;
+      el.style.opacity = ((t >= a ? 1 : 0) * dim).toFixed(3);
+      el.style.transform = `translateX(${(jx + gl).toFixed(1)}px) rotate(${r}deg) scale(${(1 + 1.1 * (1 - p)).toFixed(3)})`;
+      el.style.filter = `blur(${(9 * (1 - p) + 4 * (1 - dim)).toFixed(1)}px) hue-rotate(${gl ? 40 : 0}deg)`;
+    });
+    punch($("warn"), t, 3.75, 2.4, .2, 5.5); rgb($("warn"), e);
+    $("s2").style.opacity = 1 - seg(t, 5.3, 5.5);
+  }
+
+  /* 6 to 9: the turn */
+  if (t >= 6.0 && t < 9.0) {
+    punch($("t1"), t, 6.0, 3.0, .2, 9.0); rgb($("t1"), e);
+    punch($("t2"), t, 7.0, 2.3, .2, 9.0); rgb($("t2"), e);
+  }
+
+  /* 9 to 17: the four rules, 2 s each */
+  if (t >= 9.0 && t < 17.0) {
+    const k = Math.min(3, Math.floor((t - 9.0) / 2)), a = RULES[k];
+    $("rkn").textContent = "0" + (k + 1);
+    rise($("rk"), t, 9.0, .3, 20);
+    $("rbarf").style.width = (900 * seg(t, 9.0, 17.0)).toFixed(1) + "px";
+    for (let i = 0; i < 4; i++) {
+      const el = $("r" + i);
+      el.style.display = i === k ? "block" : "none";
+      if (i !== k) continue;
+      el.style.clipPath = "none";
+      if (i === 0) punch(el, t, a, 2.3, .22);
+      if (i === 1) whip(el, t, a, 1, .26);
+      if (i === 2) {
+        const p = expo(seg(t, a, a + .26));
+        el.style.opacity = 1; el.style.filter = "none";
+        el.style.clipPath = `inset(${(50 * (1 - p)).toFixed(1)}% 0 ${(50 * (1 - p)).toFixed(1)}% 0)`;
+        el.style.transform = `scaleY(${(1 + .5 * (1 - p)).toFixed(3)})`;
+      }
+      if (i === 3) {
+        const p = expo(seg(t, a, a + .24));
+        const g = t < a + .3 && hash(f * 2.7) > .45 ? (hash(f * 9.1) - .5) * 70 : 0;
+        el.style.opacity = 1; el.style.filter = "none";
+        el.style.transform = `translateX(${g.toFixed(1)}px) scale(${(1 + .45 * (1 - p)).toFixed(3)})`;
+        el.style.clipPath = g ? `inset(${(hash(f) * 60).toFixed(0)}% 0 ${(hash(f + 3) * 30).toFixed(0)}% 0)` : "none";
+      }
+      const q = seg(t, a + 1.85, a + 2.0);
+      if (q > 0) el.style.opacity = (1 - q).toFixed(3);
+      rgb(el, e);
+    }
+  }
+
+  /* 17 to 21.5: proof, in time with "Drivers confirm on WhatsApp. And the sheet... updates itself." */
+  if (t >= 17.0 && t < 21.5) {
+    whip($("ph"), t, 17.0, -1, .26);
+    whip($("chat"), t, 17.1, 1, .26);
+    whip($("sheet"), t, 17.2, 1, .26);
+    rise($("b1"), t, 17.3, .22, 30);
+    const typed = Math.floor(REPLY.length * seg(t, 17.75, 18.15));
+    $("b2t").textContent = REPLY.slice(0, typed) || " ";
+    const sl = expo(seg(t, 18.4, 18.6));
+    $("b1").style.opacity = (t >= 17.3 ? 1 : 0) * (1 - sl);
+    $("b1").style.transform = `translateY(${(-sl * 90).toFixed(1)}px)`;
+    $("b2").style.opacity = (t >= 17.75 ? 1 : 0) * (1 - sl);
+    $("b2").style.transform = `translateY(${(-sl * 90).toFixed(1)}px)`;
+    rise($("b3"), t, 18.45, .25, 40);
+    const press = seg(t, 19.6, 19.7) * (1 - seg(t, 19.75, 19.85));
+    $("btn").style.transform = `scale(${(1 - press * .12).toFixed(3)})`;
+    $("row").style.opacity = t >= 18.25 ? 1 : 0;
+    const done = t >= 19.75;
+    $("pill").className = "pill " + (done ? "allow" : "hold");
+    $("pillt").textContent = done ? "Confirmed" : "Waiting";
+    $("pill").style.transform = `scale(${(1 + .3 * Math.exp(-(t - 19.75) * 10) * (done ? 1 : 0)).toFixed(3)})`;
+    const sp = expo(seg(t, 20.5, 20.66));
+    $("stamp").style.opacity = t >= 20.5 ? 1 : 0;
+    $("stamp").style.transform = `rotate(-6deg) scale(${(1 + 1.4 * (1 - sp)).toFixed(3)})`;
+    $("s5").style.opacity = 1 - seg(t, 21.3, 21.5);
+  }
+
+  /* 21.5 to 24.5: what we build */
+  if (t >= 21.5 && t < 24.5) {
+    const k = t < 22.5 ? 1 : t < 23.5 ? 2 : 3;
+    for (let i = 1; i <= 3; i++) $("wd" + i).style.display = i === k ? "block" : "none";
+    const a = WORDS[k - 1], el = $("wd" + k);
+    punch(el.querySelector(".w"), t, a, 2.6, .18); rgb(el.querySelector(".w"), k === 1 ? e : 0);
+    rise(el.querySelector(".s"), t, a + .15, .25, 24);
+  }
+
+  /* 24.5 to 27.5: how we work */
+  if (t >= 24.5 && t < 27.5) {
+    whip($("h1"), t, 24.5, 1, .24); rgb($("h1"), e);
+    punch($("h2"), t, 25.5, 2.1, .24); rgb($("h2"), e);
+  }
+
+  /* 28 to 35: title and the ask */
+  if (t >= 28.0) {
+    const m = expo(seg(t, 28.0, 28.22));
+    $("mk").style.opacity = 1;
+    $("mk").style.transform = `scale(${(1 + 2.0 * (1 - m)).toFixed(3)})`;
+    $("mk").style.filter = (1 - m) > .02 ? `blur(${(18 * (1 - m)).toFixed(1)}px)` : "none";
+    const e1 = expo(seg(t, 28.1, 28.7)), e2 = expo(seg(t, 28.2, 28.8));
+    const over = (p, k) => k * (1 - p) - k * 0.25 * Math.sin(p * Math.PI);
+    const em = document.querySelector("#mk .em"), eb = document.querySelector("#mk .eb");
+    em.setAttribute("transform", `translate(${over(e1, -84.5).toFixed(1)} ${over(e1, -84.5).toFixed(1)})`); em.style.opacity = e1;
+    eb.setAttribute("transform", `translate(${over(e2, -157.1).toFixed(1)} ${over(e2, -157.1).toFixed(1)})`); eb.style.opacity = e2;
+    $("rays").style.opacity = expo(seg(t, 28.0, 28.6)).toFixed(3);
+    $("rays").style.transform = `rotate(${((t - 28.0) * 5).toFixed(2)}deg)`;
+    $("glow").style.opacity = (0.6 + 0.4 * Math.exp(-(t - 28.0) * 3)).toFixed(3);
+    [...TITLE].forEach((c, i) => {
+      const a = 28.55 + i * 0.045, p = expo(seg(t, a, a + .16)), el = $("L" + i);
+      el.style.opacity = t >= a ? 1 : 0;
+      el.style.transform = `translateY(${(-50 * (1 - p)).toFixed(1)}px) scale(${(1 + 1.2 * (1 - p)).toFixed(3)})`;
+    });
+    const sw = seg(t, 29.3, 30.1);
+    $("ttl").className = "abs D" + (sw > 0 && sw < 1 ? " sweep" : "");
+    document.querySelectorAll("#ttl span").forEach(s => s.style.backgroundPosition = `${(100 - sw * 100).toFixed(1)}% 0`);
+    punch($("now"), t, 30.0, 1.9, .2);
+    rise($("cty"), t, 31.5, .45, 30);
+    rise($("url"), t, 32.1, .35, 20);
+    rise($("loc"), t, 32.25, .35, 16);
+    rise($("dm"), t, 32.5, .35, 16);
+  }
+
+  /* fx */
+  cx.clearRect(0, 0, 1080, 1920);
+  const speed = (t >= 24.5 && t < 27.5) ? .45 + .5 * seg(t, 24.5, 27.5) : (t >= 17.0 && t < 17.45) ? 1 - seg(t, 17.0, 17.45) : (t >= 21.5 && t < 24.5) ? .3 : 0;
+  if (speed > 0) {
+    cx.save(); cx.translate(540, 960);
+    for (let i = 0; i < 60; i++) {
+      const ang = hash(i * 3.3) * Math.PI * 2, r0 = 380 + hash(i + f * .7) * 900, len = 120 + hash(i * 7.1 + f) * 340 * speed;
+      cx.strokeStyle = `rgba(${i % 5 === 0 ? "215,255,58" : "244,244,245"},${(0.1 + hash(i * 1.1 + f) * .22) * speed})`;
+      cx.lineWidth = 2 + hash(i * 4.4) * 3;
+      cx.beginPath(); cx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0); cx.lineTo(Math.cos(ang) * (r0 + len), Math.sin(ang) * (r0 + len)); cx.stroke();
+    }
+    cx.restore();
+  }
+  if (t < 3.75) {
+    for (let i = 0; i < 8; i++) {
+      if (hash(f * 1.3 + i) < .6) continue;
+      const y = hash(f * 2.1 + i * 11) * 1920, h = 4 + hash(f + i * 5) * 32;
+      cx.fillStyle = ["rgba(248,113,113,.28)", "rgba(0,240,255,.18)", "rgba(215,255,58,.18)"][i % 3];
+      cx.fillRect(0, y, 1080, h);
+    }
+    cx.fillStyle = "rgba(0,0,0,.14)";
+    for (let y = 0; y < 1920; y += 6) cx.fillRect(0, y, 1080, 2);
+  }
+  for (const [h, c, k] of [[19.75, "52,211,153", .8], [28.0, "215,255,58", 1.5], [21.5, "244,244,245", .7], [23.5, "10,11,12", .7], [6.0, "244,244,245", .6], [3.75, "248,113,113", .6]]) {
+    if (t < h || t > h + .9) continue;
+    const p = out3(seg(t, h, h + .9));
+    cx.strokeStyle = `rgba(${c},${(1 - p) * .75})`; cx.lineWidth = 36 * (1 - p) * k + 2;
+    cx.beginPath(); cx.arc(540, h === 19.75 ? 1150 : h === 28.0 ? 680 : 960, 60 + 1300 * p * k, 0, Math.PI * 2); cx.stroke();
+  }
+  if (t >= 28.0) {
+    const dt = t - 28.0;
+    for (let i = 0; i < 160; i++) {
+      const ang = hash(i * 2.9) * Math.PI * 2, sp = 300 + hash(i * 6.1) * 1400, drag = (1 - Math.exp(-dt * 2.2)) / 2.2;
+      const x = 540 + Math.cos(ang) * sp * drag, y = 680 + Math.sin(ang) * sp * drag + 50 * dt * dt;
+      const a = Math.max(0, 1 - dt / (1.4 + hash(i * 3.7) * 3));
+      if (a <= 0) continue;
+      cx.fillStyle = `rgba(215,255,58,${(a * (.4 + hash(i) * .6)).toFixed(3)})`;
+      const s = 2 + hash(i * 8.8) * 6; cx.fillRect(x, y, s, s);
+    }
+  }
+  cx.globalAlpha = .06; cx.globalCompositeOperation = "overlay";
+  const gf = Math.floor(f / 2), ox = Math.floor(hash(gf * 4.2) * 256), oy = Math.floor(hash(gf * 6.6) * 256);
+  for (let x = -ox; x < 1080; x += 256) for (let y = -oy; y < 1920; y += 256) cx.drawImage(grain, x, y);
+  cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
+};
+window.__setTime(0);
+</script>
+</body>
+</html>

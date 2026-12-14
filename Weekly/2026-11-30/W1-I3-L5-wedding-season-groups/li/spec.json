@@ -1,0 +1,27 @@
+{
+  "format": "carousel",
+  "theme": "signature",
+  "name": "wedding-season-groups-li",
+  "slides": [
+    {"layout": "cover", "eyebrow": "For community and event organisers", "title": "More WhatsApp groups than a *December wedding*", "sub": "How one event flow replaced the screenshots and spreadsheets."},
+    {"layout": "list", "eyebrow": "The usual setup", "title": "Where an event lives today", "items": [
+      "Registrations in one WhatsApp group",
+      "Payment screenshots in another",
+      "A sheet someone updates at midnight",
+      "A door list printed before the last changes"
+    ]},
+    {"layout": "list", "eyebrow": "What it costs", "title": "Three questions nobody answers *fast*", "numbered": true, "items": [
+      "Who has paid?",
+      "Which list is the latest?",
+      "Who is actually at the door?"
+    ]},
+    {"layout": "steps", "eyebrow": "What we built", "title": "One flow, start to *door*", "steps": [
+      {"title": "Register", "text": "One form and one list, instead of a group per batch."},
+      {"title": "Pay", "text": "A UPI payment check replaces the screenshot hunt."},
+      {"title": "Check in", "text": "The door works from the same list, already current."}
+    ]},
+    {"layout": "statement", "eyebrow": "The design choice", "text": "Registration, payment check and check-in sit in *one flow*.", "sub": "So the list at the door is the list."},
+    {"layout": "data", "eyebrow": "The community events platform we built", "value": "500+", "label": "community members on it so far", "note": "3+ events hosted, 12+ partner organisations", "source": "built by us"},
+    {"layout": "statement", "eyebrow": "Your turn", "text": "Which event task still lives in a *WhatsApp group*?", "sub": "Registrations, payments or the door list."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "format": "carousel",
+  "theme": "wit",
+  "name": "wished-notifications-li",
+  "slides": [
+    {"layout": "notes", "title": "Notifications your business *wishes* it got", "sub": "Most are one clear website and one small automation away.", "items": [
+      "New customer: read your prices first.",
+      "Timings, zones, tickets: answered online.",
+      "Tomorrow's bookings: confirmed. Nobody typed ok.",
+      "Zero calls about your Sunday hours.",
+      "Quote sent, attachment actually attached."
+    ]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": "carousel",
+  "theme": "wit",
+  "name": "wedding-season-groups",
+  "slides": [
+    {"layout": "cover", "eyebrow": "december mood", "title": "your event has more *WhatsApp groups* than a wedding", "sub": "and fewer people who know the plan."},
+    {"layout": "notes", "title": "groups you are in right now", "sub": "three of them are muted.", "items": [
+      "Registrations (main)",
+      "Registrations 2 (new)",
+      "Payments: send screenshot here",
+      "Final list FINAL",
+      "Volunteers only (not only)"
+    ]},
+    {"layout": "chat", "eyebrow": "11:52 pm · payments group", "messages": [
+      {"from": "them", "name": "guest", "text": "Paid! Sending the screenshot."},
+      {"from": "them", "name": "guest", "text": "Did you get it? Am I on the list?"},
+      {"from": "you", "name": "you", "text": "Which screenshot is yours? Still scrolling."}
+    ]},
+    {"layout": "statement", "text": "the guest list lives in three sheets, five groups and *one person's head*.", "sub": "that person would like to sleep."},
+    {"layout": "steps", "eyebrow": "what we built instead", "title": "one flow, start to door", "steps": [
+      {"title": "register", "text": "One form, one list. No Registrations 2."},
+      {"title": "pay", "text": "A UPI payment check instead of screenshots."},
+      {"title": "check in", "text": "One list at the door, already up to date."}
+    ]},
+    {"layout": "data", "eyebrow": "the community events platform we built", "value": "500+", "label": "community members on it so far", "note": "3+ events hosted, 12+ partner organisations", "source": "built by us"},
+    {"layout": "statement", "eyebrow": "count them", "text": "how many groups is *your* next event running on?", "sub": "muted ones count."}
+  ]
+}
